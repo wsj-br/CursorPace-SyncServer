@@ -1,13 +1,20 @@
 """View-only timestamp and number formatting for the admin UI."""
 
+import json
 from datetime import datetime, timezone
+from pathlib import Path
 
+from app import i18n
+from app.auth import validate_new_admin_password
+from app.i18n import get_locale, reset_locale, set_locale
 from app.ui import (
+    STATUS_ACTIVE,
     format_cycle_display,
     format_int,
     format_relative,
     format_utc_display,
     format_utc_iso,
+    presence_label,
     status_modifier,
 )
 
@@ -55,3 +62,38 @@ def test_status_and_int_helpers():
     assert status_modifier("Active") == "active"
     assert status_modifier("Mystery") == "never"
     assert format_int(1234) == "1,234"
+
+
+def test_wrapped_labels_follow_locale_and_reset():
+    locale_path = Path(i18n.__file__).resolve().parent / "locales" / "pt-BR.json"
+    previous = locale_path.read_text(encoding="utf-8") if locale_path.is_file() else None
+    locale_path.write_text(
+        json.dumps(
+            {
+                "Enter a new password.": "Digite uma nova senha",
+                "Active": "Ativo",
+                "just now": "agora mesmo",
+            }
+        ),
+        encoding="utf-8",
+    )
+    i18n._json_cache.pop("pt-BR", None)
+    token = set_locale("pt-BR")
+    try:
+        assert validate_new_admin_password("", "x") == "Digite uma nova senha"
+        assert presence_label(STATUS_ACTIVE) == "Ativo"
+        assert STATUS_ACTIVE == "Active"
+        assert (
+            format_relative("2026-09-18T14:59:30.000000Z", NOW) == "agora mesmo"
+        )
+        assert get_locale() == "pt-BR"
+    finally:
+        reset_locale(token)
+        if previous is None:
+            locale_path.unlink(missing_ok=True)
+        else:
+            locale_path.write_text(previous, encoding="utf-8")
+        i18n._json_cache.pop("pt-BR", None)
+    assert get_locale() == "en"
+    assert validate_new_admin_password("", "x") == "Enter a new password."
+    assert presence_label(STATUS_ACTIVE) == "Active"

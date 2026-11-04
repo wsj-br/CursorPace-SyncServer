@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "_macros.html" import alert %}
-{% block title %}Backup — CursorPace Sync{% endblock %}
+{% block title %}{{ t("Backup") }} — CursorPace Sync{% endblock %}
 {% block content %}
 <header class="page-header">
   <div>
-    <h1>Backup</h1>
-    <p class="lede">Export or import a CursorPace dataset zip, or a full sync-server snapshot.</p>
+    <h1>{{ t("Backup") }}</h1>
+    <p class="lede">{{ t("Export or import a CursorPace app backup, or a full backup of this sync server.") }}</p>
   </div>
 </header>
 
@@ -14,35 +14,35 @@
 
 <div class="split">
   <section class="panel">
-    <h2>Dataset (CursorPace app)</h2>
-    <p class="muted">Downloads a zip with <code>manifest.json</code>, <code>settings.json</code>, and <code>usage-samples.json</code>.</p>
-    <p><a class="btn" href="/backup/export">Export dataset (.zip)</a></p>
-    <p class="alert alert-warn">Import replaces samples and cycle metadata unless you choose merge. Tokens are not changed.</p>
+    <h2>{{ t("CursorPace app backup") }}</h2>
+    <p class="muted">{{ t("The ZIP file contains {manifest}, {settings}, and {samples}.", manifest="manifest.json", settings="settings.json", samples="usage-samples.json") }}</p>
+    <p><a class="btn" href="/backup/export">{{ t("Export app backup (.zip)") }}</a></p>
+    <p class="alert alert-warn">{{ t("Import replaces usage samples and billing-cycle data unless you select the merge option. API tokens stay unchanged.") }}</p>
     <form class="stack" method="post" action="/backup/import" enctype="multipart/form-data">
-      <label>Backup zip
+      <label>{{ t("App backup ZIP file") }}
         <input type="file" name="file" accept=".zip" required />
       </label>
       <label class="check">
         <input type="checkbox" name="merge" value="1" />
-        Merge with existing samples and cycle data instead of replacing
+        {{ t("Merge with usage samples and billing-cycle data already on this server, instead of replacing them") }}
       </label>
-      <button class="btn" type="submit">Import dataset</button>
+      <button class="btn" type="submit">{{ t("Import app backup") }}</button>
     </form>
   </section>
   <section class="panel">
-    <h2>Sync server</h2>
-    <p class="muted">Downloads a zip with the SQLite database and session secret.</p>
-    <p><a class="btn" href="/backup/export-server">Export server backup (.zip)</a></p>
-    <p class="alert alert-warn">Import replaces the database, API tokens, admin password, and session secret.</p>
+    <h2>{{ t("Sync server backup") }}</h2>
+    <p class="muted">{{ t("The ZIP file contains the database ({database}) and the session secret ({secret}).", database="sync.db", secret="secret_key") }}</p>
+    <p><a class="btn" href="/backup/export-server">{{ t("Export server backup (.zip)") }}</a></p>
+    <p class="alert alert-warn">{{ t("Import replaces the database, API tokens, administrator password, and session secret.") }}</p>
     <form class="stack" method="post" action="/backup/import-server" enctype="multipart/form-data">
-      <label>Server backup zip
+      <label>{{ t("Server backup ZIP file") }}
         <input type="file" name="file" accept=".zip" required />
       </label>
       <label class="check">
         <input type="checkbox" name="confirm" value="1" required />
-        Replace this server's database, tokens, admin password, and session secret
+        {{ t("Replace the database, API tokens, administrator password, and session secret on this server") }}
       </label>
-      <button class="btn btn-danger" type="submit">Import server backup</button>
+      <button class="btn btn-danger" type="submit">{{ t("Import server backup") }}</button>
     </form>
   </section>
 </div>

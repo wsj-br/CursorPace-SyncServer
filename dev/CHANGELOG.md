@@ -8,6 +8,17 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-04
+
+- **Security**: deps - pin `starlette` 1.10.0. The environment had unpinned 0.47.3, which still referenced deprecated `anyio.abc.BlockingPortal` and predates the `FileResponse` range-header fix.
+- **Changed**: deps - pin `httpx2` 2.16.0 so Starlette's test client does not warn about plain `httpx`.
+- **Changed**: web - Reword admin UI copy into complete sentences and usual terms (`Sign in`, `API token`, `usage sample`, `billing cycle`) so the strings translate without split phrases or jargon.
+- **Added**: web - Translate the admin UI with `t()` catalogs in `app/locales/` and a language selector in the header and on login (`?lang=` / `cursorpace_lang` cookie).
+- **Fixed**: web - Header language `<select>` uses the dark nav colors instead of a light native control fill.
+- **Changed**: deps - `fastapi` 0.141.1 to 0.162.0.
+- **Changed**: deps - `pytest` 9.1.1 to 9.2.0.
+- **Changed**: deps - `python-multipart` 0.0.32 to 0.0.33.
+- **Changed**: deps - `anyio` 4.15.1 to 4.16.0.
 - **Fixed**: docker - Capture `imagetools inspect` output before parsing the digest so the release job does not exit 255 under `pipefail`.
 
 ## [0.2.2] - 2026-09-26

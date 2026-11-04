@@ -32,6 +32,14 @@ from uvicorn.logging import AccessFormatter, DefaultFormatter
 from . import backup as backup_mod
 from . import db as db_mod
 from . import ui as ui_mod
+from .i18n import (
+    get_direction,
+    get_locale,
+    get_ui_languages,
+    reset_locale,
+    set_locale,
+    t,
+)
 from .auth import (
     DEFAULT_ADMIN_PASSWORD,
     SESSION_COOKIE,
@@ -72,7 +80,10 @@ TEMPLATES.env.filters["status_mod"] = ui_mod.status_modifier
 TEMPLATES.env.filters["intfmt"] = ui_mod.format_int
 
 INVALID_TOKEN_DETAIL = "Invalid or missing API token"
+LANG_COOKIE = "cursorpace_lang"
+SOURCE_LOCALE = "en"
 _CONSOLE_TIME_FMT = "%H:%M:%S"
+_WARNED_LOCALES: set[str] = set()
 _UVICORN_DEFAULT_FMT = "%(levelprefix)s %(asctime)s %(message)s"
 _UVICORN_ACCESS_FMT = (
     '%(levelprefix)s %(asctime)s %(client_addr)s - "%(request_line)s" %(status_code)s'
@@ -143,7 +154,7 @@ def enable_console_timestamps() -> None:
 
 def presence_status(last_seen_utc: str | None, now: datetime | None = None) -> str:
     if not last_seen_utc:
-        return "Never"
+        return ui_mod.STATUS_NEVER
     try:
         text = last_seen_utc.strip()
         if text.endswith("Z"):
@@ -152,16 +163,85 @@ def presence_status(last_seen_utc: str | None, now: datetime | None = None) -> s
         if seen.tzinfo is None:
             seen = seen.replace(tzinfo=timezone.utc)
     except ValueError:
-        return "Stale"
+        return ui_mod.STATUS_STALE
     now = now or datetime.now(timezone.utc)
     delta = (now - seen).total_seconds()
     if delta < 0:
-        return "Active"
+        return ui_mod.STATUS_ACTIVE
     if delta <= 15 * 60:
-        return "Active"
+        return ui_mod.STATUS_ACTIVE
     if delta <= 24 * 3600:
-        return "Recent"
-    return "Stale"
+        return ui_mod.STATUS_RECENT
+    return ui_mod.STATUS_STALE
+
+
+def resolve_ui_locale(
+    requested: str | None,
+    *,
+    available: list[dict[str, Any]] | None = None,
+) -> str | None:
+    if requested is None:
+        return None
+    needle = requested.strip().replace("_", "-")
+    if not needle:
+        return None
+    rows = available if available is not None else get_ui_languages()
+    codes = [str(row.get("code", "")) for row in rows if row.get("code")]
+    if not codes:
+        if needle.lower() == SOURCE_LOCALE.lower():
+            return SOURCE_LOCALE
+        return None
+    exact = {code.lower(): code for code in codes}
+    hit = exact.get(needle.lower())
+    if hit is not None:
+        return hit
+    subtag = needle.split("-", 1)[0].lower()
+    matches = [code for code in codes if code.split("-", 1)[0].lower() == subtag]
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def _warn_unavailable_locale(code: str) -> None:
+    if code in _WARNED_LOCALES:
+        return
+    _WARNED_LOCALES.add(code)
+    _UVICORN_ERROR.warning(
+        "Unknown UI language %s; using %s", code, SOURCE_LOCALE
+    )
+
+
+def _accept_language_codes(header: str | None) -> list[str]:
+    if not header:
+        return []
+    codes: list[str] = []
+    for part in header.split(","):
+        code = part.split(";", 1)[0].strip()
+        if code:
+            codes.append(code)
+    return codes
+
+
+def choose_request_locale(request: Request) -> str:
+    explicit = request.query_params.get("lang")
+    if explicit is not None:
+        matched = resolve_ui_locale(explicit)
+        if matched:
+            return matched
+        _warn_unavailable_locale(explicit)
+        return SOURCE_LOCALE
+    stored = request.cookies.get(LANG_COOKIE)
+    if stored:
+        matched = resolve_ui_locale(stored)
+        if matched:
+            return matched
+        _warn_unavailable_locale(stored)
+        return SOURCE_LOCALE
+    for code in _accept_language_codes(request.headers.get("accept-language")):
+        matched = resolve_ui_locale(code)
+        if matched:
+            return matched
+    return SOURCE_LOCALE
 
 
 def _local_valid(value: str) -> bool:
@@ -265,6 +345,12 @@ def _apply_release_globals() -> None:
     TEMPLATES.env.globals["github_url"] = info.github_url
     TEMPLATES.env.globals["license_url"] = info.license_url
     TEMPLATES.env.globals["copyright"] = info.copyright
+    TEMPLATES.env.globals["t"] = t
+    TEMPLATES.env.globals["get_ui_languages"] = get_ui_languages
+    TEMPLATES.env.globals["get_locale"] = get_locale
+    TEMPLATES.env.globals["get_direction"] = get_direction
+    TEMPLATES.env.globals["presence_label"] = ui_mod.presence_label
+    TEMPLATES.env.globals["js_ui_strings"] = ui_mod.js_ui_strings
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -308,6 +394,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = resolved
     app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
+
+    @app.middleware("http")
+    async def ui_locale_middleware(request: Request, call_next):
+        locale = choose_request_locale(request)
+        token = set_locale(locale)
+        try:
+            response = await call_next(request)
+        finally:
+            reset_locale(token)
+        explicit = request.query_params.get("lang")
+        if explicit is not None and not request.url.path.startswith("/static"):
+            matched = resolve_ui_locale(explicit) or SOURCE_LOCALE
+            response.set_cookie(
+                LANG_COOKIE,
+                matched,
+                max_age=60 * 60 * 24 * 365,
+                samesite="lax",
+                path="/",
+            )
+        return response
 
     # -- health ----------------------------------------------------------
     @app.get("/healthz")
@@ -509,7 +615,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
         if not ok:
             return _login_page(
-                request, error="Wrong password", using_default=using_default
+                request, error=t("Incorrect password."), using_default=using_default
             )
         must_change = is_default_admin_password(password)
         target = "/change-password" if must_change else "/"
@@ -579,7 +685,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if seen_times:
             last_activity = max(seen_times)
         rows = _device_rows(devices)
-        active_count = sum(1 for r in rows if r["status"] == "Active")
+        active_count = sum(1 for r in rows if r["status"] == ui_mod.STATUS_ACTIVE)
         return _html(
             request,
             "dashboard.html",
@@ -626,7 +732,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "tokens",
                 status_code=200,
                 devices=_device_rows(devices),
-                error="Name must be 1-64 characters",
+                error=t("Enter a machine name from 1 to 64 characters."),
                 name=name,
             )
         raw, token_hash, prefix = generate_token()
@@ -821,10 +927,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     conn, "cycle_history", json.dumps(merged_history)
                 )
                 await conn.commit()
-                message = (
-                    f"Merged {accepted} new samples "
-                    f"({duplicates} already present), "
-                    f"{len(merged_history)} history entries."
+                message = t(
+                    "Merge complete. New usage samples: {accepted}. "
+                    "Already stored: {duplicates}. "
+                    "Past billing cycles: {history}.",
+                    accepted=accepted,
+                    duplicates=duplicates,
+                    history=len(merged_history),
                 )
             else:
                 await db_mod.clear_samples(conn)
@@ -858,9 +967,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     conn, "cycle_history", json.dumps(history)
                 )
                 await conn.commit()
-                message = (
-                    f"Imported {accepted} samples, "
-                    f"{len(history)} history entries."
+                message = t(
+                    "Import complete. Usage samples: {accepted}. "
+                    "Past billing cycles: {history}.",
+                    accepted=accepted,
+                    history=len(history),
                 )
         return _backup_page(request, message=message)
 
@@ -876,9 +987,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if not _truthy_form(confirm):
             return _backup_page(
                 request,
-                error=(
-                    "Confirm that this will replace the database, tokens, "
-                    "admin password, and session secret."
+                error=t(
+                    "Confirm that this import replaces the database, API tokens, "
+                    "administrator password, and session secret."
                 ),
             )
         raw = await file.read()
@@ -910,9 +1021,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         await db_mod.init_db(dest)
         resp = _backup_page(
             request,
-            message=(
-                "Restored the sync server backup. Tokens, admin password, "
-                "and session secret now match the zip."
+            message=t(
+                "Restored the sync server backup. API tokens, the administrator "
+                "password, and the session secret now match the ZIP file."
             ),
         )
         resp.set_cookie(

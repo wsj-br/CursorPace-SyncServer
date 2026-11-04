@@ -1,73 +1,87 @@
 {% extends "base.html" %}
-{% from "_macros.html" import utc_when, cycle_when, empty_state %}
-{% block title %}Dashboard — CursorPace Sync{% endblock %}
+{% from "_macros.html" import utc_when, cycle_when %}
+{% block title %}{{ t("Dashboard") }} — CursorPace Sync{% endblock %}
 {% block content %}
 <header class="page-header">
   <div>
-    <h1>Dashboard</h1>
-    <p class="lede">Canonical usage across the machines sharing this CursorPace account.</p>
+    <h1>{{ t("Dashboard") }}</h1>
+    <p class="lede">{{ t("Shared usage data from the machines on this CursorPace account.") }}</p>
   </div>
   <div class="page-actions">
-    <a class="btn" href="/tokens">Manage tokens</a>
-    <a class="btn btn-secondary" href="/data">View data</a>
+    <a class="btn" href="/tokens">{{ t("Manage API tokens") }}</a>
+    <a class="btn btn-secondary" href="/data">{{ t("View usage data") }}</a>
   </div>
 </header>
 
 <div class="cards">
   <article class="card">
-    <h2>Devices</h2>
+    <h2>{{ t("Machines") }}</h2>
     <p class="metric">{{ device_count|intfmt }}</p>
-    <p class="muted">{{ active_count|intfmt }} active now</p>
+    <p class="muted">{{ t("Active now: {count}", count=active_count|intfmt) }}</p>
   </article>
   <article class="card">
-    <h2>Total samples</h2>
+    <h2>{{ t("Total usage samples") }}</h2>
     <p class="metric">{{ total_samples|intfmt }}</p>
     <p class="muted">
       {% if earliest %}
         {{ utc_when(earliest, compact=True) }} – {{ utc_when(latest, compact=True) }}
       {% else %}
-        No samples yet
+        {{ t("No usage samples yet") }}
       {% endif %}
     </p>
   </article>
   <article class="card">
-    <h2>Last activity</h2>
-    {{ utc_when(last_activity, relative=True, metric=True) }}
+    <h2>{{ t("Last activity") }}</h2>
+    {% if last_activity %}
+      {{ utc_when(last_activity, relative=True, metric=True) }}
+    {% else %}
+      <p class="metric">{{ t("Never") }}</p>
+      <span class="muted">{{ t("No machine has connected yet") }}</span>
+    {% endif %}
   </article>
   <article class="card">
-    <h2>Cycle history</h2>
+    <h2>{{ t("Billing cycle history") }}</h2>
     <p class="metric">{{ history_count|intfmt }}</p>
-    <p class="muted">Past billing cycles on this account</p>
+    <p class="muted">{{ t("Past billing cycles for this account") }}</p>
   </article>
 </div>
 
 <section class="panel">
-  <h2>Active cycle</h2>
+  <h2>{{ t("Current billing cycle") }}</h2>
   {% if active_cycle %}
     <div class="cycle-range">
       <div>
-        <p class="muted account-note">Start · account time</p>
+        <p class="muted account-note">{{ t("Start (account local time)") }}</p>
         <p>{{ cycle_when(active_cycle.cycle_start) }}</p>
       </div>
       <span class="arrow" aria-hidden="true">→</span>
       <div>
-        <p class="muted account-note">Renewal · account time</p>
+        <p class="muted account-note">{{ t("Renewal (account local time)") }}</p>
         <p>{{ cycle_when(active_cycle.next_renewal) }}</p>
       </div>
     </div>
-    <p class="account-note">Cycle start instant {{ utc_when(cycle_start_utc, empty="not recorded") }}</p>
+    <p class="account-note">{{ t("Cycle start (UTC)") }}
+      {% if cycle_start_utc %}
+        {{ utc_when(cycle_start_utc) }}
+      {% else %}
+        <span class="muted">{{ t("Not recorded") }}</span>
+      {% endif %}
+    </p>
   {% else %}
-    {{ empty_state("No active cycle", "A cycle will appear after the first successful machine push.") }}
+    <div class="empty">
+      <p class="empty-title">{{ t("No current billing cycle") }}</p>
+      <p class="muted">{{ t("A billing cycle appears here after a machine syncs for the first time.") }}</p>
+    </div>
   {% endif %}
 </section>
 
 <section class="panel">
-  <h2>Quick actions</h2>
+  <h2>{{ t("Quick actions") }}</h2>
   <div class="quick-actions">
-    <a href="/tokens"><strong>Tokens</strong><span class="muted">Create or revoke machine credentials</span></a>
-    <a href="/machines"><strong>Machines</strong><span class="muted">See presence and last contact</span></a>
-    <a href="/data"><strong>Data</strong><span class="muted">Inspect cycles and recent samples</span></a>
-    <a href="/backup"><strong>Backup</strong><span class="muted">Export or restore dataset and server snapshots</span></a>
+    <a href="/tokens"><strong>{{ t("Tokens") }}</strong><span class="muted">{{ t("Create or revoke API tokens") }}</span></a>
+    <a href="/machines"><strong>{{ t("Machines") }}</strong><span class="muted">{{ t("View status and last sync") }}</span></a>
+    <a href="/data"><strong>{{ t("Usage data") }}</strong><span class="muted">{{ t("View billing cycles and recent usage samples") }}</span></a>
+    <a href="/backup"><strong>{{ t("Backup") }}</strong><span class="muted">{{ t("Export or restore usage data and the server backup") }}</span></a>
   </div>
 </section>
 {% endblock %}

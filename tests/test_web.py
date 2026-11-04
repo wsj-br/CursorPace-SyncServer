@@ -2,15 +2,24 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from app import i18n
 from app.auth import DEFAULT_ADMIN_PASSWORD
 from app.config import Settings
-from app.main import HealthzAccessFilter, create_app, enable_console_timestamps
+from app.i18n import get_locale
+from app.main import (
+    HealthzAccessFilter,
+    LANG_COOKIE,
+    create_app,
+    enable_console_timestamps,
+    resolve_ui_locale,
+)
 from app.version import COPYRIGHT, GITHUB_URL, LICENSE_URL, load_release_info
 
 
@@ -47,19 +56,23 @@ def test_dashboard_empty_states_and_last_activity_label(tmp_path):
         html = client.get("/").text
         assert "Last activity" in html
         assert "Last push" not in html
-        assert "No active cycle" in html
-        assert "No samples yet" in html
+        assert "No current billing cycle" in html
+        assert "No usage samples yet" in html
         assert 'aria-current="page"' in html
         assert client.get("/tokens").text.count("No tokens yet") == 1
         assert "No machines yet" in client.get("/machines").text
-        assert "No samples yet" in client.get("/data").text
+        assert "No usage samples yet" in client.get("/data").text
         backup = client.get("/backup").text
         assert 'href="/backup/export"' in backup
         assert 'href="/backup/export-server"' in backup
         assert "<a href=\"/backup/export\"><button>" not in backup
         assert 'name="merge"' in backup
         assert 'action="/backup/import-server"' in backup
-        assert "Import replaces samples and cycle metadata" in backup
+        assert "Import replaces usage samples and billing-cycle data" in backup
+        assert "manifest.json" in backup
+        assert "usage-samples.json" in backup
+        assert "sync.db" in backup
+        assert "{manifest}" not in backup
         assert "input[type=\"checkbox\"]" in client.get("/static/styles.css").text
 
 
@@ -69,6 +82,8 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         css = client.get("/static/styles.css").text
         assert "prefers-color-scheme: dark" in css
         assert "--bg:" in css
+        assert ".nav-end .lang-switch select" in css
+        assert "color-scheme: dark" in css
         js = client.get("/static/app.js").text
         assert "Intl.DateTimeFormat" in js
         assert client.get("/static/cursor_pace.png").status_code == 200
@@ -77,6 +92,9 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         assert "/static/cursor_pace.png" in login_html
         assert 'rel="icon"' in login_html
         assert "cursorpace01" in login_html
+        assert 'class="login-top"' in login_html
+        assert 'name="lang"' in login_html
+        assert 'name="lang"' not in login_html[login_html.find('class="site-footer"'):]
         release = load_release_info()
         assert f'href="{GITHUB_URL}"' in login_html
         assert "Github" in login_html
@@ -84,13 +102,15 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         assert COPYRIGHT in login_html
         assert f'href="{LICENSE_URL}"' in login_html
         assert f"Version {release.version}" in login_html
-        assert f"Built {release.build_timestamp}" in login_html
+        assert f"Built: {release.build_timestamp}" in login_html
         assert 'class="site-footer"' in login_html
         login(client)
         dash = client.get("/").text
         assert 'class="brand-mark"' in dash
         assert "/static/cursor_pace.png" in dash
         assert "Refresh" in dash
+        assert 'name="lang"' in dash[:dash.find('id="main"')]
+        assert 'name="lang"' not in dash[dash.find('class="site-footer"'):]
         assert 'class="btn-icon"' in dash
         assert f'href="{GITHUB_URL}"' in dash
         assert "Github" in dash
@@ -98,7 +118,7 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         assert COPYRIGHT in dash
         assert f'href="{LICENSE_URL}"' in dash
         assert f"Version {release.version}" in dash
-        assert f"Built {release.build_timestamp}" in dash
+        assert f"Built: {release.build_timestamp}" in dash
         assert 'class="site-footer"' in dash
 
 
@@ -141,14 +161,14 @@ def test_dashboard_and_data_render_friendly_timestamps(tmp_path):
         assert 'data-utc' in dash
         assert 'datetime="2026-09-01T10:00:00.000000Z"' in dash
         assert "15 Aug 2026, 01:00" in dash
-        assert "account time" in dash
+        assert "account local time" in dash
 
         machines = client.get("/machines").text
         assert "chip-active" in machines or "chip-recent" in machines
         assert 'data-relative' in machines
 
         data = client.get("/data").text
-        assert "Cursor %" in data
+        assert "Cursor usage (%)" in data
         assert "15 Aug 2026, 01:00" in data
         assert 'datetime="2026-09-01T10:00:00.000000Z"' in data
         assert "1 Sep 2026, 10:00 UTC" in data
@@ -242,7 +262,7 @@ def test_first_login_forces_password_change(tmp_path):
 
         wrong = client.post("/login", data={"password": "nope"})
         assert wrong.status_code == 200
-        assert "Wrong password" in wrong.text
+        assert "Incorrect password." in wrong.text
 
         signed_in = client.post(
             "/login",
@@ -304,7 +324,7 @@ def test_first_login_forces_password_change(tmp_path):
             follow_redirects=False,
         )
         assert still_default.status_code == 200
-        assert "Wrong password" in still_default.text
+        assert "Incorrect password." in still_default.text
 
         with_new = client.post(
             "/login",
@@ -313,3 +333,63 @@ def test_first_login_forces_password_change(tmp_path):
         )
         assert with_new.status_code == 303
         assert with_new.headers["location"] == "/"
+
+
+def test_resolve_ui_locale_matches_codes_and_unique_subtags():
+    rows = [
+        {"code": "en", "label": "English"},
+        {"code": "pt-BR", "label": "Português (Brasil)"},
+        {"code": "zh-Hans", "label": "简体中文"},
+        {"code": "zh-Hant", "label": "繁體中文"},
+    ]
+    assert resolve_ui_locale("PT-br", available=rows) == "pt-BR"
+    assert resolve_ui_locale("pt", available=rows) == "pt-BR"
+    assert resolve_ui_locale("zh", available=rows) is None
+    assert resolve_ui_locale("zz", available=rows) is None
+
+
+def test_language_query_sets_cookie_and_resets_locale(tmp_path):
+    app = make_app(tmp_path)
+    with TestClient(app) as client:
+        page = client.get("/login?lang=pt-BR")
+        assert page.status_code == 200
+        assert page.cookies.get(LANG_COOKIE) == "pt-BR"
+        assert 'class="login-top"' in page.text
+        assert 'name="lang"' in page.text
+        footer = page.text[page.text.find('class="site-footer"'):]
+        assert 'name="lang"' not in footer
+        assert get_locale() == "en"
+        english = client.get("/login?lang=en")
+        assert english.cookies.get(LANG_COOKIE) == "en"
+        assert "Language" in english.text
+        assert "Administrator sign-in" in english.text
+
+
+def test_login_error_uses_selected_locale(tmp_path):
+    locale_path = Path(i18n.__file__).resolve().parent / "locales" / "pt-BR.json"
+    previous = locale_path.read_text(encoding="utf-8") if locale_path.is_file() else None
+    locale_path.write_text(
+        json.dumps(
+            {
+                "Incorrect password.": "Senha incorreta",
+                "Administrator sign-in": "Login administrativo",
+            }
+        ),
+        encoding="utf-8",
+    )
+    i18n._json_cache.pop("pt-BR", None)
+    try:
+        app = make_app(tmp_path)
+        with TestClient(app) as client:
+            page = client.get("/login?lang=pt-BR")
+            assert "Login administrativo" in page.text
+            assert "Admin login" not in page.text
+            wrong = client.post("/login", data={"password": "nope"})
+            assert "Senha incorreta" in wrong.text
+            assert "Incorrect password." not in wrong.text
+    finally:
+        if previous is None:
+            locale_path.unlink(missing_ok=True)
+        else:
+            locale_path.write_text(previous, encoding="utf-8")
+        i18n._json_cache.pop("pt-BR", None)

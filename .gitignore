@@ -20,3 +20,16 @@ data/
 .env*
 !.envrc
 app/BUILD_TIMESTAMP
+
+# Cache
+.translation-cache/*
+!.translation-cache/cache.db
+benchmark-scores.json
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.backup.*

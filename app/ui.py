@@ -4,25 +4,64 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+from .i18n import t
 
-MONTHS = (
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-)
+
+STATUS_ACTIVE = "Active"
+STATUS_RECENT = "Recent"
+STATUS_STALE = "Stale"
+STATUS_NEVER = "Never"
+
+
+def _month_label(month: int) -> str:
+    return (
+        t("Jan"),
+        t("Feb"),
+        t("Mar"),
+        t("Apr"),
+        t("May"),
+        t("Jun"),
+        t("Jul"),
+        t("Aug"),
+        t("Sep"),
+        t("Oct"),
+        t("Nov"),
+        t("Dec"),
+    )[month - 1]
 
 
 def _clock_label(dt: datetime) -> str:
-    return f"{dt.day} {MONTHS[dt.month - 1]} {dt.year}, {dt:%H:%M}"
+    return t(
+        "{day} {month} {year}, {time}",
+        day=dt.day,
+        month=_month_label(dt.month),
+        year=dt.year,
+        time=f"{dt:%H:%M}",
+    )
+
+
+def presence_label(status: str) -> str:
+    if status == STATUS_ACTIVE:
+        return t("Active")
+    if status == STATUS_RECENT:
+        return t("Recent")
+    if status == STATUS_STALE:
+        return t("Inactive")
+    return t("Never connected")
+
+
+def js_ui_strings() -> dict[str, str]:
+    return {
+        "justNow": t("just now"),
+        "minuteAgo": t("1 minute ago"),
+        "minutesAgo": t("{minutes} minutes ago"),
+        "hourAgo": t("1 hour ago"),
+        "hoursAgo": t("{hours} hours ago"),
+        "yesterday": t("yesterday"),
+        "daysAgo": t("{days} days ago"),
+        "copied": t("Copied"),
+        "copyFailed": t("Copy failed"),
+    }
 
 
 def parse_utc_instant(raw: str | None) -> datetime | None:
@@ -55,13 +94,13 @@ def format_utc_display(raw: str | None) -> str:
     dt = parse_utc_instant(raw)
     if dt is None:
         return (raw or "").strip()
-    return f"{_clock_label(dt)} UTC"
+    return t("{when} UTC", when=_clock_label(dt))
 
 
 def format_relative(raw: str | None, now: datetime | None = None) -> str:
     dt = parse_utc_instant(raw)
     if dt is None:
-        return "Never"
+        return t("Never")
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:
         now = now.replace(tzinfo=timezone.utc)
@@ -70,18 +109,18 @@ def format_relative(raw: str | None, now: datetime | None = None) -> str:
     delta = now - dt
     seconds = int(delta.total_seconds())
     if seconds < 45:
-        return "just now"
+        return t("just now")
     minutes = max(1, seconds // 60)
     if minutes < 60:
-        return "1 minute ago" if minutes == 1 else f"{minutes} minutes ago"
+        return t("1 minute ago") if minutes == 1 else t("{minutes} minutes ago", minutes=minutes)
     hours = seconds // 3600
     if hours < 24:
-        return "1 hour ago" if hours == 1 else f"{hours} hours ago"
+        return t("1 hour ago") if hours == 1 else t("{hours} hours ago", hours=hours)
     days = seconds // 86400
     if days == 1:
-        return "yesterday"
+        return t("yesterday")
     if days < 7:
-        return f"{days} days ago"
+        return t("{days} days ago", days=days)
     return format_utc_display(raw)
 
 
@@ -104,22 +143,22 @@ def format_cycle_display(raw: str | None) -> str:
     if offset is None:
         return label
     if offset == timedelta(0):
-        return f"{label} UTC"
+        return t("{when} UTC", when=label)
     total_minutes = int(offset.total_seconds() // 60)
     sign = "+" if total_minutes >= 0 else "-"
     hours, minutes = divmod(abs(total_minutes), 60)
     suffix = f"UTC{sign}{hours}"
     if minutes:
         suffix += f":{minutes:02d}"
-    return f"{label} ({suffix})"
+    return t("{when} ({offset})", when=label, offset=suffix)
 
 
 def status_modifier(status: str) -> str:
     return {
-        "Active": "active",
-        "Recent": "recent",
-        "Stale": "stale",
-        "Never": "never",
+        STATUS_ACTIVE: "active",
+        STATUS_RECENT: "recent",
+        STATUS_STALE: "stale",
+        STATUS_NEVER: "never",
     }.get(status, "never")
 
 

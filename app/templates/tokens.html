@@ -1,23 +1,23 @@
 {% extends "base.html" %}
-{% from "_macros.html" import utc_when, status_chip, alert, empty_state %}
-{% block title %}Tokens — CursorPace Sync{% endblock %}
+{% from "_macros.html" import utc_when, status_chip, alert %}
+{% block title %}{{ t("API tokens") }} — CursorPace Sync{% endblock %}
 {% block content %}
 <header class="page-header">
   <div>
-    <h1>API tokens</h1>
-    <p class="lede">One token per machine. The raw secret is shown only at creation.</p>
+    <h1>{{ t("API tokens") }}</h1>
+    <p class="lede">{{ t("Each machine has one API token. The token is shown only when you create it.") }}</p>
   </div>
 </header>
 
 {{ alert("error", error) }}
 
 <section class="panel">
-  <h2>Generate token</h2>
+  <h2>{{ t("Generate token") }}</h2>
   <form class="form-row" method="post" action="/tokens">
-    <label>Machine name
+    <label>{{ t("Machine name") }}
       <input type="text" name="name" maxlength="64" required value="{{ name or '' }}" />
     </label>
-    <button class="btn" type="submit">Generate token</button>
+    <button class="btn" type="submit">{{ t("Generate token") }}</button>
   </form>
 </section>
 
@@ -26,11 +26,11 @@
   <table>
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Prefix</th>
-        <th>Created</th>
-        <th>Last seen</th>
-        <th>Status</th>
+        <th>{{ t("Name") }}</th>
+        <th>{{ t("Token prefix") }}</th>
+        <th>{{ t("Created") }}</th>
+        <th>{{ t("Last seen") }}</th>
+        <th>{{ t("Status") }}</th>
         <th></th>
       </tr>
     </thead>
@@ -43,8 +43,8 @@
         <td>{{ utc_when(d.last_seen_utc, relative=True) }}</td>
         <td>{{ status_chip(d.status) }}</td>
         <td>
-          <form method="post" action="/tokens/{{ d.id }}/delete" onsubmit="return confirm('Revoke the token for {{ d.name }}? The machine will lose access immediately.');">
-            <button class="btn btn-danger" type="submit">Revoke</button>
+          <form method="post" action="/tokens/{{ d.id }}/delete" onsubmit="return confirm({{ t('Revoke the API token for {name}? That machine loses access immediately.', name=d.name)|tojson }});">
+            <button class="btn btn-danger" type="submit">{{ t("Revoke") }}</button>
           </form>
         </td>
       </tr>
@@ -53,6 +53,9 @@
   </table>
 </div>
 {% else %}
-  {{ empty_state("No tokens yet", "Create a machine token, then paste it into that CursorPace app’s sync settings.") }}
+  <div class="empty">
+    <p class="empty-title">{{ t("No tokens yet") }}</p>
+    <p class="muted">{{ t("Create an API token, then paste it into the sync settings in the CursorPace app on that machine.") }}</p>
+  </div>
 {% endif %}
 {% endblock %}

@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% from "_macros.html" import utc_when, status_chip, empty_state %}
-{% block title %}Machines — CursorPace Sync{% endblock %}
+{% from "_macros.html" import utc_when, status_chip %}
+{% block title %}{{ t("Machines") }} — CursorPace Sync{% endblock %}
 {% block content %}
 <header class="page-header">
   <div>
-    <h1>Machines</h1>
-    <p class="lede">Presence is based on the last authenticated push or pull from each token.</p>
+    <h1>{{ t("Machines") }}</h1>
+    <p class="lede">{{ t("Status is based on the last successful sync from each API token.") }}</p>
   </div>
 </header>
 
@@ -14,11 +14,11 @@
   <table>
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Status</th>
-        <th>Last seen</th>
-        <th>Samples at last contact</th>
-        <th>Last push size</th>
+        <th>{{ t("Name") }}</th>
+        <th>{{ t("Status") }}</th>
+        <th>{{ t("Last seen") }}</th>
+        <th>{{ t("Total samples at last sync") }}</th>
+        <th>{{ t("Samples in last sync") }}</th>
       </tr>
     </thead>
     <tbody>
@@ -35,6 +35,9 @@
   </table>
 </div>
 {% else %}
-  {{ empty_state("No machines yet", "Generate a token, then wait for that machine to push or pull.") }}
+  <div class="empty">
+    <p class="empty-title">{{ t("No machines yet") }}</p>
+    <p class="muted">{{ t("Create an API token, then wait for that machine to sync.") }}</p>
+  </div>
 {% endif %}
 {% endblock %}

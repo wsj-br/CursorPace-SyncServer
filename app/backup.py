@@ -8,6 +8,7 @@ import sqlite3
 import zipfile
 from datetime import datetime
 
+from .i18n import t
 from .merge import (
     normalize_decimal,
     normalize_timestamp,
@@ -115,13 +116,13 @@ def parse_import_zip(data: bytes) -> dict[str, object]:
     try:
         zf = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile as exc:
-        raise ValueError("not a valid zip file") from exc
+        raise ValueError(t("This is not a valid ZIP file.")) from exc
 
     with zf:
         names = set(zf.namelist())
         if SERVER_DB_ENTRY in names:
             raise ValueError(
-                "this is a sync server backup; use the server import"
+                t("This is a sync server backup. Use the sync server backup import.")
             )
 
         # manifest.json: allowed to be missing (old backups).
@@ -129,17 +130,20 @@ def parse_import_zip(data: bytes) -> dict[str, object]:
             try:
                 manifest = json.loads(zf.read("manifest.json").decode("utf-8"))
             except (ValueError, UnicodeDecodeError) as exc:
-                raise ValueError("invalid manifest.json") from exc
+                raise ValueError(t("manifest.json is invalid.")) from exc
             if manifest.get("product") != PRODUCT:
                 raise ValueError(
-                    f"unsupported product: {manifest.get('product')!r}"
+                    t(
+                        "Unsupported product: {product}.",
+                        product=manifest.get("product"),
+                    )
                 )
             version = manifest.get("formatVersion", 1)
             if isinstance(version, bool) or not isinstance(version, int):
-                raise ValueError("invalid formatVersion")
+                raise ValueError(t("formatVersion is invalid."))
             if version > FORMAT_VERSION:
                 raise ValueError(
-                    f"unsupported formatVersion: {version}"
+                    t("Unsupported formatVersion: {version}.", version=version)
                 )
 
         # settings.json bounds (missing -> no cycles).
@@ -151,7 +155,7 @@ def parse_import_zip(data: bytes) -> dict[str, object]:
                     zf.read("settings.json").decode("utf-8")
                 )
             except (ValueError, UnicodeDecodeError) as exc:
-                raise ValueError("invalid settings.json") from exc
+                raise ValueError(t("settings.json is invalid.")) from exc
             raw_active = settings.get("activeCycle")
             if isinstance(raw_active, dict):
                 start = raw_active.get("cycleStart")
@@ -189,38 +193,55 @@ def parse_import_zip(data: bytes) -> dict[str, object]:
                     zf.read("usage-samples.json").decode("utf-8")
                 )
             except (ValueError, UnicodeDecodeError) as exc:
-                raise ValueError("invalid usage-samples.json") from exc
+                raise ValueError(t("usage-samples.json is invalid.")) from exc
             raw_cycle = usage.get("cycleStartUtc")
             if raw_cycle is not None:
                 if not isinstance(raw_cycle, str):
-                    raise ValueError("invalid cycleStartUtc")
+                    raise ValueError(t("cycleStartUtc is invalid."))
                 try:
                     cycle_start_utc = normalize_timestamp(raw_cycle)
                 except ValueError as exc:
                     raise ValueError(
-                        f"invalid cycleStartUtc: {raw_cycle!r}"
+                        t("cycleStartUtc is invalid: {value}.", value=raw_cycle)
                     ) from exc
             raw_samples = usage.get("samples", [])
             if not isinstance(raw_samples, list):
-                raise ValueError("invalid samples list")
+                raise ValueError(t("The usage samples list is invalid."))
             for i, entry in enumerate(raw_samples):
                 if not isinstance(entry, dict):
-                    raise ValueError(f"samples[{i}]: not an object")
+                    raise ValueError(
+                        t(
+                            "Usage sample {index} is not an object.",
+                            index=i + 1,
+                        )
+                    )
                 for field in ("ts", "cursor", "other"):
                     if field not in entry:
-                        raise ValueError(f"samples[{i}]: missing {field!r}")
+                        raise ValueError(
+                            t(
+                                "Usage sample {index} is missing the field {field}.",
+                                index=i + 1,
+                                field=field,
+                            )
+                        )
                 try:
                     ts = normalize_timestamp(str(entry["ts"]))
                 except ValueError as exc:
                     raise ValueError(
-                        f"samples[{i}]: bad timestamp"
+                        t(
+                            "Usage sample {index} has an invalid timestamp.",
+                            index=i + 1,
+                        )
                     ) from exc
                 try:
                     cursor = normalize_decimal(entry["cursor"])
                     other = normalize_decimal(entry["other"])
                 except ValueError as exc:
                     raise ValueError(
-                        f"samples[{i}]: bad decimal"
+                        t(
+                            "Usage sample {index} has an invalid number.",
+                            index=i + 1,
+                        )
                     ) from exc
                 samples.append(
                     {"ts": ts, "cursor": cursor, "other": other}
@@ -261,12 +282,14 @@ def _require_server_tables(db_bytes: bytes) -> None:
                 )
             }
         except sqlite3.Error as exc:
-            raise ValueError("not a valid SQLite database") from exc
+            raise ValueError(t("sync.db is not a valid SQLite database.")) from exc
     finally:
         conn.close()
     missing = sorted(SERVER_REQUIRED_TABLES - tables)
     if missing:
-        raise ValueError("sync.db is missing tables: " + ", ".join(missing))
+        raise ValueError(
+            t("sync.db is missing tables: {tables}.", tables=", ".join(missing))
+        )
 
 
 def parse_server_import_zip(data: bytes) -> dict[str, object]:
@@ -274,7 +297,7 @@ def parse_server_import_zip(data: bytes) -> dict[str, object]:
     try:
         zf = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile as exc:
-        raise ValueError("not a valid zip file") from exc
+        raise ValueError(t("This is not a valid ZIP file.")) from exc
 
     with zf:
         names = set(zf.namelist())
@@ -283,42 +306,46 @@ def parse_server_import_zip(data: bytes) -> dict[str, object]:
                 "usage-samples.json" in names or "settings.json" in names
             ):
                 raise ValueError(
-                    "this is a CursorPace app backup; use the dataset import"
+                    t("This is a CursorPace app backup. Use the app backup import.")
                 )
-            raise ValueError("missing manifest.json")
+            raise ValueError(t("The ZIP file is missing manifest.json."))
         try:
             manifest = json.loads(zf.read("manifest.json").decode("utf-8"))
         except (ValueError, UnicodeDecodeError) as exc:
-            raise ValueError("invalid manifest.json") from exc
+            raise ValueError(t("manifest.json is invalid.")) from exc
         product = manifest.get("product")
         if product == PRODUCT:
             raise ValueError(
-                "this is a CursorPace app backup; use the dataset import"
+                t("This is a CursorPace app backup. Use the app backup import.")
             )
         if product != SERVER_PRODUCT:
-            raise ValueError(f"unsupported product: {product!r}")
+            raise ValueError(
+                t("Unsupported product: {product}.", product=product)
+            )
         version = manifest.get("formatVersion", 1)
         if isinstance(version, bool) or not isinstance(version, int):
-            raise ValueError("invalid formatVersion")
+            raise ValueError(t("formatVersion is invalid."))
         if version > SERVER_FORMAT_VERSION:
-            raise ValueError(f"unsupported formatVersion: {version}")
+            raise ValueError(
+                t("Unsupported formatVersion: {version}.", version=version)
+            )
 
         if SERVER_DB_ENTRY not in names:
             if "usage-samples.json" in names or "settings.json" in names:
                 raise ValueError(
-                    "this is a CursorPace app backup; use the dataset import"
+                    t("This is a CursorPace app backup. Use the app backup import.")
                 )
-            raise ValueError("missing sync.db")
+            raise ValueError(t("The ZIP file is missing sync.db."))
         if SERVER_SECRET_ENTRY not in names:
-            raise ValueError("missing secret_key")
+            raise ValueError(t("The ZIP file is missing secret_key."))
 
         db_bytes = zf.read(SERVER_DB_ENTRY)
         try:
             secret_key = zf.read(SERVER_SECRET_ENTRY).decode("utf-8").strip()
         except UnicodeDecodeError as exc:
-            raise ValueError("invalid secret_key") from exc
+            raise ValueError(t("secret_key is invalid.")) from exc
         if not secret_key:
-            raise ValueError("empty secret_key")
+            raise ValueError(t("secret_key is empty."))
         _require_server_tables(db_bytes)
 
     return {"db_bytes": db_bytes, "secret_key": secret_key}

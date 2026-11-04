@@ -6,9 +6,9 @@
     Github
   </a>
   <span class="site-footer-sep" aria-hidden="true">·</span>
-  <span>Version {{ app_version }}</span>
+  <span>{{ t("Version {version}", version=app_version) }}</span>
   <span class="site-footer-sep" aria-hidden="true">·</span>
-  <span>Built {{ build_timestamp }}</span>
+  <span>{{ t("Built: {when}", when=build_timestamp) }}</span>
   <span class="site-footer-sep" aria-hidden="true">·</span>
   <a href="{{ license_url }}" rel="noopener noreferrer" target="_blank">{{ copyright }}</a>
 </footer>

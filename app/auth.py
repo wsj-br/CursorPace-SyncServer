@@ -9,6 +9,8 @@ import secrets
 
 from itsdangerous import BadSignature, URLSafeSerializer
 
+from .i18n import t
+
 SESSION_COOKIE = "cursorpace_session"
 DEFAULT_ADMIN_PASSWORD = "cursorpace01"
 MIN_ADMIN_PASSWORD_LENGTH = 8
@@ -53,13 +55,13 @@ def is_default_admin_password(password: str) -> bool:
 
 def validate_new_admin_password(password: str, confirm: str) -> str | None:
     if not password:
-        return "Enter a new password"
+        return t("Enter a new password.")
     if len(password) < MIN_ADMIN_PASSWORD_LENGTH:
-        return f"Use at least {MIN_ADMIN_PASSWORD_LENGTH} characters"
+        return t("Use at least {count} characters.", count=MIN_ADMIN_PASSWORD_LENGTH)
     if is_default_admin_password(password):
-        return "Choose something other than the default password"
+        return t("Choose a password other than the default password.")
     if password != confirm:
-        return "Passwords do not match"
+        return t("Passwords do not match.")
     return None
 
 

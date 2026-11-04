@@ -1,25 +1,27 @@
-{% macro utc_when(value, relative=False, empty="Never", compact=False, metric=False) %}
+{% macro utc_when(value, relative=False, empty=None, compact=False, metric=False) %}
+  {% set empty_label = empty if empty is not none else t("Never") %}
   {% if value %}
     <span class="when{% if compact %} when-compact{% endif %}">
       {% if relative %}<span class="{% if metric %}metric {% endif %}when-rel" data-relative>{{ value|relative }}</span>{% endif %}
       <time datetime="{{ value|utc_iso }}" data-utc>{{ value|utc_display }}</time>
     </span>
   {% else %}
-    {% if metric %}<p class="metric">{{ empty }}</p>{% endif %}
-    <span class="muted">{{ empty if not metric else "No machine has checked in" }}</span>
+    {% if metric %}<p class="metric">{{ empty_label }}</p>{% endif %}
+    <span class="muted">{{ empty_label if not metric else t("No machine has connected yet") }}</span>
   {% endif %}
 {% endmacro %}
 
-{% macro cycle_when(value, empty="None") %}
+{% macro cycle_when(value, empty=None) %}
+  {% set empty_label = empty if empty is not none else t("Not set") %}
   {% if value %}
     <time datetime="{{ value }}">{{ value|cycle_display }}</time>
   {% else %}
-    <span class="muted">{{ empty }}</span>
+    <span class="muted">{{ empty_label }}</span>
   {% endif %}
 {% endmacro %}
 
 {% macro status_chip(status) %}
-  <span class="chip chip-{{ status|status_mod }}">{{ status }}</span>
+  <span class="chip chip-{{ status|status_mod }}">{{ presence_label(status) }}</span>
 {% endmacro %}
 
 {% macro alert(kind, message) %}

@@ -1,0 +1,5126 @@
+{
+  "37076331": {
+    "source": "View usage data",
+    "translated": {
+      "es": "Ver datos de uso",
+      "de": "Nutzungsdaten anzeigen",
+      "pt-BR": "Ver dados de uso",
+      "fr": "Afficher les données d'utilisation",
+      "zh-Hans": "查看使用数据",
+      "ko": "사용량 데이터 보기",
+      "hi": "उपयोग डेटा देखें",
+      "ja": "使用状況データを表示",
+      "zh-Hant": "檢視使用資料"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 12
+      }
+    ]
+  },
+  "94757940": {
+    "source": "No usage samples yet",
+    "translated": {
+      "es": "Aún no hay muestras de uso",
+      "de": "Noch keine Nutzungsdaten",
+      "pt-BR": "Nenhuma amostra de uso ainda",
+      "fr": "Aucun échantillon d'utilisation pour l'instant",
+      "zh-Hans": "暂无使用样本",
+      "ko": "아직 사용량 샘플 없음",
+      "hi": "अभी तक कोई उपयोग नमूने नहीं",
+      "ja": "使用状況サンプルはまだありません",
+      "zh-Hant": "尚無使用樣本"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 29
+      },
+      {
+        "file": "app/templates/data.html",
+        "line": 20
+      },
+      {
+        "file": "app/templates/data.html",
+        "line": 83
+      }
+    ]
+  },
+  "efb018d5": {
+    "source": "Enter a new password.",
+    "translated": {
+      "es": "Introduce una nueva contraseña.",
+      "de": "Geben Sie ein neues Passwort ein.",
+      "pt-BR": "Digite uma nova senha.",
+      "fr": "Saisir un nouveau mot de passe.",
+      "zh-Hans": "输入新密码。",
+      "ko": "새 비밀번호를 입력하세요.",
+      "hi": "नया पासवर्ड दर्ज करें।",
+      "ja": "新しいパスワードを入力してください。",
+      "zh-Hant": "輸入新密碼。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/auth.py",
+        "line": 58
+      }
+    ]
+  },
+  "16c17d0e": {
+    "source": "Use at least {count} characters.",
+    "translated": {
+      "es": "Usa al menos {count} caracteres.",
+      "de": "Verwenden Sie mindestens {count} Zeichen.",
+      "pt-BR": "Use pelo menos {count} caracteres.",
+      "fr": "Utiliser au moins {count} caractères.",
+      "zh-Hans": "至少使用 {count} 个字符。",
+      "ko": "최소 {count}자 이상 사용하세요.",
+      "hi": "कम से कम {count} वर्णों का उपयोग करें।",
+      "ja": "{count}文字以上を使用してください。",
+      "zh-Hant": "請使用至少 {count} 個字元。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/auth.py",
+        "line": 60
+      }
+    ]
+  },
+  "5c816fb5": {
+    "source": "Choose a password other than the default password.",
+    "translated": {
+      "es": "Elige una contraseña distinta a la predeterminada.",
+      "de": "Wählen Sie ein anderes Passwort als das Standardpasswort.",
+      "pt-BR": "Escolha uma senha diferente da senha padrão.",
+      "fr": "Choisir un mot de passe autre que le mot de passe par défaut.",
+      "zh-Hans": "请勿使用默认密码。",
+      "ko": "기본 비밀번호가 아닌 다른 비밀번호를 선택하세요.",
+      "hi": "डिफ़ॉल्ट पासवर्ड के अलावा कोई अन्य पासवर्ड चुनें।",
+      "ja": "デフォルトパスワード以外のパスワードを選択してください。",
+      "zh-Hant": "請選擇非預設密碼。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/auth.py",
+        "line": 62
+      }
+    ]
+  },
+  "01b0a98f": {
+    "source": "Passwords do not match.",
+    "translated": {
+      "es": "Las contraseñas no coinciden.",
+      "de": "Passwörter stimmen nicht überein.",
+      "pt-BR": "As senhas não correspondem.",
+      "fr": "Les mots de passe ne correspondent pas.",
+      "zh-Hans": "密码不匹配。",
+      "ko": "비밀번호가 일치하지 않습니다.",
+      "hi": "पासवर्ड मेल नहीं खाते।",
+      "ja": "パスワードが一致しません。",
+      "zh-Hant": "密碼不符。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/auth.py",
+        "line": 64
+      }
+    ]
+  },
+  "fa0d378e": {
+    "source": "This is not a valid ZIP file.",
+    "translated": {
+      "es": "Este no es un archivo ZIP válido.",
+      "de": "Dies ist keine gültige ZIP-Datei.",
+      "pt-BR": "Este não é um arquivo ZIP válido.",
+      "fr": "Ce n'est pas un fichier ZIP valide.",
+      "zh-Hans": "这不是有效的 ZIP 文件。",
+      "ko": "유효한 ZIP 파일이 아닙니다.",
+      "hi": "यह एक वैध ज़िप फ़ाइल नहीं है।",
+      "ja": "これは有効なZIPファイルではありません。",
+      "zh-Hant": "這不是有效的 ZIP 檔案。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 119
+      },
+      {
+        "file": "app/backup.py",
+        "line": 300
+      }
+    ]
+  },
+  "06d89e2b": {
+    "source": "This is a sync server backup. Use the sync server backup import.",
+    "translated": {
+      "es": "Esta es una copia de seguridad del servidor de sincronización. Usa la importación de copia de seguridad del servidor de sincronización.",
+      "de": "Dies ist ein Sync-Server-Backup. Verwenden Sie den Sync-Server-Backup-Import.",
+      "pt-BR": "Este é um backup do servidor de sincronização. Use a importação de backup do servidor de sincronização.",
+      "fr": "Ceci est une sauvegarde de serveur de synchronisation. Utilisez l'importation de sauvegarde de serveur de synchronisation.",
+      "zh-Hans": "这是同步服务器备份。请使用同步服务器备份导入功能。",
+      "ko": "이것은 동기화 서버 백업입니다. 동기화 서버 백업 가져오기를 사용하세요.",
+      "hi": "यह एक सिंक सर्वर बैकअप है। सिंक सर्वर बैकअप आयात का उपयोग करें।",
+      "ja": "これは同期サーバーのバックアップです。同期サーバーのバックアップインポートを使用してください。",
+      "zh-Hant": "這是同步伺服器備份。請使用同步伺服器備份匯入功能。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 125
+      }
+    ]
+  },
+  "6f3c56be": {
+    "source": "manifest.json is invalid.",
+    "translated": {
+      "es": "manifest.json no es válido.",
+      "de": "manifest.json ist ungültig.",
+      "pt-BR": "manifest.json é inválido.",
+      "fr": "manifest.json est invalide.",
+      "zh-Hans": "manifest.json 无效。",
+      "ko": "manifest.json이 유효하지 않습니다.",
+      "hi": "manifest.json अमान्य है।",
+      "ja": "manifest.jsonが無効です。",
+      "zh-Hant": "manifest.json 無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 133
+      },
+      {
+        "file": "app/backup.py",
+        "line": 315
+      }
+    ]
+  },
+  "ee03a4fa": {
+    "source": "Unsupported product: {product}.",
+    "translated": {
+      "es": "Producto no compatible: {product}.",
+      "de": "Nicht unterstütztes Produkt: {product}.",
+      "pt-BR": "Produto não suportado: {product}.",
+      "fr": "Produit non pris en charge : {product}.",
+      "zh-Hans": "不支持的产品：{product}。",
+      "ko": "지원되지 않는 제품: {product}.",
+      "hi": "असमर्थित उत्पाद: {product}।",
+      "ja": "サポートされていない製品: {product}",
+      "zh-Hant": "不支援的產品：{product}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 136
+      },
+      {
+        "file": "app/backup.py",
+        "line": 323
+      }
+    ]
+  },
+  "85a602f2": {
+    "source": "formatVersion is invalid.",
+    "translated": {
+      "es": "formatVersion no es válido.",
+      "de": "formatVersion ist ungültig.",
+      "pt-BR": "formatVersion é inválido.",
+      "fr": "formatVersion est invalide.",
+      "zh-Hans": "formatVersion 无效。",
+      "ko": "formatVersion이 유효하지 않습니다.",
+      "hi": "formatVersion अमान्य है।",
+      "ja": "formatVersionが無効です。",
+      "zh-Hant": "formatVersion 無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 143
+      },
+      {
+        "file": "app/backup.py",
+        "line": 327
+      }
+    ]
+  },
+  "b68e88c1": {
+    "source": "Unsupported formatVersion: {version}.",
+    "translated": {
+      "es": "formatVersion no compatible: {version}.",
+      "de": "Nicht unterstützte formatVersion: {version}.",
+      "pt-BR": "formatVersion não suportado: {version}.",
+      "fr": "formatVersion non pris en charge : {version}.",
+      "zh-Hans": "不支持的 formatVersion：{version}。",
+      "ko": "지원되지 않는 formatVersion: {version}.",
+      "hi": "असमर्थित formatVersion: {version}।",
+      "ja": "サポートされていないformatVersion: {version}",
+      "zh-Hant": "不支援的 formatVersion：{version}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 146
+      },
+      {
+        "file": "app/backup.py",
+        "line": 330
+      }
+    ]
+  },
+  "0fe235a7": {
+    "source": "settings.json is invalid.",
+    "translated": {
+      "es": "settings.json no es válido.",
+      "de": "settings.json ist ungültig.",
+      "pt-BR": "settings.json é inválido.",
+      "fr": "settings.json est invalide.",
+      "zh-Hans": "settings.json 无效。",
+      "ko": "settings.json이 유효하지 않습니다.",
+      "hi": "settings.json अमान्य है।",
+      "ja": "settings.jsonが無効です。",
+      "zh-Hant": "settings.json 無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 158
+      }
+    ]
+  },
+  "6c6a5a43": {
+    "source": "usage-samples.json is invalid.",
+    "translated": {
+      "es": "usage-samples.json no es válido.",
+      "de": "usage-samples.json ist ungültig.",
+      "pt-BR": "usage-samples.json é inválido.",
+      "fr": "usage-samples.json est invalide.",
+      "zh-Hans": "usage-samples.json 无效。",
+      "ko": "usage-samples.json이 유효하지 않습니다.",
+      "hi": "usage-samples.json अमान्य है।",
+      "ja": "usage-samples.jsonが無効です。",
+      "zh-Hant": "usage-samples.json 無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 196
+      }
+    ]
+  },
+  "047d5afb": {
+    "source": "cycleStartUtc is invalid.",
+    "translated": {
+      "es": "cycleStartUtc no es válido.",
+      "de": "cycleStartUtc ist ungültig.",
+      "pt-BR": "cycleStartUtc é inválido.",
+      "fr": "cycleStartUtc est invalide.",
+      "zh-Hans": "cycleStartUtc 无效。",
+      "ko": "cycleStartUtc가 유효하지 않습니다.",
+      "hi": "cycleStartUtc अमान्य है।",
+      "ja": "cycleStartUtcが無効です。",
+      "zh-Hant": "cycleStartUtc 無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 200
+      }
+    ]
+  },
+  "50d7d51b": {
+    "source": "cycleStartUtc is invalid: {value}.",
+    "translated": {
+      "es": "cycleStartUtc no es válido: {value}.",
+      "de": "cycleStartUtc ist ungültig: {value}.",
+      "pt-BR": "cycleStartUtc é inválido: {value}.",
+      "fr": "cycleStartUtc est invalide : {value}.",
+      "zh-Hans": "cycleStartUtc 无效：{value}。",
+      "ko": "cycleStartUtc가 유효하지 않습니다: {value}.",
+      "hi": "cycleStartUtc अमान्य है: {value}।",
+      "ja": "cycleStartUtcが無効です: {value}",
+      "zh-Hant": "cycleStartUtc 無效：{value}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 205
+      }
+    ]
+  },
+  "f82fe7c4": {
+    "source": "The usage samples list is invalid.",
+    "translated": {
+      "es": "La lista de muestras de uso no es válida.",
+      "de": "Die Liste der Nutzungsdaten ist ungültig.",
+      "pt-BR": "A lista de amostras de uso é inválida.",
+      "fr": "La liste des échantillons d'utilisation est invalide.",
+      "zh-Hans": "使用样本列表无效。",
+      "ko": "사용량 샘플 목록이 유효하지 않습니다.",
+      "hi": "उपयोग नमूने सूची अमान्य है।",
+      "ja": "使用状況サンプルリストが無効です。",
+      "zh-Hant": "使用樣本清單無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 209
+      }
+    ]
+  },
+  "e90bc495": {
+    "source": "Usage sample {index} is not an object.",
+    "translated": {
+      "es": "La muestra de uso {index} no es un objeto.",
+      "de": "Nutzungsdatensatz {index} ist kein Objekt.",
+      "pt-BR": "Amostra de uso {index} não é um objeto.",
+      "fr": "L'échantillon d'utilisation {index} n'est pas un objet.",
+      "zh-Hans": "使用样本 {index} 不是一个对象。",
+      "ko": "사용량 샘플 {index}가 객체가 아닙니다.",
+      "hi": "उपयोग नमूना {index} एक ऑब्जेक्ट नहीं है।",
+      "ja": "使用状況サンプル{index}はオブジェクトではありません。",
+      "zh-Hant": "使用樣本 {index} 不是物件。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 213
+      }
+    ]
+  },
+  "27991f04": {
+    "source": "Usage sample {index} is missing the field {field}.",
+    "translated": {
+      "es": "A la muestra de uso {index} le falta el campo {field}.",
+      "de": "Nutzungsdatensatz {index} fehlt das Feld {field}.",
+      "pt-BR": "Amostra de uso {index} está faltando o campo {field}.",
+      "fr": "L'échantillon d'utilisation {index} ne contient pas le champ {field}.",
+      "zh-Hans": "使用样本 {index} 缺少字段 {field}。",
+      "ko": "사용량 샘플 {index}에 {field} 필드가 없습니다.",
+      "hi": "उपयोग नमूना {index} में {field} फ़ील्ड गायब है।",
+      "ja": "使用状況サンプル{index}にはフィールド{field}がありません。",
+      "zh-Hant": "使用樣本 {index} 缺少欄位 {field}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 221
+      }
+    ]
+  },
+  "e0c9e71e": {
+    "source": "Usage sample {index} has an invalid timestamp.",
+    "translated": {
+      "es": "La muestra de uso {index} tiene una marca de tiempo no válida.",
+      "de": "Nutzungsdatensatz {index} hat einen ungültigen Zeitstempel.",
+      "pt-BR": "Amostra de uso {index} tem um carimbo de data/hora inválido.",
+      "fr": "L'échantillon d'utilisation {index} contient un horodatage invalide.",
+      "zh-Hans": "使用样本 {index} 的时间戳无效。",
+      "ko": "사용량 샘플 {index}의 타임스탬프가 유효하지 않습니다.",
+      "hi": "उपयोग नमूना {index} में एक अमान्य टाइमस्टैम्प है।",
+      "ja": "使用状況サンプル{index}のタイムスタンプが無効です。",
+      "zh-Hant": "使用樣本 {index} 的時間戳記無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 231
+      }
+    ]
+  },
+  "b409aad8": {
+    "source": "Usage sample {index} has an invalid number.",
+    "translated": {
+      "es": "La muestra de uso {index} tiene un número no válido.",
+      "de": "Nutzungsdatensatz {index} hat eine ungültige Zahl.",
+      "pt-BR": "Amostra de uso {index} tem um número inválido.",
+      "fr": "L'échantillon d'utilisation {index} contient un nombre invalide.",
+      "zh-Hans": "使用样本 {index} 的数字无效。",
+      "ko": "사용량 샘플 {index}의 숫자가 유효하지 않습니다.",
+      "hi": "उपयोग नमूना {index} में एक अमान्य संख्या है।",
+      "ja": "使用状況サンプル{index}の数値が無効です。",
+      "zh-Hant": "使用樣本 {index} 的數字無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 241
+      }
+    ]
+  },
+  "c70970dd": {
+    "source": "sync.db is not a valid SQLite database.",
+    "translated": {
+      "es": "sync.db no es una base de datos SQLite válida.",
+      "de": "sync.db ist keine gültige SQLite-Datenbank.",
+      "pt-BR": "sync.db não é um banco de dados SQLite válido.",
+      "fr": "sync.db n'est pas une base de données SQLite valide.",
+      "zh-Hans": "sync.db 不是有效的 SQLite 数据库。",
+      "ko": "sync.db는 유효한 SQLite 데이터베이스가 아닙니다.",
+      "hi": "sync.db एक वैध SQLite डेटाबेस नहीं है।",
+      "ja": "sync.dbは有効なSQLiteデータベースではありません。",
+      "zh-Hant": "sync.db 不是有效的 SQLite 資料庫。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 285
+      }
+    ]
+  },
+  "3d16e77d": {
+    "source": "sync.db is missing tables: {tables}.",
+    "translated": {
+      "es": "A sync.db le faltan tablas: {tables}.",
+      "de": "sync.db fehlen Tabellen: {tables}.",
+      "pt-BR": "sync.db está faltando tabelas: {tables}.",
+      "fr": "sync.db ne contient pas les tables : {tables}.",
+      "zh-Hans": "sync.db 缺少表：{tables}。",
+      "ko": "sync.db에 테이블이 없습니다: {tables}.",
+      "hi": "sync.db में तालिकाएँ गायब हैं: {tables}।",
+      "ja": "sync.dbにはテーブル: {tables}がありません。",
+      "zh-Hant": "sync.db 缺少資料表：{tables}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 291
+      }
+    ]
+  },
+  "9e633a42": {
+    "source": "This is a CursorPace app backup. Use the app backup import.",
+    "translated": {
+      "es": "Esta es una copia de seguridad de la aplicación CursorPace. Usa la importación de copia de seguridad de la aplicación.",
+      "de": "Dies ist ein CursorPace App-Backup. Verwenden Sie den App-Backup-Import.",
+      "pt-BR": "Este é um backup do aplicativo CursorPace. Use a importação de backup do aplicativo.",
+      "fr": "Ceci est une sauvegarde d'application CursorPace. Utilisez l'importation de sauvegarde d'application.",
+      "zh-Hans": "这是 CursorPace 应用备份。请使用应用备份导入功能。",
+      "ko": "이것은 CursorPace 앱 백업입니다. 앱 백업 가져오기를 사용하세요.",
+      "hi": "यह एक CursorPace ऐप बैकअप है। ऐप बैकअप आयात का उपयोग करें।",
+      "ja": "これはCursorPaceアプリのバックアップです。アプリのバックアップインポートを使用してください。",
+      "zh-Hant": "這是 CursorPace 應用程式備份。請使用應用程式備份匯入功能。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 309
+      },
+      {
+        "file": "app/backup.py",
+        "line": 319
+      },
+      {
+        "file": "app/backup.py",
+        "line": 336
+      }
+    ]
+  },
+  "aad15256": {
+    "source": "The ZIP file is missing manifest.json.",
+    "translated": {
+      "es": "Al archivo ZIP le falta manifest.json.",
+      "de": "Der ZIP-Datei fehlt manifest.json.",
+      "pt-BR": "O arquivo ZIP está faltando manifest.json.",
+      "fr": "Le fichier ZIP ne contient pas manifest.json.",
+      "zh-Hans": "ZIP 文件缺少 manifest.json。",
+      "ko": "ZIP 파일에 manifest.json이 없습니다.",
+      "hi": "ज़िप फ़ाइल में manifest.json गायब है।",
+      "ja": "ZIPファイルにmanifest.jsonがありません。",
+      "zh-Hant": "ZIP 檔案缺少 manifest.json。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 311
+      }
+    ]
+  },
+  "ccb2845b": {
+    "source": "The ZIP file is missing sync.db.",
+    "translated": {
+      "es": "Al archivo ZIP le falta sync.db.",
+      "de": "Der ZIP-Datei fehlt sync.db.",
+      "pt-BR": "O arquivo ZIP está faltando sync.db.",
+      "fr": "Le fichier ZIP ne contient pas sync.db.",
+      "zh-Hans": "ZIP 文件缺少 sync.db。",
+      "ko": "ZIP 파일에 sync.db가 없습니다.",
+      "hi": "ज़िप फ़ाइल में sync.db गायब है।",
+      "ja": "ZIPファイルにsync.dbがありません。",
+      "zh-Hant": "ZIP 檔案缺少 sync.db。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 338
+      }
+    ]
+  },
+  "4e9e158c": {
+    "source": "The ZIP file is missing secret_key.",
+    "translated": {
+      "es": "Al archivo ZIP le falta secret_key.",
+      "de": "Der ZIP-Datei fehlt secret_key.",
+      "pt-BR": "O arquivo ZIP está faltando secret_key.",
+      "fr": "Le fichier ZIP ne contient pas secret_key.",
+      "zh-Hans": "ZIP 文件缺少 secret_key。",
+      "ko": "ZIP 파일에 secret_key가 없습니다.",
+      "hi": "ज़िप फ़ाइल में secret_key गायब है।",
+      "ja": "ZIPファイルにsecret_keyがありません。",
+      "zh-Hant": "ZIP 檔案缺少 secret_key。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 340
+      }
+    ]
+  },
+  "4499590d": {
+    "source": "secret_key is invalid.",
+    "translated": {
+      "es": "secret_key no es válida.",
+      "de": "secret_key ist ungültig.",
+      "pt-BR": "secret_key é inválida.",
+      "fr": "secret_key est invalide.",
+      "zh-Hans": "secret_key 无效。",
+      "ko": "secret_key가 유효하지 않습니다.",
+      "hi": "secret_key अमान्य है।",
+      "ja": "secret_keyが無効です。",
+      "zh-Hant": "secret_key 無效。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 346
+      }
+    ]
+  },
+  "ff72bc18": {
+    "source": "secret_key is empty.",
+    "translated": {
+      "es": "secret_key está vacía.",
+      "de": "secret_key ist leer.",
+      "pt-BR": "secret_key está vazia.",
+      "fr": "secret_key est vide.",
+      "zh-Hans": "secret_key 为空。",
+      "ko": "secret_key가 비어 있습니다.",
+      "hi": "secret_key खाली है।",
+      "ja": "secret_keyが空です。",
+      "zh-Hant": "secret_key 為空。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/backup.py",
+        "line": 348
+      }
+    ]
+  },
+  "74867a41": {
+    "source": "Incorrect password.",
+    "translated": {
+      "es": "Contraseña incorrecta.",
+      "de": "Falsches Passwort.",
+      "pt-BR": "Senha incorreta.",
+      "fr": "Mot de passe incorrect.",
+      "zh-Hans": "密码不正确。",
+      "ko": "비밀번호가 올바르지 않습니다.",
+      "hi": "गलत पासवर्ड।",
+      "ja": "パスワードが正しくありません。",
+      "zh-Hant": "密碼不正確。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/main.py",
+        "line": 618
+      }
+    ]
+  },
+  "cfab7784": {
+    "source": "Enter a machine name from 1 to 64 characters.",
+    "translated": {
+      "es": "Introduce un nombre de máquina de 1 a 64 caracteres.",
+      "de": "Geben Sie einen Maschinennamen mit 1 bis 64 Zeichen ein.",
+      "pt-BR": "Digite um nome de máquina de 1 a 64 caracteres.",
+      "fr": "Saisir un nom de machine de 1 à 64 caractères.",
+      "zh-Hans": "请输入 1 到 64 个字符的机器名称。",
+      "ko": "1자에서 64자 사이의 머신 이름을 입력하세요.",
+      "hi": "1 से 64 वर्णों का मशीन नाम दर्ज करें।",
+      "ja": "1～64文字のマシン名を入力してください。",
+      "zh-Hant": "請輸入 1 到 64 個字元的機器名稱。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/main.py",
+        "line": 735
+      }
+    ]
+  },
+  "c495fd1d": {
+    "source": "Merge complete. New usage samples: {accepted}. Already stored: {duplicates}. Past billing cycles: {history}.",
+    "translated": {
+      "es": "Fusión completada. Nuevas muestras de uso: {accepted}. Ya almacenadas: {duplicates}. Ciclos de facturación anteriores: {history}.",
+      "de": "Zusammenführung abgeschlossen. Neue Nutzungsdatensätze: {accepted}. Bereits gespeichert: {duplicates}. Vergangene Abrechnungszyklen: {history}.",
+      "pt-BR": "Mesclagem concluída. Novas amostras de uso: {accepted}. Já armazenadas: {duplicates}. Ciclos de faturamento anteriores: {history}.",
+      "fr": "Fusion terminée. Nouveaux échantillons d'utilisation : {accepted}. Déjà stockés : {duplicates}. Cycles de facturation passés : {history}.",
+      "zh-Hans": "合并完成。新增使用样本：{accepted}。已存储：{duplicates}。历史计费周期：{history}。",
+      "ko": "병합 완료. 새 사용량 샘플: {accepted}. 이미 저장됨: {duplicates}. 지난 청구 주기: {history}.",
+      "hi": "विलय पूर्ण। नए उपयोग नमूने: {accepted}। पहले से संग्रहीत: {duplicates}। पिछले बिलिंग चक्र: {history}।",
+      "ja": "マージが完了しました。新規使用状況サンプル: {accepted}。既存: {duplicates}。過去の請求サイクル: {history}。",
+      "zh-Hant": "合併完成。新使用樣本：{accepted}。已儲存：{duplicates}。過去的計費週期：{history}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/main.py",
+        "line": 930
+      }
+    ]
+  },
+  "5d2218fb": {
+    "source": "Import complete. Usage samples: {accepted}. Past billing cycles: {history}.",
+    "translated": {
+      "es": "Importación completada. Muestras de uso: {accepted}. Ciclos de facturación anteriores: {history}.",
+      "de": "Import abgeschlossen. Nutzungsdatensätze: {accepted}. Vergangene Abrechnungszyklen: {history}.",
+      "pt-BR": "Importação concluída. Amostras de uso: {accepted}. Ciclos de faturamento anteriores: {history}.",
+      "fr": "Importation terminée. Échantillons d'utilisation : {accepted}. Cycles de facturation passés : {history}.",
+      "zh-Hans": "导入完成。使用样本：{accepted}。历史计费周期：{history}。",
+      "ko": "가져오기 완료. 사용량 샘플: {accepted}. 지난 청구 주기: {history}.",
+      "hi": "आयात पूर्ण। उपयोग नमूने: {accepted}। पिछले बिलिंग चक्र: {history}।",
+      "ja": "インポートが完了しました。使用状況サンプル: {accepted}。過去の請求サイクル: {history}。",
+      "zh-Hant": "匯入完成。使用樣本：{accepted}。過去的計費週期：{history}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/main.py",
+        "line": 970
+      }
+    ]
+  },
+  "6b17b1b8": {
+    "source": "Confirm that this import replaces the database, API tokens, administrator password, and session secret.",
+    "translated": {
+      "es": "Confirma que esta importación reemplaza la base de datos, los tokens de API, la contraseña de administrador y el secreto de sesión.",
+      "de": "Bestätigen Sie, dass dieser Import die Datenbank, API-Token, das Administratorpasswort und das Sitzungsgeheimnis ersetzt.",
+      "pt-BR": "Confirme que esta importação substitui o banco de dados, tokens de API, senha do administrador e o segredo da sessão.",
+      "fr": "Confirmez que cette importation remplace la base de données, les jetons API, le mot de passe administrateur et le secret de session.",
+      "zh-Hans": "确认此导入将替换数据库、API 令牌、管理员密码和会话密钥。",
+      "ko": "이 가져오기가 데이터베이스, API 토큰, 관리자 비밀번호 및 세션 보안 키를 대체하는지 확인하세요.",
+      "hi": "पुष्टि करें कि यह आयात डेटाबेस, एपीआई टोकन, व्यवस्थापक पासवर्ड और सत्र रहस्य को बदल देगा।",
+      "ja": "このインポートにより、データベース、APIトークン、管理者パスワード、およびセッションシークレットが置き換えられることを確認してください。",
+      "zh-Hant": "請確認此匯入將取代資料庫、API 權杖、管理員密碼和工作階段密鑰。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/main.py",
+        "line": 990
+      }
+    ]
+  },
+  "d21fab23": {
+    "source": "Restored the sync server backup. API tokens, the administrator password, and the session secret now match the ZIP file.",
+    "translated": {
+      "es": "Copia de seguridad del servidor de sincronización restaurada. Los tokens de API, la contraseña de administrador y el secreto de sesión ahora coinciden con el archivo ZIP.",
+      "de": "Sync-Server-Backup wiederhergestellt. API-Token, das Administratorpasswort und das Sitzungsgeheimnis stimmen nun mit der ZIP-Datei überein.",
+      "pt-BR": "Backup do servidor de sincronização restaurado. Tokens de API, a senha do administrador e o segredo da sessão agora correspondem ao arquivo ZIP.",
+      "fr": "Sauvegarde du serveur de synchronisation restaurée. Les jetons API, le mot de passe administrateur et le secret de session correspondent maintenant au fichier ZIP.",
+      "zh-Hans": "已恢复同步服务器备份。API 令牌、管理员密码和会话密钥现在与 ZIP 文件中的内容匹配。",
+      "ko": "동기화 서버 백업을 복원했습니다. 이제 API 토큰, 관리자 비밀번호 및 세션 보안 키가 ZIP 파일과 일치합니다.",
+      "hi": "सिंक सर्वर बैकअप पुनर्स्थापित किया गया। एपीआई टोकन, व्यवस्थापक पासवर्ड और सत्र रहस्य अब ज़िप फ़ाइल से मेल खाते हैं।",
+      "ja": "同期サーバーのバックアップを復元しました。APIトークン、管理者パスワード、およびセッションシークレットがZIPファイルと一致するようになりました。",
+      "zh-Hant": "已還原同步伺服器備份。API 權杖、管理員密碼和工作階段密鑰現在與 ZIP 檔案相符。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/main.py",
+        "line": 1024
+      }
+    ]
+  },
+  "e68564f2": {
+    "source": "Jan",
+    "translated": {
+      "es": "Ene",
+      "fr": "Janv.",
+      "pt-BR": "Jan",
+      "de": "Jan",
+      "zh-Hans": "1月",
+      "ja": "1月",
+      "ko": "1월",
+      "hi": "जन",
+      "zh-Hant": "一月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 18
+      }
+    ]
+  },
+  "ea171d54": {
+    "source": "Feb",
+    "translated": {
+      "es": "Feb",
+      "fr": "Févr.",
+      "pt-BR": "Fev",
+      "de": "Feb",
+      "zh-Hans": "2月",
+      "ja": "2月",
+      "ko": "2월",
+      "hi": "फ़र",
+      "zh-Hant": "二月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 19
+      }
+    ]
+  },
+  "7ce6b228": {
+    "source": "Mar",
+    "translated": {
+      "es": "Mar",
+      "fr": "Mars",
+      "pt-BR": "Mar",
+      "de": "Mär",
+      "zh-Hans": "3月",
+      "ja": "3月",
+      "ko": "3월",
+      "hi": "मार्च",
+      "zh-Hant": "三月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 20
+      }
+    ]
+  },
+  "6d7215c4": {
+    "source": "Apr",
+    "translated": {
+      "es": "Abr",
+      "fr": "Avr.",
+      "pt-BR": "Abr",
+      "de": "Apr",
+      "zh-Hans": "4月",
+      "ja": "4月",
+      "ko": "4월",
+      "hi": "अप्रैल",
+      "zh-Hant": "四月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 21
+      }
+    ]
+  },
+  "195fbb57": {
+    "source": "May",
+    "translated": {
+      "es": "May",
+      "fr": "Mai",
+      "pt-BR": "Mai",
+      "de": "Mai",
+      "zh-Hans": "5月",
+      "ja": "5月",
+      "ko": "5월",
+      "hi": "मई",
+      "zh-Hant": "五月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 22
+      }
+    ]
+  },
+  "eb4b40c1": {
+    "source": "Jun",
+    "translated": {
+      "es": "Jun",
+      "fr": "Juin",
+      "pt-BR": "Jun",
+      "de": "Jun",
+      "zh-Hans": "6月",
+      "ja": "6月",
+      "ko": "6월",
+      "hi": "जून",
+      "zh-Hant": "六月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 23
+      }
+    ]
+  },
+  "a2866cd6": {
+    "source": "Jul",
+    "translated": {
+      "es": "Jul",
+      "fr": "Juil.",
+      "pt-BR": "Jul",
+      "de": "Jul",
+      "zh-Hans": "7月",
+      "ja": "7月",
+      "ko": "7월",
+      "hi": "जुल",
+      "zh-Hant": "七月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 24
+      }
+    ]
+  },
+  "22f1a466": {
+    "source": "Aug",
+    "translated": {
+      "es": "Ago",
+      "fr": "Août",
+      "pt-BR": "Ago",
+      "de": "Aug",
+      "zh-Hans": "8月",
+      "ja": "8月",
+      "ko": "8월",
+      "hi": "अग",
+      "zh-Hant": "八月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 25
+      }
+    ]
+  },
+  "f04aa701": {
+    "source": "Sep",
+    "translated": {
+      "es": "Sep",
+      "fr": "Sept.",
+      "pt-BR": "Set",
+      "de": "Sep",
+      "zh-Hans": "9月",
+      "ja": "9月",
+      "ko": "9월",
+      "hi": "सितं",
+      "zh-Hant": "九月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 26
+      }
+    ]
+  },
+  "594be088": {
+    "source": "Oct",
+    "translated": {
+      "es": "Oct",
+      "fr": "Oct.",
+      "pt-BR": "Out",
+      "de": "Okt",
+      "zh-Hans": "10月",
+      "ja": "10月",
+      "ko": "10월",
+      "hi": "अक्टू",
+      "zh-Hant": "十月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 27
+      }
+    ]
+  },
+  "343e6957": {
+    "source": "Nov",
+    "translated": {
+      "es": "Nov",
+      "fr": "Nov.",
+      "pt-BR": "Nov",
+      "de": "Nov",
+      "zh-Hans": "11月",
+      "ja": "11月",
+      "ko": "11월",
+      "hi": "नव",
+      "zh-Hant": "十一月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 28
+      }
+    ]
+  },
+  "d207b4e0": {
+    "source": "Dec",
+    "translated": {
+      "es": "Dic",
+      "fr": "Déc.",
+      "pt-BR": "Dez",
+      "de": "Dez",
+      "zh-Hans": "12月",
+      "ja": "12月",
+      "ko": "12월",
+      "hi": "दिसं",
+      "zh-Hant": "十二月"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 29
+      }
+    ]
+  },
+  "b15a6c39": {
+    "source": "{day} {month} {year}, {time}",
+    "translated": {
+      "pt-BR": "{day} {month} {year}, {time}",
+      "de": "{day} {month} {year}, {time}",
+      "es": "{day} {month} {year}, {time}",
+      "fr": "{day} {month} {year}, {time}",
+      "hi": "{day} {month} {year}, {time}",
+      "ja": "{day} {month} {year}, {time}",
+      "ko": "{day} {month} {year}, {time}",
+      "zh-Hans": "{day} {month} {year}, {time}",
+      "zh-Hant": "{day} {month} {year}, {time}"
+    },
+    "models": {
+      "pt-BR": "placeholder-copy",
+      "de": "placeholder-copy",
+      "es": "placeholder-copy",
+      "fr": "placeholder-copy",
+      "hi": "placeholder-copy",
+      "ja": "placeholder-copy",
+      "ko": "placeholder-copy",
+      "zh-Hans": "placeholder-copy",
+      "zh-Hant": "placeholder-copy"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 34
+      }
+    ]
+  },
+  "4d3d769b": {
+    "source": "Active",
+    "translated": {
+      "es": "Activo",
+      "fr": "Actif",
+      "pt-BR": "Ativo",
+      "de": "Aktiv",
+      "zh-Hans": "活动",
+      "ja": "アクティブ",
+      "ko": "활성",
+      "hi": "सक्रिय",
+      "zh-Hant": "啟用中"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 45
+      }
+    ]
+  },
+  "dae52b80": {
+    "source": "Recent",
+    "translated": {
+      "es": "Reciente",
+      "fr": "Récent",
+      "pt-BR": "Recente",
+      "de": "Aktuell",
+      "zh-Hans": "最近",
+      "ja": "最近",
+      "ko": "최근",
+      "hi": "हाल का",
+      "zh-Hant": "最近的"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 47
+      }
+    ]
+  },
+  "3cab03c0": {
+    "source": "Inactive",
+    "translated": {
+      "es": "Inactivo",
+      "de": "Inaktiv",
+      "pt-BR": "Inativo",
+      "fr": "Inactif",
+      "zh-Hans": "非活动",
+      "ko": "비활성",
+      "hi": "निष्क्रिय",
+      "ja": "非アクティブ",
+      "zh-Hant": "非作用中"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 49
+      }
+    ]
+  },
+  "5da4e6c5": {
+    "source": "Never connected",
+    "translated": {
+      "es": "Nunca conectado",
+      "de": "Nie verbunden",
+      "pt-BR": "Nunca conectado",
+      "fr": "Jamais connecté",
+      "zh-Hans": "从未连接",
+      "ko": "연결된 적 없음",
+      "hi": "कभी कनेक्ट नहीं हुआ",
+      "ja": "未接続",
+      "zh-Hant": "從未連線"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 50
+      }
+    ]
+  },
+  "2654992d": {
+    "source": "just now",
+    "translated": {
+      "pt-BR": "agora mesmo",
+      "fr": "à l'instant",
+      "de": "gerade eben",
+      "es": "justo ahora",
+      "zh-Hans": "刚刚",
+      "ko": "방금 전",
+      "ja": "たった今",
+      "hi": "अभी-अभी",
+      "zh-Hant": "剛才"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 55
+      },
+      {
+        "file": "app/ui.py",
+        "line": 112
+      }
+    ]
+  },
+  "93415a8e": {
+    "source": "1 minute ago",
+    "translated": {
+      "pt-BR": "há 1 minuto",
+      "fr": "il y a 1 minute",
+      "de": "vor 1 Minute",
+      "es": "hace 1 minuto",
+      "zh-Hans": "1 分钟前",
+      "ko": "1분 전",
+      "ja": "1分前",
+      "hi": "1 मिनट पहले",
+      "zh-Hant": "1 分鐘前"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 56
+      },
+      {
+        "file": "app/ui.py",
+        "line": 115
+      }
+    ]
+  },
+  "85f7da87": {
+    "source": "{minutes} minutes ago",
+    "translated": {
+      "pt-BR": "há {minutes} minutos",
+      "fr": "il y a {minutes} minutes",
+      "de": "vor {minutes} Minuten",
+      "es": "hace {minutes} minutos",
+      "zh-Hans": "{minutes} 分钟前",
+      "ko": "{minutes}분 전",
+      "ja": "{minutes}分前",
+      "hi": "{minutes} मिनट पहले",
+      "zh-Hant": "{minutes} 分鐘前"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 57
+      },
+      {
+        "file": "app/ui.py",
+        "line": 115
+      }
+    ]
+  },
+  "d33d790d": {
+    "source": "1 hour ago",
+    "translated": {
+      "pt-BR": "há 1 hora",
+      "fr": "il y a 1 heure",
+      "de": "vor 1 Stunde",
+      "es": "hace 1 hora",
+      "zh-Hans": "1 小时前",
+      "ko": "1시간 전",
+      "ja": "1時間前",
+      "hi": "1 घंटा पहले",
+      "zh-Hant": "1 小時前"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 58
+      },
+      {
+        "file": "app/ui.py",
+        "line": 118
+      }
+    ]
+  },
+  "9caad990": {
+    "source": "{hours} hours ago",
+    "translated": {
+      "pt-BR": "há {hours} horas",
+      "fr": "il y a {hours} heures",
+      "de": "vor {hours} Stunden",
+      "es": "hace {hours} horas",
+      "zh-Hans": "{hours} 小时前",
+      "ko": "{hours}시간 전",
+      "ja": "{hours}時間前",
+      "hi": "{hours} घंटे पहले",
+      "zh-Hant": "{hours} 小時前"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 59
+      },
+      {
+        "file": "app/ui.py",
+        "line": 118
+      }
+    ]
+  },
+  "eac9e8dd": {
+    "source": "yesterday",
+    "translated": {
+      "pt-BR": "ontem",
+      "fr": "hier",
+      "de": "gestern",
+      "es": "ayer",
+      "zh-Hans": "昨天",
+      "ko": "어제",
+      "ja": "昨日",
+      "hi": "कल",
+      "zh-Hant": "昨天"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 60
+      },
+      {
+        "file": "app/ui.py",
+        "line": 121
+      }
+    ]
+  },
+  "21040be4": {
+    "source": "{days} days ago",
+    "translated": {
+      "pt-BR": "há {days} dias",
+      "fr": "il y a {days} jours",
+      "de": "vor {days} Tagen",
+      "es": "hace {days} días",
+      "zh-Hans": "{days} 天前",
+      "ko": "{days}일 전",
+      "ja": "{days}日前",
+      "hi": "{days} दिन पहले",
+      "zh-Hant": "{days} 天前"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 61
+      },
+      {
+        "file": "app/ui.py",
+        "line": 123
+      }
+    ]
+  },
+  "a588b1ab": {
+    "source": "Copied",
+    "translated": {
+      "pt-BR": "Copiado",
+      "fr": "Copié",
+      "de": "Kopiert",
+      "es": "Copiado",
+      "zh-Hans": "已复制",
+      "ko": "복사됨",
+      "ja": "コピーしました",
+      "hi": "कॉपी किया गया",
+      "zh-Hant": "已複製"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 62
+      }
+    ]
+  },
+  "5496a81d": {
+    "source": "Copy failed",
+    "translated": {
+      "pt-BR": "Falha ao copiar",
+      "fr": "Échec de la copie",
+      "de": "Kopieren fehlgeschlagen",
+      "es": "Error al copiar",
+      "zh-Hans": "复制失败",
+      "ko": "복사 실패",
+      "ja": "コピーに失敗しました",
+      "hi": "कॉपी विफल",
+      "zh-Hant": "複製失敗"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 63
+      }
+    ]
+  },
+  "f535673e": {
+    "source": "{when} UTC",
+    "translated": {
+      "pt-BR": "{when} UTC",
+      "fr": "{when} UTC",
+      "de": "{when} UTC",
+      "es": "{when} UTC",
+      "zh-Hans": "{when} UTC",
+      "ko": "{when} UTC",
+      "ja": "{when} UTC",
+      "hi": "{when} यूटीसी",
+      "zh-Hant": "{when} UTC"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 97
+      },
+      {
+        "file": "app/ui.py",
+        "line": 146
+      }
+    ]
+  },
+  "6e7b34fa": {
+    "source": "Never",
+    "translated": {
+      "pt-BR": "Nunca",
+      "fr": "Jamais",
+      "de": "Nie",
+      "es": "Nunca",
+      "zh-Hans": "从不",
+      "ko": "없음",
+      "ja": "なし",
+      "hi": "कभी नहीं",
+      "zh-Hant": "從不"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 103
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 38
+      }
+    ]
+  },
+  "7a8f7794": {
+    "source": "{when} ({offset})",
+    "translated": {
+      "pt-BR": "{when} ({offset})",
+      "de": "{when} ({offset})",
+      "es": "{when} ({offset})",
+      "fr": "{when} ({offset})",
+      "hi": "{when} ({offset})",
+      "ja": "{when} ({offset})",
+      "ko": "{when} ({offset})",
+      "zh-Hans": "{when} ({offset})",
+      "zh-Hant": "{when} ({offset})"
+    },
+    "models": {
+      "pt-BR": "placeholder-copy",
+      "de": "placeholder-copy",
+      "es": "placeholder-copy",
+      "fr": "placeholder-copy",
+      "hi": "placeholder-copy",
+      "ja": "placeholder-copy",
+      "ko": "placeholder-copy",
+      "zh-Hans": "placeholder-copy",
+      "zh-Hant": "placeholder-copy"
+    },
+    "locations": [
+      {
+        "file": "app/ui.py",
+        "line": 153
+      }
+    ]
+  },
+  "5e12a26f": {
+    "source": "Version {version}",
+    "translated": {
+      "pt-BR": "Versão {version}",
+      "fr": "Version {version}",
+      "de": "Version {version}",
+      "es": "Versión {version}",
+      "zh-Hans": "版本 {version}",
+      "ko": "버전 {version}",
+      "ja": "バージョン {version}",
+      "hi": "संस्करण {version}",
+      "zh-Hant": "版本 {version}"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/_footer.html",
+        "line": 9
+      }
+    ]
+  },
+  "70c9aab4": {
+    "source": "Built: {when}",
+    "translated": {
+      "es": "Compilado: {when}",
+      "de": "Erstellt: {when}",
+      "pt-BR": "Compilado: {when}",
+      "fr": "Compilé : {when}",
+      "zh-Hans": "构建时间：{when}",
+      "ko": "빌드됨: {when}",
+      "hi": "निर्मित: {when}",
+      "ja": "ビルド: {when}",
+      "zh-Hant": "建置於：{when}"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/_footer.html",
+        "line": 11
+      }
+    ]
+  },
+  "4994a8ff": {
+    "source": "Language",
+    "translated": {
+      "pt-BR": "Idioma",
+      "fr": "Langue",
+      "de": "Sprache",
+      "es": "Idioma",
+      "zh-Hans": "语言",
+      "ko": "언어",
+      "ja": "言語",
+      "hi": "भाषा",
+      "zh-Hant": "語言"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/_language.html",
+        "line": 3
+      },
+      {
+        "file": "app/templates/_language.html",
+        "line": 10
+      }
+    ]
+  },
+  "3500ba09": {
+    "source": "Backup",
+    "translated": {
+      "pt-BR": "Backup",
+      "fr": "Sauvegarde",
+      "de": "Sicherung",
+      "es": "Copia de seguridad",
+      "zh-Hans": "备份",
+      "ko": "백업",
+      "ja": "バックアップ",
+      "hi": "बैकअप",
+      "zh-Hant": "備份"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 3
+      },
+      {
+        "file": "app/templates/backup.html",
+        "line": 7
+      },
+      {
+        "file": "app/templates/base.html",
+        "line": 28
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 84
+      }
+    ]
+  },
+  "87ad33bf": {
+    "source": "Export or import a CursorPace app backup, or a full backup of this sync server.",
+    "translated": {
+      "es": "Exporta o importa una copia de seguridad de la aplicación CursorPace, o una copia de seguridad completa de este servidor de sincronización.",
+      "de": "Exportieren oder importieren Sie ein CursorPace App-Backup oder ein vollständiges Backup dieses Sync-Servers.",
+      "pt-BR": "Exportar ou importar um backup do aplicativo CursorPace, ou um backup completo deste servidor de sincronização.",
+      "fr": "Exporter ou importer une sauvegarde d'application CursorPace, ou une sauvegarde complète de ce serveur de synchronisation.",
+      "zh-Hans": "导出或导入 CursorPace 应用备份，或此同步服务器的完整备份。",
+      "ko": "CursorPace 앱 백업 또는 이 동기화 서버의 전체 백업을 내보내거나 가져옵니다.",
+      "hi": "CursorPace ऐप बैकअप, या इस सिंक सर्वर का पूर्ण बैकअप निर्यात या आयात करें।",
+      "ja": "CursorPaceアプリのバックアップ、またはこの同期サーバーの完全バックアップをエクスポートまたはインポートします。",
+      "zh-Hant": "匯出或匯入 CursorPace 應用程式備份，或此同步伺服器的完整備份。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 8
+      }
+    ]
+  },
+  "8ea456ca": {
+    "source": "CursorPace app backup",
+    "translated": {
+      "es": "Copia de seguridad de la aplicación CursorPace",
+      "de": "CursorPace App-Backup",
+      "pt-BR": "Backup do aplicativo CursorPace",
+      "fr": "Sauvegarde d'application CursorPace",
+      "zh-Hans": "CursorPace 应用备份",
+      "ko": "CursorPace 앱 백업",
+      "hi": "CursorPace ऐप बैकअप",
+      "ja": "CursorPaceアプリのバックアップ",
+      "zh-Hant": "CursorPace 應用程式備份"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 17
+      }
+    ]
+  },
+  "1988d72f": {
+    "source": "The ZIP file contains {manifest}, {settings}, and {samples}.",
+    "translated": {
+      "es": "El archivo ZIP contiene {manifest}, {settings} y {samples}.",
+      "de": "Die ZIP-Datei enthält {manifest}, {settings} und {samples}.",
+      "pt-BR": "O arquivo ZIP contém {manifest}, {settings} e {samples}.",
+      "fr": "Le fichier ZIP contient {manifest}, {settings} et {samples}.",
+      "zh-Hans": "ZIP 文件包含 {manifest}、{settings} 和 {samples}。",
+      "ko": "ZIP 파일에는 {manifest}, {settings}, {samples}가 포함되어 있습니다.",
+      "hi": "ज़िप फ़ाइल में {manifest}, {settings} और {samples} शामिल हैं।",
+      "ja": "ZIPファイルには{manifest}、{settings}、および{samples}が含まれています。",
+      "zh-Hant": "ZIP 檔案包含 {manifest}、{settings} 和 {samples}。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 18
+      }
+    ]
+  },
+  "5040d019": {
+    "source": "Export app backup (.zip)",
+    "translated": {
+      "es": "Exportar copia de seguridad de la aplicación (.zip)",
+      "de": "App-Backup exportieren (.zip)",
+      "pt-BR": "Exportar backup do aplicativo (.zip)",
+      "fr": "Exporter la sauvegarde d'application (.zip)",
+      "zh-Hans": "导出应用备份 (.zip)",
+      "ko": "앱 백업 내보내기(.zip)",
+      "hi": "ऐप बैकअप निर्यात करें (.zip)",
+      "ja": "アプリのバックアップをエクスポート (.zip)",
+      "zh-Hant": "匯出應用程式備份 (.zip)"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 19
+      }
+    ]
+  },
+  "4d7756ec": {
+    "source": "Import replaces usage samples and billing-cycle data unless you select the merge option. API tokens stay unchanged.",
+    "translated": {
+      "es": "La importación reemplaza las muestras de uso y los datos del ciclo de facturación a menos que selecciones la opción de fusión. Los tokens de API permanecen sin cambios.",
+      "de": "Der Import ersetzt Nutzungsdatensätze und Abrechnungszyklusdaten, es sei denn, Sie wählen die Option zum Zusammenführen. API-Token bleiben unverändert.",
+      "pt-BR": "A importação substitui amostras de uso e dados do ciclo de faturamento, a menos que você selecione a opção de mesclagem. Os tokens de API permanecem inalterados.",
+      "fr": "L'importation remplace les échantillons d'utilisation et les données de cycle de facturation, sauf si vous sélectionnez l'option de fusion. Les jetons API restent inchangés.",
+      "zh-Hans": "除非您选择合并选项，否则导入将替换使用样本和计费周期数据。API 令牌保持不变。",
+      "ko": "병합 옵션을 선택하지 않으면 가져오기가 사용량 샘플 및 청구 주기 데이터를 대체합니다. API 토큰은 변경되지 않습니다.",
+      "hi": "आयात उपयोग नमूनों और बिलिंग-चक्र डेटा को बदल देता है जब तक कि आप विलय विकल्प का चयन न करें। एपीआई टोकन अपरिवर्तित रहते हैं।",
+      "ja": "マージオプションを選択しない限り、インポートにより使用状況サンプルと請求サイクルデータが置き換えられます。APIトークンは変更されません。",
+      "zh-Hant": "除非您選擇合併選項，否則匯入將取代使用樣本和計費週期資料。API 權杖保持不變。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 20
+      }
+    ]
+  },
+  "dc058abb": {
+    "source": "App backup ZIP file",
+    "translated": {
+      "es": "Archivo ZIP de copia de seguridad de la aplicación",
+      "de": "App-Backup-ZIP-Datei",
+      "pt-BR": "Arquivo ZIP de backup do aplicativo",
+      "fr": "Fichier ZIP de sauvegarde d'application",
+      "zh-Hans": "应用备份 ZIP 文件",
+      "ko": "앱 백업 ZIP 파일",
+      "hi": "ऐप बैकअप ज़िप फ़ाइल",
+      "ja": "アプリバックアップZIPファイル",
+      "zh-Hant": "應用程式備份 ZIP 檔案"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 22
+      }
+    ]
+  },
+  "c37cefe0": {
+    "source": "Merge with usage samples and billing-cycle data already on this server, instead of replacing them",
+    "translated": {
+      "es": "Fusionar con las muestras de uso y los datos del ciclo de facturación ya existentes en este servidor, en lugar de reemplazarlos",
+      "de": "Mit bereits auf diesem Server vorhandenen Nutzungsdatensätzen und Abrechnungszyklusdaten zusammenführen, anstatt sie zu ersetzen",
+      "pt-BR": "Mesclar com amostras de uso e dados do ciclo de faturamento já neste servidor, em vez de substituí-los",
+      "fr": "Fusionner avec les échantillons d'utilisation et les données de cycle de facturation déjà présents sur ce serveur, au lieu de les remplacer",
+      "zh-Hans": "与此服务器上已有的使用样本和计费周期数据合并，而不是替换它们",
+      "ko": "기존 서버의 사용량 샘플 및 청구 주기 데이터를 대체하는 대신 병합합니다.",
+      "hi": "इस सर्वर पर पहले से मौजूद उपयोग नमूनों और बिलिंग-चक्र डेटा के साथ विलय करें, उन्हें बदलने के बजाय",
+      "ja": "既存の使用状況サンプルと請求サイクルデータを置き換えるのではなく、このサーバー上のデータとマージする",
+      "zh-Hant": "與此伺服器上現有的使用樣本和計費週期資料合併，而非取代它們"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 27
+      }
+    ]
+  },
+  "4ae04c3b": {
+    "source": "Import app backup",
+    "translated": {
+      "es": "Importar copia de seguridad de la aplicación",
+      "de": "App-Backup importieren",
+      "pt-BR": "Importar backup do aplicativo",
+      "fr": "Importer la sauvegarde d'application",
+      "zh-Hans": "导入应用备份",
+      "ko": "앱 백업 가져오기",
+      "hi": "ऐप बैकअप आयात करें",
+      "ja": "アプリのバックアップをインポート",
+      "zh-Hant": "匯入應用程式備份"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 29
+      }
+    ]
+  },
+  "e2110973": {
+    "source": "Sync server backup",
+    "translated": {
+      "es": "Copia de seguridad del servidor de sincronización",
+      "de": "Sync-Server-Backup",
+      "pt-BR": "Backup do servidor de sincronização",
+      "fr": "Sauvegarde du serveur de synchronisation",
+      "zh-Hans": "同步服务器备份",
+      "ko": "동기화 서버 백업",
+      "hi": "सिंक सर्वर बैकअप",
+      "ja": "同期サーバーのバックアップ",
+      "zh-Hant": "同步伺服器備份"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 33
+      }
+    ]
+  },
+  "9f189027": {
+    "source": "The ZIP file contains the database ({database}) and the session secret ({secret}).",
+    "translated": {
+      "es": "El archivo ZIP contiene la base de datos ({database}) y el secreto de sesión ({secret}).",
+      "de": "Die ZIP-Datei enthält die Datenbank ({database}) und das Sitzungsgeheimnis ({secret}).",
+      "pt-BR": "O arquivo ZIP contém o banco de dados ({database}) e o segredo da sessão ({secret}).",
+      "fr": "Le fichier ZIP contient la base de données ({database}) et le secret de session ({secret}).",
+      "zh-Hans": "ZIP 文件包含数据库 ({database}) 和会话密钥 ({secret})。",
+      "ko": "ZIP 파일에는 데이터베이스({database})와 세션 보안 키({secret})가 포함되어 있습니다.",
+      "hi": "ज़िप फ़ाइल में डेटाबेस ({database}) और सत्र रहस्य ({secret}) शामिल हैं।",
+      "ja": "ZIPファイルにはデータベース ({database}) とセッションシークレット ({secret}) が含まれています。",
+      "zh-Hant": "ZIP 檔案包含資料庫 ({database}) 和工作階段密鑰 ({secret})。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 34
+      }
+    ]
+  },
+  "39040afa": {
+    "source": "Export server backup (.zip)",
+    "translated": {
+      "pt-BR": "Exportar backup do servidor (.zip)",
+      "fr": "Exporter la sauvegarde du serveur (.zip)",
+      "de": "Server-Sicherung exportieren (.zip)",
+      "es": "Exportar copia de seguridad del servidor (.zip)",
+      "zh-Hans": "导出服务器备份 (.zip)",
+      "ko": "서버 백업 내보내기(.zip)",
+      "ja": "サーバーバックアップをエクスポート (.zip)",
+      "hi": "सर्वर बैकअप निर्यात करें (.zip)",
+      "zh-Hant": "匯出伺服器備份 (.zip)"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 35
+      }
+    ]
+  },
+  "d7d5f565": {
+    "source": "Import replaces the database, API tokens, administrator password, and session secret.",
+    "translated": {
+      "es": "La importación reemplaza la base de datos, los tokens de API, la contraseña de administrador y el secreto de sesión.",
+      "de": "Der Import ersetzt die Datenbank, API-Token, das Administratorpasswort und das Sitzungsgeheimnis.",
+      "pt-BR": "A importação substitui o banco de dados, tokens de API, senha do administrador e o segredo da sessão.",
+      "fr": "L'importation remplace la base de données, les jetons API, le mot de passe administrateur et le secret de session.",
+      "zh-Hans": "导入将替换数据库、API 令牌、管理员密码和会话密钥。",
+      "ko": "가져오기가 데이터베이스, API 토큰, 관리자 비밀번호 및 세션 보안 키를 대체합니다.",
+      "hi": "आयात डेटाबेस, एपीआई टोकन, व्यवस्थापक पासवर्ड और सत्र रहस्य को बदल देता है।",
+      "ja": "インポートにより、データベース、APIトークン、管理者パスワード、およびセッションシークレットが置き換えられます。",
+      "zh-Hant": "匯入將取代資料庫、API 權杖、管理員密碼和工作階段密鑰。"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 36
+      }
+    ]
+  },
+  "aec7cd94": {
+    "source": "Server backup ZIP file",
+    "translated": {
+      "es": "Archivo ZIP de copia de seguridad del servidor",
+      "de": "Server-Backup-ZIP-Datei",
+      "pt-BR": "Arquivo ZIP de backup do servidor",
+      "fr": "Fichier ZIP de sauvegarde du serveur",
+      "zh-Hans": "服务器备份 ZIP 文件",
+      "ko": "서버 백업 ZIP 파일",
+      "hi": "सर्वर बैकअप ज़िप फ़ाइल",
+      "ja": "サーバーバックアップZIPファイル",
+      "zh-Hant": "伺服器備份 ZIP 檔案"
+    },
+    "models": {
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 38
+      }
+    ]
+  },
+  "97f1c4fa": {
+    "source": "Replace the database, API tokens, administrator password, and session secret on this server",
+    "translated": {
+      "pt-BR": "Substituir o banco de dados, tokens de API, senha de administrador e segredo de sessão neste servidor",
+      "es": "Reemplazar la base de datos, los tokens de API, la contraseña de administrador y el secreto de sesión en este servidor",
+      "fr": "Remplacer la base de données, les jetons d'API, le mot de passe administrateur et le secret de session sur ce serveur",
+      "de": "Datenbank, API-Token, Administratorpasswort und Sitzungsgeheimnis auf diesem Server ersetzen",
+      "ja": "このサーバーのデータベース、APIトークン、管理者パスワード、セッションシークレットを置き換える",
+      "hi": "डेटाबेस, एपीआई टोकन, व्यवस्थापक पासवर्ड और इस सर्वर पर सत्र गुप्त बदलें",
+      "ko": "이 서버의 데이터베이스, API 토큰, 관리자 비밀번호 및 세션 보안 키 교체",
+      "zh-Hans": "替换此服务器上的数据库、API 令牌、管理员密码和会话密钥",
+      "zh-Hant": "取代此伺服器上的資料庫、API 權杖、管理員密碼和工作階段密鑰"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 43
+      }
+    ]
+  },
+  "6c52d8d6": {
+    "source": "Import server backup",
+    "translated": {
+      "pt-BR": "Importar backup do servidor",
+      "fr": "Importer la sauvegarde du serveur",
+      "de": "Server-Sicherung importieren",
+      "es": "Importar copia de seguridad del servidor",
+      "zh-Hans": "导入服务器备份",
+      "ko": "서버 백업 가져오기",
+      "ja": "サーバーバックアップをインポート",
+      "hi": "सर्वर बैकअप आयात करें",
+      "zh-Hant": "匯入伺服器備份"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/backup.html",
+        "line": 45
+      }
+    ]
+  },
+  "b58273f2": {
+    "source": "Skip to content",
+    "translated": {
+      "pt-BR": "Pular para o conteúdo",
+      "fr": "Passer au contenu",
+      "de": "Zum Inhalt springen",
+      "es": "Saltar al contenido",
+      "zh-Hans": "跳到内容",
+      "ko": "콘텐츠로 건너뛰기",
+      "ja": "コンテンツへスキップ",
+      "hi": "सामग्री पर जाएँ",
+      "zh-Hant": "跳至內容"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 17
+      }
+    ]
+  },
+  "4d7a3b1c": {
+    "source": "Main menu",
+    "translated": {
+      "pt-BR": "Menu principal",
+      "es": "Menú principal",
+      "fr": "Menu principal",
+      "de": "Hauptmenü",
+      "ja": "メインメニュー",
+      "hi": "मुख्य मेनू",
+      "ko": "메인 메뉴",
+      "zh-Hans": "主菜单",
+      "zh-Hant": "主選單"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 23
+      }
+    ]
+  },
+  "2938c7f7": {
+    "source": "Dashboard",
+    "translated": {
+      "pt-BR": "Painel",
+      "fr": "Tableau de bord",
+      "de": "Dashboard",
+      "es": "Panel",
+      "zh-Hans": "仪表盘",
+      "ko": "대시보드",
+      "ja": "ダッシュボード",
+      "hi": "डैशबोर्ड",
+      "zh-Hant": "儀表板"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 24
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 3
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 7
+      }
+    ]
+  },
+  "f6861770": {
+    "source": "Tokens",
+    "translated": {
+      "pt-BR": "Tokens",
+      "fr": "Jetons",
+      "de": "Token",
+      "es": "Tokens",
+      "zh-Hans": "令牌",
+      "ko": "토큰",
+      "ja": "トークン",
+      "hi": "टोकन",
+      "zh-Hant": "權杖"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 25
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 81
+      }
+    ]
+  },
+  "10ac0270": {
+    "source": "Machines",
+    "translated": {
+      "pt-BR": "Máquinas",
+      "fr": "Machines",
+      "de": "Maschinen",
+      "es": "Máquinas",
+      "zh-Hans": "机器",
+      "ko": "머신",
+      "ja": "マシン",
+      "hi": "मशीनें",
+      "zh-Hant": "機器"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 26
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 18
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 82
+      },
+      {
+        "file": "app/templates/machines.html",
+        "line": 3
+      },
+      {
+        "file": "app/templates/machines.html",
+        "line": 7
+      }
+    ]
+  },
+  "b8257133": {
+    "source": "Usage data",
+    "translated": {
+      "pt-BR": "Dados de uso",
+      "es": "Datos de uso",
+      "fr": "Données d'utilisation",
+      "de": "Nutzungsdaten",
+      "ja": "利用状況データ",
+      "hi": "उपयोग डेटा",
+      "ko": "사용량 데이터",
+      "zh-Hans": "使用数据",
+      "zh-Hant": "使用資料"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 27
+      },
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 83
+      },
+      {
+        "file": "app/templates/data.html",
+        "line": 3
+      },
+      {
+        "file": "app/templates/data.html",
+        "line": 7
+      }
+    ]
+  },
+  "63a6a88c": {
+    "source": "Refresh",
+    "translated": {
+      "pt-BR": "Atualizar",
+      "fr": "Actualiser",
+      "de": "Aktualisieren",
+      "es": "Actualizar",
+      "zh-Hans": "刷新",
+      "ko": "새로 고침",
+      "ja": "更新",
+      "hi": "रीफ़्रेश करें",
+      "zh-Hant": "重新整理"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 36
+      }
+    ]
+  },
+  "c87aacf5": {
+    "source": "Sign out",
+    "translated": {
+      "pt-BR": "Sair",
+      "es": "Cerrar sesión",
+      "fr": "Se déconnecter",
+      "de": "Abmelden",
+      "ja": "サインアウト",
+      "hi": "साइन आउट करें",
+      "ko": "로그아웃",
+      "zh-Hans": "退出",
+      "zh-Hant": "登出"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/base.html",
+        "line": 39
+      }
+    ]
+  },
+  "f1c825f2": {
+    "source": "Choose a password",
+    "translated": {
+      "pt-BR": "Escolha uma senha",
+      "fr": "Choisir un mot de passe",
+      "de": "Passwort wählen",
+      "es": "Elige una contraseña",
+      "zh-Hans": "选择密码",
+      "ko": "암호 선택",
+      "ja": "パスワードを設定",
+      "hi": "पासवर्ड चुनें",
+      "zh-Hant": "選擇密碼"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 6
+      }
+    ]
+  },
+  "e6803515": {
+    "source": "Choose a new password",
+    "translated": {
+      "pt-BR": "Escolha uma nova senha",
+      "fr": "Choisir un nouveau mot de passe",
+      "de": "Neues Passwort wählen",
+      "es": "Elige una nueva contraseña",
+      "zh-Hans": "选择新密码",
+      "ko": "새 암호 선택",
+      "ja": "新しいパスワードを設定",
+      "hi": "नया पासवर्ड चुनें",
+      "zh-Hant": "選擇新密碼"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 23
+      }
+    ]
+  },
+  "f770ddf7": {
+    "source": "The default password works only for the first sign-in. Choose a password you will remember.",
+    "translated": {
+      "pt-BR": "A senha padrão funciona apenas para o primeiro login. Escolha uma senha que você se lembrará.",
+      "es": "La contraseña predeterminada solo funciona para el primer inicio de sesión. Elija una contraseña que recuerde.",
+      "fr": "Le mot de passe par défaut ne fonctionne que pour la première connexion. Choisissez un mot de passe dont vous vous souviendrez.",
+      "de": "Das Standardpasswort funktioniert nur für die erste Anmeldung. Wählen Sie ein Passwort, das Sie sich merken können.",
+      "ja": "デフォルトパスワードは初回サインイン時のみ有効です。忘れないパスワードを設定してください。",
+      "hi": "डिफ़ॉल्ट पासवर्ड केवल पहली बार साइन-इन करने के लिए काम करता है। एक ऐसा पासवर्ड चुनें जो आपको याद रहे।",
+      "ko": "기본 비밀번호는 첫 로그인 시에만 작동합니다. 기억할 수 있는 비밀번호를 선택하세요.",
+      "zh-Hans": "默认密码仅在首次登录时有效。请选择一个您能记住的密码。",
+      "zh-Hant": "預設密碼僅限首次登入使用。請選擇一個您能記住的密碼。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 24
+      }
+    ]
+  },
+  "3544848f": {
+    "source": "New password",
+    "translated": {
+      "pt-BR": "Nova senha",
+      "fr": "Nouveau mot de passe",
+      "de": "Neues Passwort",
+      "es": "Nueva contraseña",
+      "zh-Hans": "新密码",
+      "ko": "새 암호",
+      "ja": "新しいパスワード",
+      "hi": "नया पासवर्ड",
+      "zh-Hant": "新密碼"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 27
+      }
+    ]
+  },
+  "4c231e0d": {
+    "source": "Confirm password",
+    "translated": {
+      "pt-BR": "Confirmar senha",
+      "fr": "Confirmer le mot de passe",
+      "de": "Passwort bestätigen",
+      "es": "Confirmar contraseña",
+      "zh-Hans": "确认密码",
+      "ko": "암호 확인",
+      "ja": "パスワードの確認",
+      "hi": "पासवर्ड की पुष्टि करें",
+      "zh-Hant": "確認密碼"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 30
+      }
+    ]
+  },
+  "49284df2": {
+    "source": "Save password",
+    "translated": {
+      "pt-BR": "Salvar senha",
+      "fr": "Enregistrer le mot de passe",
+      "de": "Passwort speichern",
+      "es": "Guardar contraseña",
+      "zh-Hans": "保存密码",
+      "ko": "암호 저장",
+      "ja": "パスワードを保存",
+      "hi": "पासवर्ड सहेजें",
+      "zh-Hant": "儲存密碼"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 33
+      }
+    ]
+  },
+  "540403b8": {
+    "source": "Sign out without saving",
+    "translated": {
+      "pt-BR": "Sair sem salvar",
+      "es": "Cerrar sesión sin guardar",
+      "fr": "Se déconnecter sans enregistrer",
+      "de": "Abmelden ohne zu speichern",
+      "ja": "保存せずにサインアウト",
+      "hi": "बिना सहेजे साइन आउट करें",
+      "ko": "저장하지 않고 로그아웃",
+      "zh-Hans": "不保存并退出",
+      "zh-Hant": "不儲存並登出"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/change_password.html",
+        "line": 36
+      }
+    ]
+  },
+  "7f0401b3": {
+    "source": "Shared usage data from the machines on this CursorPace account.",
+    "translated": {
+      "pt-BR": "Dados de uso compartilhados das máquinas nesta conta CursorPace.",
+      "es": "Datos de uso compartidos de las máquinas en esta cuenta de CursorPace.",
+      "fr": "Données d'utilisation partagées des machines sur ce compte CursorPace.",
+      "de": "Geteilte Nutzungsdaten der Geräte dieses CursorPace-Kontos.",
+      "ja": "このCursorPaceアカウントのマシンから共有された利用状況データ。",
+      "hi": "इस CursorPace खाते पर मौजूद मशीनों से साझा किया गया उपयोग डेटा।",
+      "ko": "이 CursorPace 계정의 기기에서 공유된 사용량 데이터.",
+      "zh-Hans": "此 CursorPace 账户中设备的共享使用数据。",
+      "zh-Hant": "此 CursorPace 帳戶中各機器共用的使用資料。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 8
+      }
+    ]
+  },
+  "3a8ce435": {
+    "source": "Manage API tokens",
+    "translated": {
+      "pt-BR": "Gerenciar tokens de API",
+      "es": "Administrar tokens de API",
+      "fr": "Gérer les jetons d'API",
+      "de": "API-Token verwalten",
+      "ja": "APIトークンを管理",
+      "hi": "एपीआई टोकन प्रबंधित करें",
+      "ko": "API 토큰 관리",
+      "zh-Hans": "管理 API 令牌",
+      "zh-Hant": "管理 API 權杖"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 11
+      }
+    ]
+  },
+  "a543dc1f": {
+    "source": "Active now: {count}",
+    "translated": {
+      "pt-BR": "Ativo agora: {count}",
+      "es": "Activos ahora: {count}",
+      "fr": "Actuellement actifs : {count}",
+      "de": "Jetzt aktiv: {count}",
+      "ja": "現在アクティブ: {count}",
+      "hi": "अभी सक्रिय: {count}",
+      "ko": "현재 활성: {count}",
+      "zh-Hans": "当前活跃：{count}",
+      "zh-Hant": "目前啟用：{count}"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 20
+      }
+    ]
+  },
+  "92dd367b": {
+    "source": "Total usage samples",
+    "translated": {
+      "pt-BR": "Total de amostras de uso",
+      "es": "Total de muestras de uso",
+      "fr": "Échantillons d'utilisation totaux",
+      "de": "Gesamte Nutzungsstichproben",
+      "ja": "合計利用状況サンプル",
+      "hi": "कुल उपयोग नमूने",
+      "ko": "총 사용량 샘플",
+      "zh-Hans": "总使用样本",
+      "zh-Hant": "使用樣本總計"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 23
+      }
+    ]
+  },
+  "bc5188ca": {
+    "source": "Last activity",
+    "translated": {
+      "de": "Letzte Aktivität",
+      "pt-BR": "Última atividade",
+      "es": "Última actividad",
+      "fr": "Dernière activité",
+      "zh-Hans": "上次活动",
+      "ko": "마지막 활동",
+      "ja": "最終アクティビティ",
+      "hi": "पिछली गतिविधि",
+      "zh-Hant": "上次活動"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 34
+      }
+    ]
+  },
+  "6aaef679": {
+    "source": "No machine has connected yet",
+    "translated": {
+      "pt-BR": "Nenhuma máquina conectou ainda",
+      "es": "Ninguna máquina se ha conectado aún",
+      "fr": "Aucune machine n'est encore connectée",
+      "de": "Noch kein Gerät hat sich verbunden",
+      "ja": "まだマシンが接続されていません",
+      "hi": "अभी तक कोई मशीन कनेक्ट नहीं हुई है",
+      "ko": "아직 연결된 기기가 없습니다.",
+      "zh-Hans": "暂无设备连接",
+      "zh-Hant": "尚未有機器連線"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 39
+      }
+    ]
+  },
+  "ed4c197b": {
+    "source": "Billing cycle history",
+    "translated": {
+      "pt-BR": "Histórico de ciclos de faturamento",
+      "es": "Historial de ciclos de facturación",
+      "fr": "Historique des cycles de facturation",
+      "de": "Verlauf der Abrechnungszeiträume",
+      "ja": "請求サイクル履歴",
+      "hi": "बिलिंग चक्र इतिहास",
+      "ko": "청구 주기 기록",
+      "zh-Hans": "计费周期历史记录",
+      "zh-Hant": "計費週期歷史記錄"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 43
+      },
+      {
+        "file": "app/templates/data.html",
+        "line": 36
+      }
+    ]
+  },
+  "9b570840": {
+    "source": "Past billing cycles for this account",
+    "translated": {
+      "pt-BR": "Ciclos de faturamento anteriores para esta conta",
+      "es": "Ciclos de facturación anteriores para esta cuenta",
+      "fr": "Cycles de facturation passés pour ce compte",
+      "de": "Vergangene Abrechnungszeiträume für dieses Konto",
+      "ja": "このアカウントの過去の請求サイクル",
+      "hi": "इस खाते के लिए पिछले बिलिंग चक्र",
+      "ko": "이 계정의 지난 청구 주기",
+      "zh-Hans": "此账户的过去计费周期",
+      "zh-Hant": "此帳戶的過往計費週期"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 45
+      }
+    ]
+  },
+  "98217f03": {
+    "source": "Current billing cycle",
+    "translated": {
+      "pt-BR": "Ciclo de faturamento atual",
+      "es": "Ciclo de facturación actual",
+      "fr": "Cycle de facturation actuel",
+      "de": "Aktueller Abrechnungszeitraum",
+      "ja": "現在の請求サイクル",
+      "hi": "वर्तमान बिलिंग चक्र",
+      "ko": "현재 청구 주기",
+      "zh-Hans": "当前计费周期",
+      "zh-Hant": "目前計費週期"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 50
+      },
+      {
+        "file": "app/templates/data.html",
+        "line": 25
+      }
+    ]
+  },
+  "a159b65b": {
+    "source": "Start (account local time)",
+    "translated": {
+      "pt-BR": "Início (horário local da conta)",
+      "es": "Inicio (hora local de la cuenta)",
+      "fr": "Début (heure locale du compte)",
+      "de": "Start (lokale Kontozeit)",
+      "ja": "開始（アカウントの現地時間）",
+      "hi": "प्रारंभ (खाता स्थानीय समय)",
+      "ko": "시작 (계정 현지 시간)",
+      "zh-Hans": "开始（账户本地时间）",
+      "zh-Hant": "開始 (帳戶當地時間)"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 54
+      }
+    ]
+  },
+  "8f512836": {
+    "source": "Renewal (account local time)",
+    "translated": {
+      "pt-BR": "Renovação (horário local da conta)",
+      "es": "Renovación (hora local de la cuenta)",
+      "fr": "Renouvellement (heure locale du compte)",
+      "de": "Verlängerung (lokale Kontozeit)",
+      "ja": "更新（アカウントの現地時間）",
+      "hi": "नवीनीकरण (खाता स्थानीय समय)",
+      "ko": "갱신 (계정 현지 시간)",
+      "zh-Hans": "续订（账户本地时间）",
+      "zh-Hant": "續訂 (帳戶當地時間)"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 59
+      }
+    ]
+  },
+  "edb10835": {
+    "source": "Cycle start (UTC)",
+    "translated": {
+      "pt-BR": "Início do ciclo (UTC)",
+      "es": "Inicio del ciclo (UTC)",
+      "fr": "Début du cycle (UTC)",
+      "de": "Zyklusstart (UTC)",
+      "ja": "サイクル開始（UTC）",
+      "hi": "चक्र प्रारंभ (UTC)",
+      "ko": "주기 시작 (UTC)",
+      "zh-Hans": "周期开始 (UTC)",
+      "zh-Hant": "週期開始 (UTC)"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 63
+      }
+    ]
+  },
+  "683ff6e9": {
+    "source": "Not recorded",
+    "translated": {
+      "pt-BR": "Não registrado",
+      "es": "No registrado",
+      "fr": "Non enregistré",
+      "de": "Nicht erfasst",
+      "ja": "記録されていません",
+      "hi": "रिकॉर्ड नहीं किया गया",
+      "ko": "기록되지 않음",
+      "zh-Hans": "未记录",
+      "zh-Hant": "未記錄"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 67
+      }
+    ]
+  },
+  "4ed34f97": {
+    "source": "No current billing cycle",
+    "translated": {
+      "pt-BR": "Nenhum ciclo de faturamento atual",
+      "es": "Ningún ciclo de facturación actual",
+      "fr": "Aucun cycle de facturation actuel",
+      "de": "Kein aktueller Abrechnungszeitraum",
+      "ja": "現在の請求サイクルはありません",
+      "hi": "कोई वर्तमान बिलिंग चक्र नहीं",
+      "ko": "현재 청구 주기가 없습니다.",
+      "zh-Hans": "无当前计费周期",
+      "zh-Hant": "沒有目前計費週期"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 72
+      }
+    ]
+  },
+  "1539b946": {
+    "source": "A billing cycle appears here after a machine syncs for the first time.",
+    "translated": {
+      "pt-BR": "Um ciclo de faturamento aparece aqui depois que uma máquina sincroniza pela primeira vez.",
+      "es": "Un ciclo de facturación aparece aquí después de que una máquina se sincronice por primera vez.",
+      "fr": "Un cycle de facturation apparaît ici après la première synchronisation d'une machine.",
+      "de": "Ein Abrechnungszeitraum wird hier angezeigt, nachdem sich ein Gerät zum ersten Mal synchronisiert hat.",
+      "ja": "マシンが初めて同期すると、ここに請求サイクルが表示されます。",
+      "hi": "पहली बार मशीन सिंक होने के बाद बिलिंग चक्र यहाँ दिखाई देगा।",
+      "ko": "기기가 처음 동기화된 후 청구 주기가 여기에 표시됩니다.",
+      "zh-Hans": "设备首次同步后，计费周期将在此处显示。",
+      "zh-Hant": "機器首次同步後，計費週期會顯示在此處。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 73
+      }
+    ]
+  },
+  "dab2e156": {
+    "source": "Quick actions",
+    "translated": {
+      "de": "Schnellaktionen",
+      "pt-BR": "Ações rápidas",
+      "es": "Acciones rápidas",
+      "fr": "Actions rapides",
+      "zh-Hans": "快速操作",
+      "ko": "빠른 작업",
+      "ja": "クイックアクション",
+      "hi": "त्वरित कार्य",
+      "zh-Hant": "快速動作"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 79
+      }
+    ]
+  },
+  "40bc0423": {
+    "source": "Create or revoke API tokens",
+    "translated": {
+      "pt-BR": "Criar ou revogar tokens de API",
+      "es": "Crear o revocar tokens de API",
+      "fr": "Créer ou révoquer des jetons d'API",
+      "de": "API-Token erstellen oder widerrufen",
+      "ja": "APIトークンを作成または取り消し",
+      "hi": "एपीआई टोकन बनाएँ या रद्द करें",
+      "ko": "API 토큰 생성 또는 해지",
+      "zh-Hans": "创建或撤销 API 令牌",
+      "zh-Hant": "建立或撤銷 API 權杖"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 81
+      }
+    ]
+  },
+  "64299d30": {
+    "source": "View status and last sync",
+    "translated": {
+      "pt-BR": "Ver status e última sincronização",
+      "es": "Ver estado y última sincronización",
+      "fr": "Afficher l'état et la dernière synchronisation",
+      "de": "Status und letzte Synchronisierung anzeigen",
+      "ja": "ステータスと最終同期を表示",
+      "hi": "स्थिति और अंतिम सिंक देखें",
+      "ko": "상태 및 마지막 동기화 보기",
+      "zh-Hans": "查看状态和最后同步",
+      "zh-Hant": "檢視狀態與上次同步"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 82
+      }
+    ]
+  },
+  "d05a86f3": {
+    "source": "View billing cycles and recent usage samples",
+    "translated": {
+      "pt-BR": "Ver ciclos de faturamento e amostras de uso recentes",
+      "es": "Ver ciclos de facturación y muestras de uso recientes",
+      "fr": "Afficher les cycles de facturation et les échantillons d'utilisation récents",
+      "de": "Abrechnungszeiträume und aktuelle Nutzungsstichproben anzeigen",
+      "ja": "請求サイクルと最近の利用状況サンプルを表示",
+      "hi": "बिलिंग चक्र और हाल के उपयोग नमूने देखें",
+      "ko": "청구 주기 및 최근 사용량 샘플 보기",
+      "zh-Hans": "查看计费周期和最近使用样本",
+      "zh-Hant": "檢視計費週期與近期使用樣本"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 83
+      }
+    ]
+  },
+  "b26ab605": {
+    "source": "Export or restore usage data and the server backup",
+    "translated": {
+      "pt-BR": "Exportar ou restaurar dados de uso e o backup do servidor",
+      "es": "Exportar o restaurar datos de uso y la copia de seguridad del servidor",
+      "fr": "Exporter ou restaurer les données d'utilisation et la sauvegarde du serveur",
+      "de": "Nutzungsdaten und Server-Backup exportieren oder wiederherstellen",
+      "ja": "利用状況データとサーバーバックアップをエクスポートまたは復元",
+      "hi": "उपयोग डेटा और सर्वर बैकअप निर्यात या पुनर्स्थापित करें",
+      "ko": "사용량 데이터 및 서버 백업 내보내기 또는 복원",
+      "zh-Hans": "导出或恢复使用数据和服务器备份",
+      "zh-Hant": "匯出或還原使用資料與伺服器備份"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/dashboard.html",
+        "line": 84
+      }
+    ]
+  },
+  "fae0704b": {
+    "source": "Usage samples and billing-cycle dates shared by every connected machine.",
+    "translated": {
+      "pt-BR": "Amostras de uso e datas de ciclo de faturamento compartilhadas por cada máquina conectada.",
+      "es": "Muestras de uso y fechas de ciclo de facturación compartidas por cada máquina conectada.",
+      "fr": "Échantillons d'utilisation et dates des cycles de facturation partagés par chaque machine connectée.",
+      "de": "Nutzungsstichproben und Daten der Abrechnungszeiträume, die von jedem verbundenen Gerät geteilt werden.",
+      "ja": "接続されているすべてのマシンで共有される利用状況サンプルと請求サイクル日付。",
+      "hi": "प्रत्येक कनेक्टेड मशीन द्वारा साझा किए गए उपयोग नमूने और बिलिंग-चक्र की तारीखें।",
+      "ko": "모든 연결된 기기에서 공유되는 사용량 샘플 및 청구 주기 날짜.",
+      "zh-Hans": "由每台已连接设备共享的使用样本和计费周期日期。",
+      "zh-Hant": "由每台已連線機器共用的使用樣本與計費週期日期。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 8
+      }
+    ]
+  },
+  "153d5bfb": {
+    "source": "Usage samples",
+    "translated": {
+      "pt-BR": "Amostras de uso",
+      "es": "Muestras de uso",
+      "fr": "Échantillons d'utilisation",
+      "de": "Nutzungsstichproben",
+      "ja": "利用状況サンプル",
+      "hi": "उपयोग नमूने",
+      "ko": "사용량 샘플",
+      "zh-Hans": "使用样本",
+      "zh-Hant": "使用樣本"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 14
+      }
+    ]
+  },
+  "d96f0b23": {
+    "source": "Renewal date",
+    "translated": {
+      "pt-BR": "Data de renovação",
+      "es": "Fecha de renovación",
+      "fr": "Date de renouvellement",
+      "de": "Verlängerungsdatum",
+      "ja": "更新日",
+      "hi": "नवीनीकरण तिथि",
+      "ko": "갱신일",
+      "zh-Hans": "续订日期",
+      "zh-Hant": "續訂日期"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 28
+      }
+    ]
+  },
+  "c71c9926": {
+    "source": "Dates use the account time zone, not this browser.",
+    "translated": {
+      "pt-BR": "As datas usam o fuso horário da conta, não este navegador.",
+      "es": "Las fechas usan la zona horaria de la cuenta, no la de este navegador.",
+      "fr": "Les dates utilisent le fuseau hora'ire du compte, pas celui de ce navigateur.",
+      "de": "Datumsangaben verwenden die Zeitzone des Kontos, nicht die dieses Browsers.",
+      "ja": "日付は、このブラウザではなくアカウントのタイムゾーンを使用します。",
+      "hi": "तारीखें इस ब्राउज़र के बजाय खाते के समय क्षेत्र का उपयोग करती हैं।",
+      "ko": "날짜는 이 브라우저가 아닌 계정 시간대를 사용합니다.",
+      "zh-Hans": "日期使用账户时区，而非此浏览器。",
+      "zh-Hant": "日期使用帳戶時區，而非此瀏覽器。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 30
+      }
+    ]
+  },
+  "9ba66a9f": {
+    "source": "Not set",
+    "translated": {
+      "pt-BR": "Não definido",
+      "es": "No establecido",
+      "fr": "Non défini",
+      "de": "Nicht festgelegt",
+      "ja": "未設定",
+      "hi": "सेट नहीं किया गया",
+      "ko": "설정되지 않음",
+      "zh-Hans": "未设置",
+      "zh-Hant": "未設定"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 32
+      }
+    ]
+  },
+  "48543fa0": {
+    "source": "Past billing cycles saved for this account",
+    "translated": {
+      "pt-BR": "Ciclos de faturamento anteriores salvos para esta conta",
+      "es": "Ciclos de facturación anteriores guardados para esta cuenta",
+      "fr": "Cycles de facturation passés enregistrés pour ce compte",
+      "de": "Vergangene Abrechnungszeiträume, die für dieses Konto gespeichert wurden",
+      "ja": "このアカウントに保存されている過去の請求サイクル",
+      "hi": "इस खाते के लिए सहेजे गए पिछले बिलिंग चक्र",
+      "ko": "이 계정에 저장된 지난 청구 주기",
+      "zh-Hans": "为此账户保存的过去计费周期",
+      "zh-Hant": "此帳戶儲存的過往計費週期"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 38
+      }
+    ]
+  },
+  "4cc7f37e": {
+    "source": "Past billing cycles",
+    "translated": {
+      "pt-BR": "Ciclos de faturamento anteriores",
+      "es": "Ciclos de facturación anteriores",
+      "fr": "Cycles de facturation passés",
+      "de": "Vergangene Abrechnungszeiträume",
+      "ja": "過去の請求サイクル",
+      "hi": "पिछले बिलिंग चक्र",
+      "ko": "지난 청구 주기",
+      "zh-Hans": "过去的计费周期",
+      "zh-Hant": "過往計費週期"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 43
+      }
+    ]
+  },
+  "8fe48f17": {
+    "source": "No billing cycle history",
+    "translated": {
+      "pt-BR": "Nenhum histórico de ciclo de faturamento",
+      "es": "No hay historial de ciclos de facturación",
+      "fr": "Aucun historique de cycle de facturation",
+      "de": "Kein Verlauf der Abrechnungszeiträume",
+      "ja": "請求サイクル履歴はありません",
+      "hi": "कोई बिलिंग चक्र इतिहास नहीं",
+      "ko": "청구 주기 기록 없음",
+      "zh-Hans": "无计费周期历史记录",
+      "zh-Hant": "沒有計費週期歷史記錄"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 52
+      }
+    ]
+  },
+  "26d934d7": {
+    "source": "Past billing cycles appear here after a machine sends them.",
+    "translated": {
+      "pt-BR": "Ciclos de faturamento anteriores aparecem aqui depois que uma máquina os envia.",
+      "es": "Los ciclos de facturación anteriores aparecen aquí después de que una máquina los envíe.",
+      "fr": "Les cycles de facturation passés apparaissent ici après qu'une machine les ait envoyés.",
+      "de": "Vergangene Abrechnungszeiträume werden hier angezeigt, nachdem ein Gerät sie gesendet hat.",
+      "ja": "マシンが送信すると、ここに過去の請求サイクルが表示されます。",
+      "hi": "मशीन द्वारा भेजे जाने के बाद पिछले बिलिंग चक्र यहाँ दिखाई देंगे।",
+      "ko": "기기가 전송한 후 지난 청구 주기가 여기에 표시됩니다.",
+      "zh-Hans": "设备发送后，过去的计费周期将在此处显示。",
+      "zh-Hant": "機器傳送後，過往計費週期會顯示在此處。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 53
+      }
+    ]
+  },
+  "bc0e75a5": {
+    "source": "Last 20 usage samples",
+    "translated": {
+      "pt-BR": "Últimas 20 amostras de uso",
+      "es": "Últimas 20 muestras de uso",
+      "fr": "20 derniers échantillons d'utilisation",
+      "de": "Letzte 20 Nutzungsstichproben",
+      "ja": "最新の20件の利用状況サンプル",
+      "hi": "अंतिम 20 उपयोग नमूने",
+      "ko": "최근 20개 사용량 샘플",
+      "zh-Hans": "最近 20 个使用样本",
+      "zh-Hant": "最近 20 個使用樣本"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 59
+      }
+    ]
+  },
+  "a76d4ef5": {
+    "source": "Time",
+    "translated": {
+      "de": "Zeit",
+      "pt-BR": "Hora",
+      "es": "Hora",
+      "fr": "Heure",
+      "zh-Hans": "时间",
+      "ko": "시간",
+      "ja": "時間",
+      "hi": "समय",
+      "zh-Hant": "時間"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 65
+      }
+    ]
+  },
+  "5f545de5": {
+    "source": "Cursor usage (%)",
+    "translated": {
+      "pt-BR": "Uso do cursor (%)",
+      "es": "Uso del cursor (%)",
+      "fr": "Utilisation du curseur (%)",
+      "de": "Cursor-Nutzung (%)",
+      "ja": "カーソル利用率 (%)",
+      "hi": "कर्सर उपयोग (%)",
+      "ko": "커서 사용량 (%)",
+      "zh-Hans": "光标使用率 (%)",
+      "zh-Hant": "游標使用率 (%)"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 66
+      }
+    ]
+  },
+  "2cfd9ef7": {
+    "source": "Other usage (%)",
+    "translated": {
+      "pt-BR": "Outro uso (%)",
+      "es": "Otro uso (%)",
+      "fr": "Autre utilisation (%)",
+      "de": "Andere Nutzung (%)",
+      "ja": "その他の利用率 (%)",
+      "hi": "अन्य उपयोग (%)",
+      "ko": "기타 사용량 (%)",
+      "zh-Hans": "其他使用率 (%)",
+      "zh-Hant": "其他使用率 (%)"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 67
+      }
+    ]
+  },
+  "5f019cef": {
+    "source": "Usage samples appear here after a machine sends them.",
+    "translated": {
+      "pt-BR": "Amostras de uso aparecem aqui depois que uma máquina as envia.",
+      "es": "Las muestras de uso aparecen aquí después de que una máquina las envíe.",
+      "fr": "Les échantillons d'utilisation apparaissent ici après qu'une machine les ait envoyés.",
+      "de": "Nutzungsstichproben werden hier angezeigt, nachdem ein Gerät sie gesendet hat.",
+      "ja": "マシンが送信すると、ここに利用状況サンプルが表示されます。",
+      "hi": "मशीन द्वारा भेजे जाने के बाद उपयोग नमूने यहाँ दिखाई देंगे।",
+      "ko": "기기가 전송한 후 사용량 샘플이 여기에 표시됩니다.",
+      "zh-Hans": "设备发送后，使用样本将在此处显示。",
+      "zh-Hant": "機器傳送後，使用樣本會顯示在此處。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/data.html",
+        "line": 84
+      }
+    ]
+  },
+  "b6d4223e": {
+    "source": "Sign in",
+    "translated": {
+      "de": "Anmelden",
+      "pt-BR": "Entrar",
+      "es": "Iniciar sesión",
+      "fr": "Se connecter",
+      "zh-Hans": "登录",
+      "ko": "로그인",
+      "ja": "サインイン",
+      "hi": "साइन इन करें",
+      "zh-Hant": "登入"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/login.html",
+        "line": 6
+      },
+      {
+        "file": "app/templates/login.html",
+        "line": 35
+      }
+    ]
+  },
+  "72f267e4": {
+    "source": "Administrator sign-in",
+    "translated": {
+      "pt-BR": "Login de administrador",
+      "es": "Inicio de sesión de administrador",
+      "fr": "Connexion administrateur",
+      "de": "Administrator-Anmeldung",
+      "ja": "管理者サインイン",
+      "hi": "व्यवस्थापक साइन-इन",
+      "ko": "관리자 로그인",
+      "zh-Hans": "管理员登录",
+      "zh-Hant": "管理員登入"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/login.html",
+        "line": 23
+      }
+    ]
+  },
+  "7de657e5": {
+    "source": "Sign in to view machines, API tokens, and shared usage data.",
+    "translated": {
+      "pt-BR": "Faça login para ver máquinas, tokens de API e dados de uso compartilhados.",
+      "es": "Inicie sesión para ver máquinas, tokens de API y datos de uso compartidos.",
+      "fr": "Connectez-vous pour afficher les machines, les jetons d'API et les données d'utilisation partagées.",
+      "de": "Melden Sie sich an, um Geräte, API-Token und geteilte Nutzungsdaten anzuzeigen.",
+      "ja": "サインインして、マシン、APIトークン、共有利用状況データを表示します。",
+      "hi": "मशीनें, एपीआई टोकन और साझा उपयोग डेटा देखने के लिए साइन इन करें।",
+      "ko": "로그인하여 기기, API 토큰 및 공유된 사용량 데이터를 볼 수 있습니다.",
+      "zh-Hans": "登录以查看设备、API 令牌和共享使用数据。",
+      "zh-Hant": "登入以檢視機器、API 權杖與共用使用資料。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/login.html",
+        "line": 24
+      }
+    ]
+  },
+  "755d491d": {
+    "source": "The first sign-in uses the default password {password}. You will choose a new password on the next screen.",
+    "translated": {
+      "pt-BR": "O primeiro login usa a senha padrão {password}. Você escolherá uma nova senha na próxima tela.",
+      "es": "El primer inicio de sesión usa la contraseña predeterminada {password}. Elegirá una nueva contraseña en la siguiente pantalla.",
+      "fr": "La première connexion utilise le mot de passe par défaut {password}. Vous choisirez un nouveau mot de passe sur l'écran suivant.",
+      "de": "Die erste Anmeldung verwendet das Standardpasswort {password}. Sie wählen auf dem nächsten Bildschirm ein neues Passwort.",
+      "ja": "初回サインインではデフォルトパスワード {password} を使用します。次の画面で新しいパスワードを選択します。",
+      "hi": "पहली बार साइन-इन करने पर डिफ़ॉल्ट पासवर्ड {password} का उपयोग होता है। आप अगली स्क्रीन पर एक नया पासवर्ड चुनेंगे।",
+      "ko": "첫 로그인 시 기본 비밀번호 {password}를 사용합니다. 다음 화면에서 새 비밀번호를 선택하게 됩니다.",
+      "zh-Hans": "首次登录使用默认密码 {password}。您将在下一屏幕选择新密码。",
+      "zh-Hant": "首次登入使用預設密碼 {password}。您將在下一個畫面選擇新密碼。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/login.html",
+        "line": 27
+      }
+    ]
+  },
+  "dc647eb6": {
+    "source": "Password",
+    "translated": {
+      "de": "Passwort",
+      "pt-BR": "Senha",
+      "es": "Contraseña",
+      "fr": "Mot de passe",
+      "zh-Hans": "密码",
+      "ko": "비밀번호",
+      "ja": "パスワード",
+      "hi": "पासवर्ड",
+      "zh-Hant": "密碼"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/login.html",
+        "line": 32
+      }
+    ]
+  },
+  "9dab7fb2": {
+    "source": "Status is based on the last successful sync from each API token.",
+    "translated": {
+      "pt-BR": "O status é baseado na última sincronização bem-sucedida de cada token de API.",
+      "es": "El estado se basa en la última sincronización exitosa de cada token de API.",
+      "fr": "L'état est basé sur la dernière synchronisation réussie de chaque jeton d'API.",
+      "de": "Der Status basiert auf der letzten erfolgreichen Synchronisierung jedes API-Tokens.",
+      "ja": "ステータスは、各APIトークンからの最終成功同期に基づいています。",
+      "hi": "स्थिति प्रत्येक एपीआई टोकन से अंतिम सफल सिंक पर आधारित है।",
+      "ko": "상태는 각 API 토큰의 마지막 성공적인 동기화를 기반으로 합니다.",
+      "zh-Hans": "状态基于每个 API 令牌的最后一次成功同步。",
+      "zh-Hant": "狀態基於每個 API 權杖的上次成功同步。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 8
+      }
+    ]
+  },
+  "49ee3087": {
+    "source": "Name",
+    "translated": {
+      "de": "Name",
+      "pt-BR": "Nome",
+      "es": "Nombre",
+      "fr": "Nom",
+      "zh-Hans": "名称",
+      "ko": "이름",
+      "ja": "名前",
+      "hi": "नाम",
+      "zh-Hant": "名稱"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 17
+      },
+      {
+        "file": "app/templates/tokens.html",
+        "line": 29
+      }
+    ]
+  },
+  "ec53a8c4": {
+    "source": "Status",
+    "translated": {
+      "de": "Status",
+      "pt-BR": "Status",
+      "es": "Estado",
+      "fr": "Statut",
+      "zh-Hans": "状态",
+      "ko": "상태",
+      "ja": "ステータス",
+      "hi": "स्थिति",
+      "zh-Hant": "狀態"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 18
+      },
+      {
+        "file": "app/templates/tokens.html",
+        "line": 33
+      }
+    ]
+  },
+  "55d95901": {
+    "source": "Last seen",
+    "translated": {
+      "de": "Zuletzt gesehen",
+      "pt-BR": "Visto pela última vez",
+      "es": "Última vez visto",
+      "fr": "Dernière vue",
+      "zh-Hans": "上次活动",
+      "ko": "마지막 확인",
+      "ja": "最終確認",
+      "hi": "अंतिम बार देखा गया",
+      "zh-Hant": "上次看到"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 19
+      },
+      {
+        "file": "app/templates/tokens.html",
+        "line": 32
+      }
+    ]
+  },
+  "4cfa164e": {
+    "source": "Total samples at last sync",
+    "translated": {
+      "pt-BR": "Total de amostras na última sincronização",
+      "es": "Muestras totales en la última sincronización",
+      "fr": "Échantillons totaux à la dernière synchronisation",
+      "de": "Gesamte Stichproben bei letzter Synchronisierung",
+      "ja": "最終同期時の合計サンプル数",
+      "hi": "अंतिम सिंक में कुल नमूने",
+      "ko": "마지막 동기화 시 총 샘플",
+      "zh-Hans": "最后同步时的总样本数",
+      "zh-Hant": "上次同步時的樣本總計"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 20
+      }
+    ]
+  },
+  "deebcfcf": {
+    "source": "Samples in last sync",
+    "translated": {
+      "pt-BR": "Amostras na última sincronização",
+      "es": "Muestras en la última sincronización",
+      "fr": "Échantillons lors de la dernière synchronisation",
+      "de": "Stichproben in letzter Synchronisierung",
+      "ja": "最終同期のサンプル数",
+      "hi": "अंतिम सिंक में नमूने",
+      "ko": "마지막 동기화 시 샘플",
+      "zh-Hans": "最后同步中的样本数",
+      "zh-Hant": "上次同步中的樣本"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 21
+      }
+    ]
+  },
+  "1d9e590d": {
+    "source": "No machines yet",
+    "translated": {
+      "de": "Noch keine Maschinen",
+      "pt-BR": "Nenhuma máquina ainda",
+      "es": "Aún no hay máquinas",
+      "fr": "Aucune machine pour l'instant",
+      "zh-Hans": "暂无机器",
+      "ko": "아직 장치 없음",
+      "ja": "まだマシンがありません",
+      "hi": "अभी कोई मशीन नहीं",
+      "zh-Hant": "尚未有機器"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 39
+      }
+    ]
+  },
+  "96da5da8": {
+    "source": "Create an API token, then wait for that machine to sync.",
+    "translated": {
+      "pt-BR": "Crie um token de API, depois espere a máquina sincronizar.",
+      "es": "Cree un token de API, luego espere a que esa máquina se sincronice.",
+      "fr": "Créez un jeton d'API, puis attendez que cette machine se synchronise.",
+      "de": "Erstellen Sie ein API-Token und warten Sie dann, bis sich das Gerät synchronisiert hat.",
+      "ja": "APIトークンを作成し、そのマシンが同期するのを待ちます。",
+      "hi": "एक एपीआई टोकन बनाएँ, फिर उस मशीन के सिंक होने की प्रतीक्षा करें।",
+      "ko": "API 토큰을 생성한 다음 해당 기기가 동기화될 때까지 기다리세요.",
+      "zh-Hans": "创建一个 API 令牌，然后等待该设备同步。",
+      "zh-Hant": "建立 API 權杖，然後等待該機器同步。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/machines.html",
+        "line": 40
+      }
+    ]
+  },
+  "c8522b95": {
+    "source": "Token created",
+    "translated": {
+      "fr": "Jeton créé",
+      "de": "Token erstellt",
+      "pt-BR": "Token criado",
+      "es": "Token creado",
+      "ko": "토큰 생성됨",
+      "zh-Hans": "令牌已创建",
+      "hi": "टोकन बनाया गया",
+      "ja": "トークンを作成しました",
+      "zh-Hant": "權杖已建立"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/token_created.html",
+        "line": 2
+      },
+      {
+        "file": "app/templates/token_created.html",
+        "line": 6
+      }
+    ]
+  },
+  "33d5fe38": {
+    "source": "Copy this token for {name} now. It will not be shown again.",
+    "translated": {
+      "pt-BR": "Copie este token para {name} agora. Ele não será mostrado novamente.",
+      "es": "Copie este token para {name} ahora. No se mostrará de nuevo.",
+      "fr": "Copiez ce jeton pour {name} maintenant. Il ne sera plus affiché.",
+      "de": "Kopieren Sie dieses Token jetzt für {name}. Es wird nicht wieder angezeigt.",
+      "ja": "{name} のこのトークンを今すぐコピーしてください。再度表示されることはありません。",
+      "hi": "{name} के लिए इस टोकन को अभी कॉपी करें। यह दोबारा नहीं दिखाया जाएगा।",
+      "ko": "지금 {name}에 대한 이 토큰을 복사하세요. 다시 표시되지 않습니다.",
+      "zh-Hans": "立即复制 {name} 的此令牌。它将不再显示。",
+      "zh-Hant": "立即複製 {name} 的此權杖。此權杖將不會再次顯示。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/token_created.html",
+        "line": 7
+      }
+    ]
+  },
+  "35033ba1": {
+    "source": "Save this token in the CursorPace settings on that machine. Revoking the token does not delete usage samples already sent.",
+    "translated": {
+      "pt-BR": "Salve este token nas configurações do CursorPace nessa máquina. Revogar o token não exclui as amostras de uso já enviadas.",
+      "es": "Guarde este token en la configuración de CursorPace en esa máquina. Revocar el token no elimina las muestras de uso ya enviadas.",
+      "fr": "Enregistrez ce jeton dans les paramètres de CursorPace sur cette machine. La révocation du jeton ne supprime pas les échantillons d'utilisation déjà envoyés.",
+      "de": "Speichern Sie dieses Token in den CursorPace-Einstellungen auf diesem Gerät. Das Widerrufen des Tokens löscht keine bereits gesendeten Nutzungsstichproben.",
+      "ja": "このトークンをそのマシンのCursorPace設定に保存してください。トークンを取り消しても、すでに送信された利用状況サンプルは削除されません。",
+      "hi": "इस टोकन को उस मशीन पर CursorPace सेटिंग्स में सहेजें। टोकन रद्द करने से पहले से भेजे गए उपयोग नमूने नहीं हटते हैं।",
+      "ko": "해당 기기의 CursorPace 설정에 이 토큰을 저장하세요. 토큰을 해지해도 이미 전송된 사용량 샘플은 삭제되지 않습니다.",
+      "zh-Hans": "将此令牌保存在该设备的 CursorPace 设置中。撤销令牌不会删除已发送的使用样本。",
+      "zh-Hant": "將此權杖儲存到該機器的 CursorPace 設定中。撤銷權杖不會刪除已傳送的使用樣本。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/token_created.html",
+        "line": 11
+      }
+    ]
+  },
+  "51adf709": {
+    "source": "Copy token",
+    "translated": {
+      "fr": "Copier le jeton",
+      "de": "Token kopieren",
+      "pt-BR": "Copiar token",
+      "es": "Copiar token",
+      "ko": "토큰 복사",
+      "zh-Hans": "复制令牌",
+      "hi": "टोकन कॉपी करें",
+      "ja": "トークンをコピー",
+      "zh-Hant": "複製權杖"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/token_created.html",
+        "line": 14
+      }
+    ]
+  },
+  "978e2006": {
+    "source": "Back to API tokens",
+    "translated": {
+      "pt-BR": "Voltar para tokens de API",
+      "es": "Volver a tokens de API",
+      "fr": "Retour aux jetons d'API",
+      "de": "Zurück zu API-Token",
+      "ja": "APIトークンに戻る",
+      "hi": "एपीआई टोकन पर वापस",
+      "ko": "API 토큰으로 돌아가기",
+      "zh-Hans": "返回 API 令牌",
+      "zh-Hant": "返回 API 權杖"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/token_created.html",
+        "line": 15
+      }
+    ]
+  },
+  "38bb49d0": {
+    "source": "API tokens",
+    "translated": {
+      "fr": "Jetons API",
+      "de": "API-Tokens",
+      "pt-BR": "Tokens de API",
+      "es": "Tokens de API",
+      "ko": "API 토큰",
+      "zh-Hans": "API 令牌",
+      "hi": "API टोकन",
+      "ja": "APIトークン",
+      "zh-Hant": "API 權杖"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 3
+      },
+      {
+        "file": "app/templates/tokens.html",
+        "line": 7
+      }
+    ]
+  },
+  "60b5d2d2": {
+    "source": "Each machine has one API token. The token is shown only when you create it.",
+    "translated": {
+      "pt-BR": "Cada máquina tem um token de API. O token é mostrado apenas quando você o cria.",
+      "es": "Cada máquina tiene un token de API. El token se muestra solo cuando lo crea.",
+      "fr": "Chaque machine possède un jeton d'API. Le jeton n'est affiché que lors de sa création.",
+      "de": "Jedes Gerät hat ein API-Token. Das Token wird nur angezeigt, wenn Sie es erstellen.",
+      "ja": "各マシンには1つのAPIトークンがあります。トークンは作成時にのみ表示されます。",
+      "hi": "प्रत्येक मशीन का एक एपीआई टोकन होता है। टोकन केवल तभी दिखाया जाता है जब आप इसे बनाते हैं।",
+      "ko": "각 기기에는 하나의 API 토큰이 있습니다. 토큰은 생성 시에만 표시됩니다.",
+      "zh-Hans": "每台设备都有一个 API 令牌。令牌仅在您创建时显示。",
+      "zh-Hant": "每台機器都有一個 API 權杖。權杖僅在您建立時顯示。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 8
+      }
+    ]
+  },
+  "2d171048": {
+    "source": "Generate token",
+    "translated": {
+      "fr": "Générer un jeton",
+      "de": "Token generieren",
+      "pt-BR": "Gerar token",
+      "es": "Generar token",
+      "ko": "토큰 생성",
+      "zh-Hans": "生成令牌",
+      "hi": "टोकन जनरेट करें",
+      "ja": "トークンを生成",
+      "zh-Hant": "產生權杖"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 15
+      },
+      {
+        "file": "app/templates/tokens.html",
+        "line": 20
+      }
+    ]
+  },
+  "faf98e72": {
+    "source": "Machine name",
+    "translated": {
+      "fr": "Nom de la machine",
+      "de": "Gerätename",
+      "pt-BR": "Nome da máquina",
+      "es": "Nombre de la máquina",
+      "ko": "기기 이름",
+      "zh-Hans": "机器名称",
+      "hi": "मशीन का नाम",
+      "ja": "マシン名",
+      "zh-Hant": "機器名稱"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 17
+      }
+    ]
+  },
+  "662a3519": {
+    "source": "Token prefix",
+    "translated": {
+      "pt-BR": "Prefixo do token",
+      "es": "Prefijo del token",
+      "fr": "Préfixe du jeton",
+      "de": "Token-Präfix",
+      "ja": "トークンプレフィックス",
+      "hi": "टोकन उपसर्ग",
+      "ko": "토큰 접두사",
+      "zh-Hans": "令牌前缀",
+      "zh-Hant": "權杖前綴"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 30
+      }
+    ]
+  },
+  "0eceeb45": {
+    "source": "Created",
+    "translated": {
+      "fr": "Créé",
+      "de": "Erstellt",
+      "pt-BR": "Criado em",
+      "es": "Creado",
+      "ko": "생성됨",
+      "zh-Hans": "创建时间",
+      "hi": "बनाया गया",
+      "ja": "作成日",
+      "zh-Hant": "建立日期"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 31
+      }
+    ]
+  },
+  "7c88bf39": {
+    "source": "Revoke the API token for {name}? That machine loses access immediately.",
+    "translated": {
+      "pt-BR": "Revogar o token de API para {name}? Essa máquina perde o acesso imediatamente.",
+      "es": "¿Revocar el token de API para {name}? Esa máquina perderá el acceso inmediatamente.",
+      "fr": "Révoquer le jeton d'API pour {name} ? Cette machine perdra l'accès immédiatement.",
+      "de": "API-Token für {name} widerrufen? Dieses Gerät verliert sofort den Zugriff.",
+      "ja": "{name} のAPIトークンを取り消しますか？そのマシンはすぐにアクセスを失います。",
+      "hi": "{name} के लिए एपीआई टोकन रद्द करें? वह मशीन तुरंत पहुँच खो देगी।",
+      "ko": "{name}에 대한 API 토큰을 해지하시겠습니까? 해당 기기는 즉시 액세스 권한을 잃게 됩니다.",
+      "zh-Hans": "撤销 {name} 的 API 令牌？该设备将立即失去访问权限。",
+      "zh-Hant": "撤銷 {name} 的 API 權杖？該機器將立即失去存取權限。"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 46
+      }
+    ]
+  },
+  "21313f76": {
+    "source": "Revoke",
+    "translated": {
+      "fr": "Révoquer",
+      "de": "Widerrufen",
+      "pt-BR": "Revogar",
+      "es": "Revocar",
+      "ko": "해지",
+      "zh-Hans": "撤销",
+      "hi": "रद्द करें",
+      "ja": "取り消し",
+      "zh-Hant": "撤銷"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 47
+      }
+    ]
+  },
+  "db6d649d": {
+    "source": "No tokens yet",
+    "translated": {
+      "fr": "Aucun jeton pour l'instant",
+      "de": "Noch keine Tokens",
+      "pt-BR": "Nenhum token ainda",
+      "es": "Aún no hay tokens",
+      "ko": "아직 토큰 없음",
+      "zh-Hans": "暂无令牌",
+      "hi": "अभी तक कोई टोकन नहीं",
+      "ja": "まだトークンがありません",
+      "zh-Hant": "尚無權杖"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 57
+      }
+    ]
+  },
+  "30f5541b": {
+    "source": "Create an API token, then paste it into the sync settings in the CursorPace app on that machine.",
+    "translated": {
+      "de": "Erstellen Sie einen API-Token und fügen Sie ihn dann in die Synchronisierungseinstellungen in der CursorPace-App auf diesem Gerät ein.",
+      "es": "Crea un token de API, luego pégalo en los ajustes de sincronización en la aplicación CursorPace en esa máquina.",
+      "pt-BR": "Crie um token de API e cole-o nas configurações de sincronização no aplicativo CursorPace nessa máquina.",
+      "fr": "Créez un jeton API, puis collez-le dans les paramètres de synchronisation de l'application CursorPace sur cette machine.",
+      "zh-Hans": "创建一个 API 令牌，然后将其粘贴到该机器上的 CursorPace 应用的同步设置中。",
+      "ja": "APIトークンを作成し、そのマシンのCursorPaceアプリの同期設定に貼り付けてください。",
+      "hi": "एक API टोकन बनाएँ, फिर इसे उस मशीन पर CursorPace ऐप में सिंक सेटिंग्स में पेस्ट करें।",
+      "ko": "API 토큰을 생성한 다음, 해당 기기의 CursorPace 앱 동기화 설정에 붙여넣으세요.",
+      "zh-Hant": "建立 API 權杖，然後將其貼到該機器上的 CursorPace 應用程式中的同步設定。"
+    },
+    "models": {
+      "de": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "app/templates/tokens.html",
+        "line": 58
+      }
+    ]
+  }
+}

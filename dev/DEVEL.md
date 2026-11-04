@@ -83,18 +83,44 @@ python3 -m py_compile app/*.py tests/*.py
 
 Automated tests don't cover the UI; verify by hand:
 
-1. Wrong password on `/login` re-renders with an error.
+1. An incorrect password on `/login` re-renders with an error.
 2. First login with `cursorpace01` redirects to `/change-password`; the rest of
    the UI stays blocked until a new password is saved.
-3. **Tokens** → generate → raw token shown once → paste into a push call.
+3. **Tokens** → generate → the API token is shown once → paste into a push call.
 4. **Machines** shows the device as Active after a push/pull.
 5. **Data** shows bounds, counts, and the last-20 table.
-6. **Backup** → export the dataset zip (expect `manifest.json`,
+6. **Backup** → export the app backup zip (expect `manifest.json`,
    `settings.json`, `usage-samples.json`), re-import replace and merge, then
    export/import a sync-server zip (`manifest.json`, `sync.db`, `secret_key`)
-   and confirm tokens and samples match the snapshot.
+   and confirm tokens and samples match the backup.
+7. Header and login **Language** selector changes labels on reload; `?lang=`
+   sets the `cursorpace_lang` cookie. English (`en`) is the source locale.
+   Push/pull API details stay English.
 
-## 5. Publish a release
+## 5. Build and test the Docker image locally
+
+`docker-compose.yml` is the local development example. Build the image from
+the working tree and start the container:
+
+```bash
+docker compose up --build -d
+docker compose logs -f sync
+```
+
+Check that the container is up and the healthcheck passes:
+
+```bash
+curl http://127.0.0.1:7050/healthz   # {"status":"ok"}
+docker inspect --format='{{json .State.Health.Status}}' cp-sync
+```
+
+Stop and remove the container:
+
+```bash
+docker compose down
+```
+
+## 6. Publish a release
 
 Before preparing a new release, run `./scripts/upgrade-deps` to refresh the
 `requirements.txt` pins before tagging. Use `--dry-run` to preview changes:
@@ -123,28 +149,6 @@ files if pytest fails.
 Re-running `./scripts/release.sh` for the same version deletes the existing
 GitHub release and tag, then retags HEAD.
 
-## 6. Build and test the Docker image locally
-
-`docker-compose.yml` is the local development example. Build the image from
-the working tree and start the container:
-
-```bash
-docker compose up --build -d
-docker compose logs -f sync
-```
-
-Check that the container is up and the healthcheck passes:
-
-```bash
-curl http://127.0.0.1:7050/healthz   # {"status":"ok"}
-docker inspect --format='{{json .State.Health.Status}}' cp-sync
-```
-
-Stop and remove the container:
-
-```bash
-docker compose down
-```
 
 ## Troubleshooting
 

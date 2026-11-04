@@ -132,6 +132,7 @@ a:hover {
   padding: 0.85rem 1.25rem;
   background: var(--nav);
   color: var(--nav-ink);
+  color-scheme: dark;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -241,6 +242,65 @@ main {
 
 .site-footer-sep {
   opacity: 0.55;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.lang-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.lang-switch select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0.2rem 0.45rem;
+}
+
+.nav-end .lang-switch-label {
+  color: rgba(246, 239, 228, 0.78);
+}
+
+.nav-end .lang-switch select {
+  appearance: none;
+  color: var(--nav-ink);
+  background-color: var(--nav);
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath fill='%23f6efe4' d='M1.2 1.5 6 6.3 10.8 1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.7rem;
+  padding-right: 1.5rem;
+  border-color: rgba(246, 239, 228, 0.22);
+  color-scheme: dark;
+}
+
+.nav-end .lang-switch select:hover {
+  background-color: rgba(224, 122, 61, 0.22);
+}
+
+.nav-end .lang-switch select option {
+  color: var(--nav-ink);
+  background-color: var(--nav);
+}
+
+.login-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.85rem 1.25rem 0;
 }
 
 .page-header {

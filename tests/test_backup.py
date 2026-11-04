@@ -268,7 +268,7 @@ def test_wrong_zip_kind_is_rejected(tmp_path: Path):
         active_cycle=None,
         cycle_history=[],
     )
-    with pytest.raises(ValueError, match="dataset import"):
+    with pytest.raises(ValueError, match="app backup import"):
         parse_server_import_zip(app_zip)
     server_zip = build_server_export_zip(
         db_bytes=_init_db_bytes(tmp_path), secret_key="abc"
@@ -399,7 +399,7 @@ def test_http_import_replace_and_merge(tmp_path: Path):
             data={"merge": "1"},
         )
         assert merged.status_code == 200
-        assert "Merged 1 new samples (1 already present)" in merged.text
+        assert "Merge complete. New usage samples: 1. Already stored: 1." in merged.text
         async def read_merged() -> tuple[list[dict[str, str]], str | None, dict | None, list]:
             async with aiosqlite.connect(str(db_path)) as conn:
                 samples = await db_mod.get_all_samples(conn)
@@ -430,7 +430,7 @@ def test_http_import_replace_and_merge(tmp_path: Path):
             files={"file": ("backup.zip", incoming, "application/zip")},
         )
         assert replaced.status_code == 200
-        assert "Imported 2 samples, 1 history entries." in replaced.text
+        assert "Import complete. Usage samples: 2. Past billing cycles: 1." in replaced.text
         samples, start, active, history = asyncio.run(read_merged())
         assert [s["ts"] for s in samples] == [
             "2026-09-01T10:00:00.000000Z",
@@ -489,7 +489,7 @@ def test_http_server_export_import_restores_db_and_secret(tmp_path: Path):
             files={"file": ("server.zip", payload, "application/zip")},
         )
         assert refused.status_code == 200
-        assert "Confirm that this will replace" in refused.text
+        assert "Confirm that this import replaces" in refused.text
 
         restored = client.post(
             "/backup/import-server",
@@ -527,4 +527,4 @@ def test_http_server_export_import_restores_db_and_secret(tmp_path: Path):
             data={"confirm": "1"},
         )
         assert mismatch.status_code == 200
-        assert "dataset import" in mismatch.text
+        assert "app backup import" in mismatch.text

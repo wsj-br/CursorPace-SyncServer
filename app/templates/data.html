@@ -1,45 +1,46 @@
 {% extends "base.html" %}
-{% from "_macros.html" import utc_when, cycle_when, empty_state %}
-{% block title %}Data — CursorPace Sync{% endblock %}
+{% from "_macros.html" import utc_when, cycle_when %}
+{% block title %}{{ t("Usage data") }} — CursorPace Sync{% endblock %}
 {% block content %}
 <header class="page-header">
   <div>
-    <h1>Data</h1>
-    <p class="lede">Canonical samples and cycle bounds shared by every connected machine.</p>
+    <h1>{{ t("Usage data") }}</h1>
+    <p class="lede">{{ t("Usage samples and billing-cycle dates shared by every connected machine.") }}</p>
   </div>
 </header>
 
 <div class="cards">
   <article class="card">
-    <h2>Samples</h2>
+    <h2>{{ t("Usage samples") }}</h2>
     <p class="metric">{{ sample_count|intfmt }}</p>
     <p class="muted">
       {% if earliest %}
         {{ utc_when(earliest, compact=True) }} – {{ utc_when(latest, compact=True) }}
       {% else %}
-        No samples stored
+        {{ t("No usage samples yet") }}
       {% endif %}
     </p>
   </article>
   <article class="card">
-    <h2>Active cycle</h2>
+    <h2>{{ t("Current billing cycle") }}</h2>
     {% if active_cycle %}
       <p>{{ cycle_when(active_cycle.cycle_start) }}</p>
-      <p class="muted">Renews {{ cycle_when(active_cycle.next_renewal) }}</p>
-      <p class="account-note">Account time, not converted to this browser</p>
+      <p class="muted">{{ t("Renewal date") }}</p>
+      <p>{{ cycle_when(active_cycle.next_renewal) }}</p>
+      <p class="account-note">{{ t("Dates use the account time zone, not this browser.") }}</p>
     {% else %}
-      <p class="muted">None</p>
+      <p class="muted">{{ t("Not set") }}</p>
     {% endif %}
   </article>
   <article class="card">
-    <h2>History</h2>
+    <h2>{{ t("Billing cycle history") }}</h2>
     <p class="metric">{{ history_count|intfmt }}</p>
-    <p class="muted">Closed cycles kept for the account</p>
+    <p class="muted">{{ t("Past billing cycles saved for this account") }}</p>
   </article>
 </div>
 
 <section class="panel">
-  <h2>Past cycles</h2>
+  <h2>{{ t("Past billing cycles") }}</h2>
   {% if history %}
     <ul>
     {% for h in history %}
@@ -47,20 +48,23 @@
     {% endfor %}
     </ul>
   {% else %}
-    {{ empty_state("No cycle history", "History appears after machines report previous billing cycles.") }}
+    <div class="empty">
+      <p class="empty-title">{{ t("No billing cycle history") }}</p>
+      <p class="muted">{{ t("Past billing cycles appear here after a machine sends them.") }}</p>
+    </div>
   {% endif %}
 </section>
 
 <section class="panel">
-  <h2>Last 20 samples</h2>
+  <h2>{{ t("Last 20 usage samples") }}</h2>
   {% if recent %}
   <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>Time</th>
-          <th>Cursor %</th>
-          <th>Other %</th>
+          <th>{{ t("Time") }}</th>
+          <th>{{ t("Cursor usage (%)") }}</th>
+          <th>{{ t("Other usage (%)") }}</th>
         </tr>
       </thead>
       <tbody>
@@ -75,7 +79,10 @@
     </table>
   </div>
   {% else %}
-    {{ empty_state("No samples yet", "Samples land here after a machine pushes usage data.") }}
+    <div class="empty">
+      <p class="empty-title">{{ t("No usage samples yet") }}</p>
+      <p class="muted">{{ t("Usage samples appear here after a machine sends them.") }}</p>
+    </div>
   {% endif %}
 </section>
 {% endblock %}

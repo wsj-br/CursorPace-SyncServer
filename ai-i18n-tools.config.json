@@ -1,0 +1,101 @@
+{
+  "sourceLocale": "en",
+  "targetLocales": [
+    "pt-BR",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "ja",
+    "ko",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "provider": "cheaperinference",
+  "providers": {
+    "cheaperinference": {
+      "translationModels": [
+        "gemini-2.5-flash",
+        "deepseek-v4-flash",
+        "gpt-5-mini",
+        "gemma-3-27b-it",
+        "glm-4.5-air",
+        "gpt-oss-120b",
+        "gpt-5-nano",
+        "gpt-oss-20b",
+        "qwen3-30b-a3b",
+        "gemini-3.1-flash-lite"
+      ],
+      "requestTimeout": 120
+    }
+  },
+  "features": {
+    "translateUIStrings": true,
+    "translateDocs": true,
+    "translateJson": false,
+    "translateSVG": false
+  },
+  "glossary": {
+    "userGlossary": "glossary-user.csv"
+  },
+  "ui": {
+    "sourceRoots": [
+      "app"
+    ],
+    "stringsJson": "app/locales/strings.json",
+    "flatOutputDir": "app/locales",
+    "flatOutput": true,
+    "uiExtractor": {
+      "extensions": [
+        ".py",
+        ".html",
+        ".htm",
+        ".jinja",
+        ".jinja2",
+        ".j2",
+        ".txt",
+        ".ui"
+      ],
+      "funcNames": [
+        "_",
+        "t",
+        "translate",
+        "i18n.t",
+        "gettext",
+        "ngettext",
+        "pgettext",
+        "self.tr"
+      ],
+      "includePackageDescription": false
+    }
+  },
+  "cacheDir": ".translation-cache",
+  "docs": [
+    {
+      "description": "README and Markdown files (flat, locale-suffixed filenames)",
+      "contentPaths": [
+        "README.md"
+      ],
+      "outputDir": "translated-docs",
+      "addFrontmatter": false,
+      "docsOutput": {
+        "style": "flat",
+        "flatPreserveRelativeDir": true,
+        "linkRewriteDocsRoot": ".",
+        "postProcessing": {
+          "languageListBlock": {
+            "start": "<small id=\"lang-list\">",
+            "end": "</small>",
+            "separator": " · "
+          }
+        }
+      }
+    }
+  ],
+  "json": [],
+  "concurrency": 4,
+  "uiBatchConcurrency": 2,
+  "batchSize": 20,
+  "maxBatchChars": 4096,
+  "languagesManifestPath": "app/locales/ui-languages.json"
+}

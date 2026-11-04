@@ -12,8 +12,8 @@ VERSION_FILE = Path(__file__).resolve()
 BUILD_STAMP_FILE = VERSION_FILE.with_name("BUILD_TIMESTAMP")
 
 # version script updates these two assignments.
-VERSION = "0.2.2"
-BUILD_TIMESTAMP = "2026-09-26T22:52:14Z"
+VERSION = "0.3.0"
+BUILD_TIMESTAMP = "2026-11-03T23:13:35Z"
 GITHUB_URL = "https://github.com/wsj-br/CursorPace-SyncServer"
 LICENSE_URL = f"{GITHUB_URL}/blob/main/LICENSE"
 COPYRIGHT = "© 2026 Waldemar Scudeller Jr."

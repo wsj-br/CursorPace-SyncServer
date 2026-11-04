@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% block title %}Token created — CursorPace Sync{% endblock %}
+{% block title %}{{ t("Token created") }} — CursorPace Sync{% endblock %}
 {% block content %}
 <header class="page-header">
   <div>
-    <h1>Token created</h1>
-    <p class="lede">Copy this secret for <strong>{{ device_name }}</strong> now. It cannot be shown again.</p>
+    <h1>{{ t("Token created") }}</h1>
+    <p class="lede">{{ t("Copy this token for {name} now. It will not be shown again.", name=device_name) }}</p>
   </div>
 </header>
 
-<p class="alert alert-warn" role="status">Store the token in the machine’s CursorPace settings. Revoking later does not delete already-pushed samples.</p>
+<p class="alert alert-warn" role="status">{{ t("Save this token in the CursorPace settings on that machine. Revoking the token does not delete usage samples already sent.") }}</p>
 <p><code class="token">{{ raw_token }}</code></p>
 <div class="btn-row">
-  <button class="btn" type="button" data-copy="{{ raw_token }}">Copy token</button>
-  <a class="btn btn-secondary" href="/tokens">Back to tokens</a>
+  <button class="btn" type="button" data-copy="{{ raw_token }}">{{ t("Copy token") }}</button>
+  <a class="btn btn-secondary" href="/tokens">{{ t("Back to API tokens") }}</a>
 </div>
 {% endblock %}
