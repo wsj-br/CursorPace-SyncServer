@@ -4,16 +4,14 @@
   <img src="../app/static/cursor_pace.png" alt="CursorPace Sync Server" width="150">
 </p>
 
-**अन्य भाषाओं में पढ़ें:**
-
-<small id="lang-list">[English](../README.md) · [Português (Brasil)](./README.pt-BR.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [हिन्दी](./README.hi.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-Hans.md) · [繁體中文](./README.zh-Hant.md)</small>
-
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/wsj-br/CursorPace-SyncServer/actions/workflows/release.yml"><img alt="Release workflow" src="https://github.com/wsj-br/CursorPace-SyncServer/actions/workflows/release.yml/badge.svg"></a>
 </p>
 
 एक हल्का सर्वर जो कई [CursorPace](https://github.com/wsj-br/CursorPace) डेस्कटॉप इंस्टेंस को एक मानक उपयोग डेटासेट साझा करने देता है। प्रत्येक मशीन अपने उपयोग नमूने और बिलिंग-साइकिल सीमाएँ भेजती है, और मर्ज की गई स्थिति को वापस खींचती है।
+
+<small id="lang-list">[English](../README.md) · [Português (Brasil)](./README.pt-BR.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [हिन्दी](./README.hi.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-Hans.md) · [繁體中文](./README.zh-Hant.md)</small>
 
 ## सामग्री
 

@@ -5,11 +5,6 @@
 </p>
 
 
-**Read in other languages:**
-
-<small id="lang-list">[English](./README.md) · [Português (Brasil)](./translated-docs/README.pt-BR.md) · [Deutsch](./translated-docs/README.de.md) · [Español](./translated-docs/README.es.md) · [Français](./translated-docs/README.fr.md) · [हिन्दी](./translated-docs/README.hi.md) · [日本語](./translated-docs/README.ja.md) · [한국어](./translated-docs/README.ko.md) · [简体中文](./translated-docs/README.zh-Hans.md) · [繁體中文](./translated-docs/README.zh-Hant.md)</small>
-
-
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/wsj-br/CursorPace-SyncServer/actions/workflows/release.yml"><img alt="Release workflow" src="https://github.com/wsj-br/CursorPace-SyncServer/actions/workflows/release.yml/badge.svg"></a>
@@ -18,6 +13,8 @@
 A lightweight server that lets multiple [CursorPace](https://github.com/wsj-br/CursorPace) desktop instances share one
 canonical usage dataset. Each machine pushes its usage samples and billing-cycle
 bounds, and pulls the merged state back.
+
+<small id="lang-list">[English](./README.md) · [Português (Brasil)](./translated-docs/README.pt-BR.md) · [Deutsch](./translated-docs/README.de.md) · [Español](./translated-docs/README.es.md) · [Français](./translated-docs/README.fr.md) · [हिन्दी](./translated-docs/README.hi.md) · [日本語](./translated-docs/README.ja.md) · [한국어](./translated-docs/README.ko.md) · [简体中文](./translated-docs/README.zh-Hans.md) · [繁體中文](./translated-docs/README.zh-Hant.md)</small>
 
 
 

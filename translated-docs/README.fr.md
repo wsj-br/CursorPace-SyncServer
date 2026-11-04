@@ -4,10 +4,6 @@
   <img src="../app/static/cursor_pace.png" alt="CursorPace Sync Server" width="150">
 </p>
 
-**Lire dans d'autres langues :**
-
-<small id="lang-list">[English](../README.md) · [Português (Brasil)](./README.pt-BR.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [हिन्दी](./README.hi.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-Hans.md) · [繁體中文](./README.zh-Hant.md)</small>
-
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/wsj-br/CursorPace-SyncServer/actions/workflows/release.yml"><img alt="Release workflow" src="https://github.com/wsj-br/CursorPace-SyncServer/actions/workflows/release.yml/badge.svg"></a>
@@ -15,6 +11,8 @@
 
 Un serveur léger qui permet à plusieurs instances de bureau [CursorPace](https://github.com/wsj-br/CursorPace) de partager un ensemble de données d'utilisation canonique.
 Chaque machine envoie ses échantillons d'utilisation et les limites de son cycle de facturation, et récupère l'état fusionné.
+
+<small id="lang-list">[English](../README.md) · [Português (Brasil)](./README.pt-BR.md) · [Deutsch](./README.de.md) · [Español](./README.es.md) · [Français](./README.fr.md) · [हिन्दी](./README.hi.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [简体中文](./README.zh-Hans.md) · [繁體中文](./README.zh-Hant.md)</small>
 
 ## Sommaire
 
