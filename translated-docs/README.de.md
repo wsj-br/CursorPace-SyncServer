@@ -130,4 +130,6 @@ Lokale Einrichtung, Tests, Image-Builds und Release-Workflows sind in
 
 ## Lizenz
 
+Copyright © 2026, Waldemar Scudeller Jr.
+
 Veröffentlicht unter der [MIT-Lizenz](../LICENSE).

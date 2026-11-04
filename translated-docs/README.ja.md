@@ -121,4 +121,6 @@
 
 ## ライセンス
 
+著作権 © 2026, Waldemar Scudeller Jr.
+
 [MITライセンス](../LICENSE)でリリースされています。

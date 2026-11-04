@@ -130,4 +130,6 @@ A configuração local, testes, builds de imagem e fluxos de trabalho de lançam
 
 ## Licença
 
+Direitos autorais © 2026, Waldemar Scudeller Jr.
+
 Lançado sob a [Licença MIT](../LICENSE).

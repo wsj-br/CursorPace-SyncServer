@@ -127,4 +127,6 @@
 
 ## 授權
 
+著作權所有 © 2026, Waldemar Scudeller Jr.
+
 依據 [MIT 授權](../LICENSE) 發行。

@@ -130,4 +130,6 @@ La configuración local, las pruebas, las compilaciones de imágenes y los flujo
 
 ## Licencia
 
+Copyright © 2026, Waldemar Scudeller Jr.
+
 Publicado bajo la [Licencia MIT](../LICENSE).

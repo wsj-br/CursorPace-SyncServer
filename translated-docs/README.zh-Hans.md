@@ -122,4 +122,6 @@
 
 ## 许可证
 
+版权 © 2026, Waldemar Scudeller Jr.
+
 根据 [MIT 许可证](../LICENSE) 发布。

@@ -118,4 +118,6 @@
 
 ## 라이선스
 
+저작권 © 2026, Waldemar Scudeller Jr.
+
 [MIT 라이선스](../LICENSE)에 따라 릴리스되었습니다.

@@ -140,4 +140,6 @@ La configuration locale, les tests, les builds d'images et les workflows de publ
 
 ## Licence
 
+Copyright © 2026, Waldemar Scudeller Jr.
+
 Publié sous la [licence MIT](../LICENSE).

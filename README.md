@@ -145,4 +145,6 @@ Local setup, tests, image builds, and release workflows are documented in
 
 ## License
 
+Copyright © 2026, Waldemar Scudeller Jr.
+
 Released under the [MIT License](LICENSE).
