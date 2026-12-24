@@ -743,6 +743,38 @@ a.btn-secondary:hover {
   margin: 0.35rem 0 0;
 }
 
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  align-items: center;
+  margin: 0.35rem 0 0.85rem;
+}
+
+.chart-swatch {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.28rem;
+  border-radius: 999px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.chart-swatch-cursor {
+  background: var(--accent);
+}
+
+.chart-swatch-other {
+  background: var(--info);
+}
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  height: min(28rem, 70vh);
+  min-height: 16rem;
+}
+
 @media (max-width: 720px) {
   .topbar {
     padding: 0.75rem;
@@ -764,5 +796,10 @@ a.btn-secondary:hover {
 
   .metric {
     font-size: 1.7rem;
+  }
+
+  .chart-wrap {
+    height: 18rem;
+    min-height: 14rem;
   }
 }

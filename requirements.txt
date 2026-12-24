@@ -1,11 +1,11 @@
-fastapi==0.162.0
-starlette==1.10.0
-uvicorn==0.54.0
+fastapi==0.168.4
+starlette==1.11.2
+uvicorn==0.58.0
 aiosqlite==0.22.1
 jinja2==3.1.6
 itsdangerous==2.2.0
-httpx==0.28.1
-httpx2==2.16.0
+httpx==0.29.0
+httpx2==2.18.2
 pytest==9.2.0
-python-multipart==0.0.33
+python-multipart==0.0.37
 anyio==4.16.0

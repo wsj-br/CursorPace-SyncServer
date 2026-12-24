@@ -25,8 +25,8 @@ Treat `app/` and the tests as truth. Spec details live in `dev/sync-server-imple
 | `app/backup.py` | App-compatible zip and sync-server zip export/import (`sync.db` + session secret). |
 | `app/ui.py` | View-only timestamp and number formatting. No I/O, no merge rules. |
 | `app/version.py` | `VERSION`, `BUILD_TIMESTAMP`, GitHub and license URLs shown in the footer. |
-| `app/templates/` | Server-rendered pages: login, change-password, dashboard, tokens, machines, data, backup. |
-| `app/static/` | CSS, JS, icons. No SPA build step. |
+| `app/templates/` | Server-rendered pages: login, change-password, dashboard, tokens, machines, data, chart, backup. |
+| `app/static/` | CSS, JS, icons, vendored UI fonts. No SPA build step. |
 | `tests/` | pytest. |
 | `dev/` | `CHANGELOG.md`, `DEVEL.md`, implementation plan, release-notes prompt. |
 | `scripts/dev.sh` | Local uvicorn `--reload` using `DATA_DIR` / `PORT` (or `.env` / `.env.local`). |
@@ -50,7 +50,7 @@ Construct the app with `create_app(settings)`. Tests pass a temp `Settings(data_
 - Auth (API): `Authorization: Bearer <raw-token>`; `sha256` hex compared to `devices.token_hash`. Missing or revoked token is `401` `{"detail": "Invalid or missing API token"}`. Tokens are `secrets.token_urlsafe(32)`; store only the hash and an 8-character display prefix. Revoke deletes the device row; samples stay.
 - Auth (admin): stdlib `hashlib.scrypt`. Session cookie `cursorpace_session` via `itsdangerous`. First login with the default password must complete `/change-password` (min 8 chars, not the default, confirm match) before any other admin page. No account lockout.
 - Backup: two zip products. App zip `CursorPace` `formatVersion` 1; import replaces samples + cycle meta unless merge is checked (then union per `merge.py` / push). Accept app-produced zips; reject `product` other than `CursorPace` and `formatVersion` greater than 1. Missing `manifest.json` is allowed (old backups). Missing `usage-samples.json` means empty samples. Sync-server zip `CursorPaceSyncServer` contains `sync.db` and `secret_key`; import replaces the database and `$DATA_DIR/.secret_key` (mode `0600`) and re-issues the admin session. Cross-upload of the wrong zip kind is rejected.
-- Web UI: Jinja2 plus minimal vanilla JS. Routes: `/login`, `/change-password`, `/logout`, `/`, `/tokens`, `/machines`, `/data`, `/backup` (dataset and sync-server export/import). Footer shows version, UTC build stamp, copyright, and the GitHub link from `app/version.py`.
+- Web UI: Jinja2 plus minimal vanilla JS. Routes: `/login`, `/change-password`, `/logout`, `/`, `/tokens`, `/machines`, `/data`, `/chart` (last 60 days of Cursor and Other usage), `/backup` (dataset and sync-server export/import). Footer shows version, UTC build stamp, copyright, and the GitHub link from `app/version.py`.
 - Presence: derived, not stored. Active: last seen within 15 minutes. Recent: within 24 hours. Stale: older. Never: null. Push and pull both update `last_seen_utc`.
 - Version: `./scripts/version` rewrites `VERSION` and `BUILD_TIMESTAMP` in `app/version.py`. Docker may also write `app/BUILD_TIMESTAMP` at image build. `APP_VERSION` / `BUILD_TIMESTAMP` env vars override display only.
 

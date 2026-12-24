@@ -61,6 +61,9 @@ def js_ui_strings() -> dict[str, str]:
         "daysAgo": t("{days} days ago"),
         "copied": t("Copied"),
         "copyFailed": t("Copy failed"),
+        "cursorUsage": t("Cursor usage (%)"),
+        "otherUsage": t("Other usage (%)"),
+        "usagePercent": t("Usage (%)"),
     }
 
 

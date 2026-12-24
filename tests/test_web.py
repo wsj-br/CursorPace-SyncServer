@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -62,6 +63,9 @@ def test_dashboard_empty_states_and_last_activity_label(tmp_path):
         assert client.get("/tokens").text.count("No tokens yet") == 1
         assert "No machines yet" in client.get("/machines").text
         assert "No usage samples yet" in client.get("/data").text
+        chart = client.get("/chart").text
+        assert "No usage samples in the last 60 days" in chart
+        assert 'href="/chart"' in html
         backup = client.get("/backup").text
         assert 'href="/backup/export"' in backup
         assert 'href="/backup/export-server"' in backup
@@ -88,7 +92,26 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         assert "Intl.DateTimeFormat" in js
         assert client.get("/static/cursor_pace.png").status_code == 200
         assert client.get("/static/cursor_pace.ico").status_code == 200
+        chart_lib = client.get("/static/chart.umd.min.js")
+        assert chart_lib.status_code == 200
+        assert "Chart.js v4.6.3" in chart_lib.text
+        assert client.get("/static/chart.js").status_code == 200
+        assert client.get("/static/chart.js.LICENSE").status_code == 200
+        fonts_css = client.get("/static/fonts.css")
+        assert fonts_css.status_code == 200
+        assert "Source Sans 3" in fonts_css.text
+        assert "Bricolage Grotesque" in fonts_css.text
+        assert "IBM Plex Mono" in fonts_css.text
+        assert "fonts.googleapis.com" not in fonts_css.text
+        assert "fonts.gstatic.com" not in fonts_css.text
+        latin = client.get("/static/fonts/source-sans-3-latin.woff2")
+        assert latin.status_code == 200
+        assert latin.content[:4] == b"wOF2"
+        assert client.get("/static/fonts/OFL-SourceSans3.txt").status_code == 200
         login_html = client.get("/login").text
+        assert "/static/fonts.css" in login_html
+        assert "fonts.googleapis.com" not in login_html
+        assert "fonts.gstatic.com" not in login_html
         assert "/static/cursor_pace.png" in login_html
         assert 'rel="icon"' in login_html
         assert "cursorpace01" in login_html
@@ -106,6 +129,8 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         assert 'class="site-footer"' in login_html
         login(client)
         dash = client.get("/").text
+        assert "/static/fonts.css" in dash
+        assert "fonts.googleapis.com" not in dash
         assert 'class="brand-mark"' in dash
         assert "/static/cursor_pace.png" in dash
         assert "Refresh" in dash
@@ -172,6 +197,59 @@ def test_dashboard_and_data_render_friendly_timestamps(tmp_path):
         assert "15 Aug 2026, 01:00" in data
         assert 'datetime="2026-09-01T10:00:00.000000Z"' in data
         assert "1 Sep 2026, 10:00 UTC" in data
+
+
+def test_chart_requires_login_and_plots_recent_samples(tmp_path):
+    app = make_app(tmp_path)
+    with TestClient(app) as client:
+        blocked = client.get("/chart", follow_redirects=False)
+        assert blocked.status_code == 303
+        assert blocked.headers["location"] == "/login"
+
+        login(client)
+        empty = client.get("/chart")
+        assert empty.status_code == 200
+        assert "No usage samples in the last 60 days" in empty.text
+        assert 'id="usage-chart"' not in empty.text
+
+        created = client.post(
+            "/tokens", data={"name": "desk"}, follow_redirects=True
+        )
+        match = re.search(r'class="token">([^<]+)', created.text)
+        assert match, created.text
+        token = match.group(1)
+        now = datetime.now(timezone.utc)
+        recent_ts = (now - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        old_ts = (now - timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        payload = {
+            "machine_name": "desk",
+            "samples": [
+                {"ts": old_ts, "cursor": "9.00", "other": "1.00"},
+                {"ts": recent_ts, "cursor": "12.50", "other": "3.25"},
+            ],
+        }
+        pushed = client.post(
+            "/api/v1/push",
+            json=payload,
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert pushed.status_code == 200, pushed.text
+
+        page = client.get("/chart").text
+        assert 'id="usage-chart"' in page
+        assert "Cursor usage (%)" in page
+        assert "Other usage (%)" in page
+        assert "/static/chart.umd.min.js" in page
+        assert "/static/chart.js" in page
+        assert "12.50" in page
+        assert "3.25" in page
+        recent_canonical = (now - timedelta(days=2)).strftime(
+            "%Y-%m-%dT%H:%M:%S"
+        )
+        assert recent_canonical in page
+        old_canonical = (now - timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%S")
+        assert old_canonical not in page
+        assert 'aria-current="page"' in page
 
 
 def test_console_logs_include_clock_time():
@@ -276,6 +354,9 @@ def test_first_login_forces_password_change(tmp_path):
         assert blocked.status_code == 303
         assert blocked.headers["location"] == "/change-password"
         assert client.get("/tokens", follow_redirects=False).headers["location"] == (
+            "/change-password"
+        )
+        assert client.get("/chart", follow_redirects=False).headers["location"] == (
             "/change-password"
         )
 

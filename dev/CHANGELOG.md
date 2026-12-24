@@ -8,6 +8,18 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-24
+
+- **Changed**: web - Serve Bricolage Grotesque, IBM Plex Mono, and Source Sans 3 from `/static/fonts` so the admin UI does not need Google Fonts or any other internet connection.
+- **Added**: web - `/chart` plots every Cursor and Other usage sample from the last 60 days with vendored Chart.js.
+- **Changed**: deps - `fastapi` 0.162.0 to 0.168.4.
+- **Changed**: deps - `starlette` 1.10.0 to 1.11.2.
+- **Changed**: deps - `uvicorn` 0.54.0 to 0.58.0.
+- **Changed**: deps - `httpx` 0.28.1 to 0.29.0.
+- **Changed**: deps - `httpx2` 2.16.0 to 2.18.2.
+- **Changed**: deps - `python-multipart` 0.0.33 to 0.0.37.
+- **Removed**: merge - stop dropping within-cycle samples whose `cursor` or `other` go backwards, and stop deleting stored dips on push and backup import.
+
 ## [0.3.0] - 2026-11-04
 
 - **Security**: deps - pin `starlette` 1.10.0. The environment had unpinned 0.47.3, which still referenced deprecated `anyio.abc.BlockingPortal` and predates the `FileResponse` range-header fix.

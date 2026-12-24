@@ -3,13 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}CursorPace Sync{% endblock %}</title>
+  <title>{% block title %}CursorPace/GrokBuildPace Sync{% endblock %}</title>
   <link rel="icon" href="/static/cursor_pace.ico" sizes="any" />
   <link rel="icon" type="image/png" href="/static/cursor_pace.png" />
   <link rel="apple-touch-icon" href="/static/cursor_pace.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" />
+  <link rel="stylesheet" href="/static/fonts.css" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -25,6 +23,7 @@
       <a class="nav-link{% if active_page == 'tokens' %} is-active{% endif %}" href="/tokens" {% if active_page == 'tokens' %}aria-current="page"{% endif %}>{{ t("Tokens") }}</a>
       <a class="nav-link{% if active_page == 'machines' %} is-active{% endif %}" href="/machines" {% if active_page == 'machines' %}aria-current="page"{% endif %}>{{ t("Machines") }}</a>
       <a class="nav-link{% if active_page == 'data' %} is-active{% endif %}" href="/data" {% if active_page == 'data' %}aria-current="page"{% endif %}>{{ t("Usage data") }}</a>
+      <a class="nav-link{% if active_page == 'chart' %} is-active{% endif %}" href="/chart" {% if active_page == 'chart' %}aria-current="page"{% endif %}>{{ t("Chart") }}</a>
       <a class="nav-link{% if active_page == 'backup' %} is-active{% endif %}" href="/backup" {% if active_page == 'backup' %}aria-current="page"{% endif %}>{{ t("Backup") }}</a>
     </nav>
     <div class="nav-end">
@@ -43,5 +42,6 @@
   <main id="main">{% block content %}{% endblock %}</main>
   {% include "_footer.html" %}
   <script src="/static/app.js" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

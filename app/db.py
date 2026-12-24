@@ -121,6 +121,17 @@ async def get_recent_samples(
     return [{"ts": r[0], "cursor": r[1], "other": r[2]} for r in rows]
 
 
+async def get_samples_since(
+    db: aiosqlite.Connection, since_utc: str
+) -> list[dict[str, str]]:
+    async with db.execute(
+        "SELECT ts, cursor, other FROM samples WHERE ts >= ? ORDER BY ts ASC",
+        (since_utc,),
+    ) as cur:
+        rows = await cur.fetchall()
+    return [{"ts": r[0], "cursor": r[1], "other": r[2]} for r in rows]
+
+
 async def insert_samples_ignore(
     db: aiosqlite.Connection,
     samples: list[tuple[str, str, str, str]],
@@ -144,20 +155,6 @@ async def insert_samples_ignore(
 
 async def clear_samples(db: aiosqlite.Connection) -> None:
     await db.execute("DELETE FROM samples")
-
-
-async def delete_samples_by_ts(
-    db: aiosqlite.Connection, timestamps: list[str]
-) -> None:
-    """Delete samples by primary key. No-op when ``timestamps`` is empty."""
-    chunk = 500
-    for start in range(0, len(timestamps), chunk):
-        batch = timestamps[start : start + chunk]
-        placeholders = ",".join("?" * len(batch))
-        await db.execute(
-            f"DELETE FROM samples WHERE ts IN ({placeholders})",
-            batch,
-        )
 
 
 def _device_from_row(row: tuple) -> Device:

@@ -34,9 +34,9 @@ bounds, and pulls the merged state back.
 
 - One shared dataset per server; samples from all machines are merged.
 - Per-machine Bearer tokens, issued and revoked from the admin web UI.
-- Admin UI for devices, data, and backups, with a language selector.
+- Admin UI for devices, data, a 60-day usage chart, and backups, with a language selector.
 - Import and export of the CursorPace app backup zip and a full server snapshot.
-- Single Docker container, SQLite storage, no external services.
+- Single Docker container, SQLite storage, no external services. UI fonts are shipped in the image.
 
 The server never talks to Cursor. Desktop clients fetch usage themselves and
 replicate only samples and cycle bounds/history.
@@ -115,7 +115,7 @@ Base path `/api/v1`. Authenticated routes need `Authorization: Bearer <token>`.
 | Method and path | Auth | Description |
 |---|---|---|
 | `GET /healthz` | none | Returns `{"status": "ok"}`. |
-| `POST /api/v1/push` | Bearer | Merges samples and cycle bounds (spec §6.3). Within the current cycle, a sample whose cursor or other percentage goes backwards is dropped (and a stored dip is deleted). Max 50,000 samples per request. |
+| `POST /api/v1/push` | Bearer | Merges samples and cycle bounds (spec §6.3). Every sample that passes timestamp and decimal validation is stored, including in-cycle rows whose cursor or other percentage went down. Max 50,000 samples per request. |
 | `GET /api/v1/pull` | Bearer | Returns the full canonical state (spec §6.4). |
 
 The full contract is in [`dev/sync-server-implementation-plan.md`](dev/sync-server-implementation-plan.md).
@@ -130,7 +130,7 @@ The **Backup** page handles two zip kinds:
   - **Import app backup** accepts app-produced zips. By default it replaces usage
     samples and billing-cycle data in one transaction. Select the merge option to
     union samples (first writer wins) and cycle bounds using the same rules as
-    push, including dropping within-cycle decreases. API tokens are not changed.
+    push, including keeping within-cycle decreases. API tokens are not changed.
 - **Sync server backup**
   - **Export server backup** downloads `cursorpace-sync-backup-<stamp>.zip`
     (`manifest.json`, `sync.db`, `secret_key`).
@@ -148,3 +148,5 @@ Local setup, tests, image builds, and release workflows are documented in
 Copyright © 2026, Waldemar Scudeller Jr.
 
 Released under the [MIT License](LICENSE).
+
+The admin UI vendors Bricolage Grotesque, IBM Plex Mono, and Source Sans 3 under the SIL Open Font License 1.1. License texts are in `app/static/fonts/`.

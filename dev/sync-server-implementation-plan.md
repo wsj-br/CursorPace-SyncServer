@@ -103,7 +103,7 @@ CREATE TABLE IF NOT EXISTS devices (
 
 Given an authenticated `POST /api/v1/push` body (schema in 8.1):
 
-1. Samples: `INSERT OR IGNORE` each normalized sample; first writer wins per timestamp (values for the same instant are identical in practice since all machines read the same Cursor account). Within the current cycle (`ts` >= merged `cycle_start_utc`; the full set when that value is null), walk samples in time order and drop any row whose `cursor` or `other` is strictly less than the previous kept row (equals kept; compare with `Decimal`). Delete any already-stored in-cycle row that fails that check. Dropped incoming rows count as `duplicates`. Samples older than `cycle_start_utc` are left unchanged.
+1. Samples: `INSERT OR IGNORE` each normalized sample; first writer wins per timestamp (values for the same instant are identical in practice since all machines read the same Cursor account). Accept every incoming sample that passes timestamp and decimal validation, including in-cycle rows whose `cursor` or `other` is lower than an earlier sample. Do not delete stored samples because a later or earlier percentage is lower. `duplicates` counts timestamp clashes only. Pre-cycle samples (`ts` < `cycle_start_utc`) are stored the same way.
 2. `cycle_start_utc`: keep the latest instant (max) of stored vs pushed.
 3. `active_cycle`: newest wins — compare `cycle_start` as an instant (parse local ISO as-is for ordering; all machines share one Cursor account so wall clocks agree to the minute); later start wins; tie-break by later `next_renewal`; final tie-break keeps the stored value.
 4. `cycle_history`: union by `cycle_start` date part; on duplicate start date keep the entry with the later `next_renewal`.
@@ -175,8 +175,8 @@ The server export MUST be restorable by the desktop app, and server import MUST 
 
 ### 7.4 Import behavior
 
-- Default: replaces the entire canonical dataset (samples + cycle meta) inside one SQLite transaction. Missing cycle keys in the zip delete the corresponding stored meta rows. After the clear, in-cycle samples from the zip are filtered the same way as push (drop rows whose `cursor` or `other` go backwards).
-- Merge (checkbox on `POST /backup/import`): do not clear samples. Union by canonical `ts` with first writer wins (`INSERT OR IGNORE`); merge `cycle_start_utc`, `active_cycle`, and `cycle_history` per 6.3. Missing zip fields keep stored values. Tokens are not changed.
+- Default: replaces the entire canonical dataset (samples + cycle meta) inside one SQLite transaction. Missing cycle keys in the zip delete the corresponding stored meta rows. After the clear, samples from the zip are inserted with the same acceptance rules as push, including in-cycle rows whose `cursor` or `other` went down.
+- Merge (checkbox on `POST /backup/import`): do not clear samples. Union by canonical `ts` with first writer wins (`INSERT OR IGNORE`); merge `cycle_start_utc`, `active_cycle`, and `cycle_history` per 6.3. Decreasing in-cycle samples are kept. Missing zip fields keep stored values. Tokens are not changed.
 - Zips containing `sync.db` are rejected here; use the sync-server import (7.5).
 - Missing `usage-samples.json` in the zip means empty samples (do not fail).
 - Missing `manifest.json` is allowed (old backups); when present, validate per 7.1.
@@ -235,6 +235,7 @@ Request:
 - `GET /tokens`: table of devices (name, prefix, created, last seen, status); `POST /tokens` with `name` generates a token, stores only its hash, and shows the raw token once on a confirmation page; `POST /tokens/{id}/delete` revokes (delete row; pushed samples stay).
 - `GET /machines`: same device data focused on sync status (last seen, status chip per 6.5, last sample count, last push size). May share the tokens table implementation with different columns.
 - `GET /data`: active cycle bounds, history count, sample count, earliest/latest sample ts, last 20 samples table.
+- `GET /chart`: line chart of every stored sample from the last 60 days, with Cursor usage (%) and Other usage (%) series. Empty state when that window has no samples.
 - `GET /backup`: dataset export (`GET /backup/export` streams `cursorpace-backup-<utc-stamp>.zip`) and import form (`POST /backup/import` multipart file, optional `merge` checkbox, validates per 7.4). Sync-server export (`GET /backup/export-server` streams `cursorpace-sync-backup-<utc-stamp>.zip`) and import form (`POST /backup/import-server` multipart file plus confirmation checkbox, validates per 7.5). Shows summary or errors.
 - Token generation: `secrets.token_urlsafe(32)`; store `sha256` hex; display prefix is the first 8 raw chars.
 

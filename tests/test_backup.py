@@ -442,6 +442,80 @@ def test_http_import_replace_and_merge(tmp_path: Path):
         assert history == incoming_history
 
 
+def test_http_import_keeps_decreasing_in_cycle_samples(tmp_path: Path):
+    app = _make_app(tmp_path)
+    db_path = db_mod.db_path_for(tmp_path)
+    stored_active = {
+        "cycle_start": "2026-09-01T01:00:00",
+        "next_renewal": "2026-10-01T01:00:00",
+    }
+    asyncio.run(
+        _seed_dataset(
+            db_path,
+            samples=[
+                ("2026-09-26T18:11:00.000000Z", "81.5175", "75.3273"),
+            ],
+            cycle_start_utc="2026-09-01T00:00:00.000000Z",
+            active=stored_active,
+            history=[],
+        )
+    )
+    incoming = _dataset_zip(
+        samples=[
+            {
+                "ts": "2026-09-26T18:11:00.000000Z",
+                "cursor": "81.5175",
+                "other": "75.3273",
+            },
+            {
+                "ts": "2026-09-27T12:00:00.000000Z",
+                "cursor": "68.0597",
+                "other": "70.1",
+            },
+            {
+                "ts": "2026-09-28T12:00:00.000000Z",
+                "cursor": "78.0688",
+                "other": "72",
+            },
+        ],
+        cycle_start_utc="2026-09-01T00:00:00.000000Z",
+        active=stored_active,
+        history=[],
+    )
+
+    async def read_samples() -> list[dict[str, str]]:
+        async with aiosqlite.connect(str(db_path)) as conn:
+            return await db_mod.get_all_samples(conn)
+
+    with TestClient(app) as client:
+        _login(client)
+        merged = client.post(
+            "/backup/import",
+            files={"file": ("backup.zip", incoming, "application/zip")},
+            data={"merge": "1"},
+        )
+        assert merged.status_code == 200
+        samples = asyncio.run(read_samples())
+        by_ts = {s["ts"]: s for s in samples}
+        assert by_ts["2026-09-26T18:11:00.000000Z"]["cursor"] == "81.5175"
+        assert by_ts["2026-09-27T12:00:00.000000Z"]["cursor"] == "68.0597"
+        assert by_ts["2026-09-28T12:00:00.000000Z"]["cursor"] == "78.0688"
+
+        replaced = client.post(
+            "/backup/import",
+            files={"file": ("backup.zip", incoming, "application/zip")},
+        )
+        assert replaced.status_code == 200
+        samples = asyncio.run(read_samples())
+        assert [s["ts"] for s in samples] == [
+            "2026-09-26T18:11:00.000000Z",
+            "2026-09-27T12:00:00.000000Z",
+            "2026-09-28T12:00:00.000000Z",
+        ]
+        assert samples[1]["cursor"] == "68.0597"
+        assert samples[2]["other"] == "72"
+
+
 def test_http_server_export_import_restores_db_and_secret(tmp_path: Path):
     app = _make_app(tmp_path)
     db_path = db_mod.db_path_for(tmp_path)

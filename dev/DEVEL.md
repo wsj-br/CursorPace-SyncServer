@@ -39,6 +39,10 @@ To change the version shown in the UI footer:
 Then open `http://127.0.0.1:7050/login` and sign in with `cursorpace01`.
 The first login asks you to choose a new admin password.
 
+The admin UI loads Bricolage Grotesque, IBM Plex Mono, and Source Sans 3 from
+`app/static/fonts/` via `/static/fonts.css`. After PyPI packages are installed,
+the running server does not need internet access.
+
 | Env var | Meaning |
 |---|---|
 | `DATA_DIR` | Directory holding `sync.db` and `.secret_key` (default `/data`) |
@@ -89,11 +93,13 @@ Automated tests don't cover the UI; verify by hand:
 3. **Tokens** → generate → the API token is shown once → paste into a push call.
 4. **Machines** shows the device as Active after a push/pull.
 5. **Data** shows bounds, counts, and the last-20 table.
-6. **Backup** → export the app backup zip (expect `manifest.json`,
+6. **Chart** shows Cursor and Other usage for the last 60 days, or an empty
+   state when that window has no samples.
+7. **Backup** → export the app backup zip (expect `manifest.json`,
    `settings.json`, `usage-samples.json`), re-import replace and merge, then
    export/import a sync-server zip (`manifest.json`, `sync.db`, `secret_key`)
    and confirm tokens and samples match the backup.
-7. Header and login **Language** selector changes labels on reload; `?lang=`
+8. Header and login **Language** selector changes labels on reload; `?lang=`
    sets the `cursorpace_lang` cookie. English (`en`) is the source locale.
    Push/pull API details stay English.
 

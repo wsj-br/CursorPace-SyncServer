@@ -150,27 +150,10 @@ def test_bad_timestamp_400_names_index(tmp_path):
         assert "samples[0]" in r.json()["detail"]
 
 
-def test_push_drops_within_cycle_regression_and_purges_stored(tmp_path):
+def test_push_stores_within_cycle_decrease_and_pre_cycle(tmp_path):
     app, token = make_app(tmp_path)
     headers = auth(token)
     cycle = "2026-09-01T00:00:00.000000Z"
-    db_path = db_mod.db_path_for(tmp_path)
-
-    async def seed_dip() -> None:
-        async with aiosqlite.connect(str(db_path)) as conn:
-            await db_mod.insert_samples_ignore(
-                conn,
-                [
-                    ("2026-09-26T18:11:00.000000Z", "70.145", "67.0545", "old"),
-                    ("2026-09-26T18:12:00.000000Z", "69.7225", "67.0545", "old"),
-                    ("2026-09-26T18:13:00.000000Z", "70.145", "67.0545", "old"),
-                    ("2026-08-31T18:00:00.000000Z", "90", "90", "old"),
-                ],
-            )
-            await db_mod.set_meta(conn, "cycle_start_utc", cycle)
-            await conn.commit()
-
-    asyncio.run(seed_dip())
     with TestClient(app) as client:
         r = client.post(
             "/api/v1/push",
@@ -179,58 +162,10 @@ def test_push_drops_within_cycle_regression_and_purges_stored(tmp_path):
                 "cycle_start_utc": cycle,
                 "samples": [
                     {
-                        "ts": "2026-09-26T18:14:00Z",
-                        "cursor": "70.200",
-                        "other": "67.0545",
-                    }
-                ],
-            },
-            headers=headers,
-        )
-        assert r.status_code == 200, r.text
-        assert r.json()["accepted"] == 1
-        assert r.json()["duplicates"] == 0
-        pulled = client.get("/api/v1/pull", headers=headers).json()
-        by_ts = {s["ts"]: s for s in pulled["samples"]}
-        assert "2026-09-26T18:12:00.000000Z" not in by_ts
-        assert "2026-08-31T18:00:00.000000Z" in by_ts
-        assert by_ts["2026-09-26T18:11:00.000000Z"]["cursor"] == "70.145"
-        assert by_ts["2026-09-26T18:13:00.000000Z"]["cursor"] == "70.145"
-        assert by_ts["2026-09-26T18:14:00.000000Z"]["cursor"] == "70.200"
-
-        again = client.post(
-            "/api/v1/push",
-            json={
-                "machine_name": "m",
-                "cycle_start_utc": cycle,
-                "samples": [
-                    {
-                        "ts": "2026-09-26T18:12:00Z",
-                        "cursor": "69.7225",
-                        "other": "67.0545",
-                    }
-                ],
-            },
-            headers=headers,
-        )
-        assert again.json()["accepted"] == 0
-        assert again.json()["duplicates"] == 1
-        pulled = client.get("/api/v1/pull", headers=headers).json()
-        assert "2026-09-26T18:12:00.000000Z" not in {
-            s["ts"] for s in pulled["samples"]
-        }
-
-
-def test_push_same_batch_drops_regression(tmp_path):
-    app, token = make_app(tmp_path)
-    headers = auth(token)
-    with TestClient(app) as client:
-        r = client.post(
-            "/api/v1/push",
-            json={
-                "machine_name": "m",
-                "cycle_start_utc": "2026-09-01T00:00:00.000000Z",
-                "samples": [
+                        "ts": "2026-08-31T18:00:00Z",
+                        "cursor": "90",
+                        "other": "90",
+                    },
                     {
                         "ts": "2026-09-26T18:11:00Z",
                         "cursor": "70.145",
@@ -243,19 +178,115 @@ def test_push_same_batch_drops_regression(tmp_path):
                     },
                     {
                         "ts": "2026-09-26T18:13:00Z",
-                        "cursor": "70.145",
-                        "other": "67.0545",
+                        "cursor": "71",
+                        "other": "66.5",
                     },
                 ],
             },
             headers=headers,
         )
         assert r.status_code == 200, r.text
-        assert r.json()["accepted"] == 2
-        assert r.json()["duplicates"] == 1
-        assert r.json()["total_samples"] == 2
+        assert r.json()["accepted"] == 4
+        assert r.json()["duplicates"] == 0
+        assert r.json()["total_samples"] == 4
         pulled = client.get("/api/v1/pull", headers=headers).json()
-        assert [s["ts"] for s in pulled["samples"]] == [
-            "2026-09-26T18:11:00.000000Z",
-            "2026-09-26T18:13:00.000000Z",
-        ]
+        by_ts = {s["ts"]: s for s in pulled["samples"]}
+        assert by_ts["2026-08-31T18:00:00.000000Z"]["cursor"] == "90"
+        assert by_ts["2026-09-26T18:12:00.000000Z"]["cursor"] == "69.7225"
+        assert by_ts["2026-09-26T18:13:00.000000Z"]["other"] == "66.5"
+
+
+def test_push_after_stored_peak_inserts_later_lower_readings(tmp_path):
+    app, token = make_app(tmp_path)
+    headers = auth(token)
+    cycle = "2026-09-01T00:00:00.000000Z"
+    with TestClient(app) as client:
+        peak = client.post(
+            "/api/v1/push",
+            json={
+                "machine_name": "m",
+                "cycle_start_utc": cycle,
+                "samples": [
+                    {
+                        "ts": "2026-09-26T18:11:00Z",
+                        "cursor": "81.5175",
+                        "other": "75.3273",
+                    }
+                ],
+            },
+            headers=headers,
+        )
+        assert peak.status_code == 200, peak.text
+        later = client.post(
+            "/api/v1/push",
+            json={
+                "machine_name": "m",
+                "cycle_start_utc": cycle,
+                "samples": [
+                    {
+                        "ts": "2026-09-27T12:00:00Z",
+                        "cursor": "68.0597",
+                        "other": "70.1",
+                    },
+                    {
+                        "ts": "2026-09-28T12:00:00Z",
+                        "cursor": "78.0688",
+                        "other": "72",
+                    },
+                ],
+            },
+            headers=headers,
+        )
+        assert later.status_code == 200, later.text
+        assert later.json()["accepted"] == 2
+        assert later.json()["duplicates"] == 0
+        pulled = client.get("/api/v1/pull", headers=headers).json()
+        by_ts = {s["ts"]: s for s in pulled["samples"]}
+        assert by_ts["2026-09-26T18:11:00.000000Z"]["cursor"] == "81.5175"
+        assert by_ts["2026-09-27T12:00:00.000000Z"]["cursor"] == "68.0597"
+        assert by_ts["2026-09-28T12:00:00.000000Z"]["cursor"] == "78.0688"
+
+
+def test_push_same_ts_is_duplicate_and_keeps_stored_values(tmp_path):
+    app, token = make_app(tmp_path)
+    headers = auth(token)
+    cycle = "2026-09-01T00:00:00.000000Z"
+    with TestClient(app) as client:
+        first = client.post(
+            "/api/v1/push",
+            json={
+                "machine_name": "m",
+                "cycle_start_utc": cycle,
+                "samples": [
+                    {
+                        "ts": "2026-09-26T18:11:00Z",
+                        "cursor": "70.145",
+                        "other": "67.0545",
+                    }
+                ],
+            },
+            headers=headers,
+        )
+        assert first.status_code == 200, first.text
+        again = client.post(
+            "/api/v1/push",
+            json={
+                "machine_name": "other-machine",
+                "cycle_start_utc": cycle,
+                "samples": [
+                    {
+                        "ts": "2026-09-26T18:11:00Z",
+                        "cursor": "1",
+                        "other": "2",
+                    }
+                ],
+            },
+            headers=headers,
+        )
+        assert again.status_code == 200, again.text
+        assert again.json()["accepted"] == 0
+        assert again.json()["duplicates"] == 1
+        pulled = client.get("/api/v1/pull", headers=headers).json()
+        assert len(pulled["samples"]) == 1
+        assert pulled["samples"][0]["cursor"] == "70.145"
+        assert pulled["samples"][0]["other"] == "67.0545"

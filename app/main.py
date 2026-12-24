@@ -8,7 +8,7 @@ import os
 import tempfile
 from contextlib import asynccontextmanager
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -60,11 +60,11 @@ from .config import (
     write_secret_key,
 )
 from .merge import (
+    CANONICAL_FORMAT,
     normalize_decimal,
     normalize_timestamp,
     pick_active_cycle,
     pick_cycle_start_utc,
-    reconcile_cycle_samples,
     union_cycle_history,
     utc_now_canonical,
 )
@@ -82,6 +82,7 @@ TEMPLATES.env.filters["intfmt"] = ui_mod.format_int
 INVALID_TOKEN_DETAIL = "Invalid or missing API token"
 LANG_COOKIE = "cursorpace_lang"
 SOURCE_LOCALE = "en"
+CHART_WINDOW_DAYS = 60
 _CONSOLE_TIME_FMT = "%H:%M:%S"
 _WARNED_LOCALES: set[str] = set()
 _UVICORN_DEFAULT_FMT = "%(levelprefix)s %(asctime)s %(message)s"
@@ -273,20 +274,14 @@ async def _read_cycle_state(
 async def _merge_samples(
     conn: aiosqlite.Connection,
     incoming: list[tuple[str, str, str, str]],
-    cycle_start_utc: str | None,
 ) -> tuple[int, int]:
-    """Union samples, drop within-cycle regressions, purge stored dips.
+    """Union samples by canonical ts; first writer wins.
 
-    ``duplicates`` counts both timestamp clashes and dropped regressions.
+    ``duplicates`` counts timestamp clashes only. Incoming rows that pass
+    timestamp and decimal validation are stored even when ``cursor`` or
+    ``other`` is lower than an earlier sample.
     """
-    stored = await db_mod.get_all_samples(conn)
-    delete_ts, insert_rows = reconcile_cycle_samples(
-        stored, incoming, cycle_start_utc
-    )
-    await db_mod.delete_samples_by_ts(conn, delete_ts)
-    accepted, duplicates = await db_mod.insert_samples_ignore(conn, insert_rows)
-    dropped = len(incoming) - len(insert_rows)
-    return accepted, duplicates + dropped
+    return await db_mod.insert_samples_ignore(conn, incoming)
 
 
 def _session(request: Request) -> dict | None:
@@ -510,7 +505,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     (ts, cursor, other, body.machine_name)
                     for ts, cursor, other in normalized
                 ],
-                merged_start,
             )
             if merged_start is not None:
                 await db_mod.set_meta(conn, "cycle_start_utc", merged_start)
@@ -802,6 +796,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             recent=recent,
         )
 
+    @app.get("/chart", response_class=HTMLResponse)
+    async def chart_page(request: Request):
+        gate = _admin_gate(request)
+        if gate:
+            return gate
+        now = datetime.now(timezone.utc)
+        since = now - timedelta(days=CHART_WINDOW_DAYS)
+        since_utc = since.strftime(CANONICAL_FORMAT)
+        async with _open_db(resolved) as conn:
+            samples = await db_mod.get_samples_since(conn, since_utc)
+        return _html(
+            request,
+            "chart.html",
+            "chart",
+            samples=samples,
+            chart_days=CHART_WINDOW_DAYS,
+            chart_since_ms=int(since.timestamp() * 1000),
+            chart_until_ms=int(now.timestamp() * 1000),
+        )
+
     def _backup_page(
         request: Request,
         *,
@@ -913,7 +927,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         (s["ts"], s["cursor"], s["other"], "")
                         for s in samples  # type: ignore[misc]
                     ],
-                    merged_start,
                 )
                 if merged_start is not None:
                     await db_mod.set_meta(
@@ -944,7 +957,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         (s["ts"], s["cursor"], s["other"], "")
                         for s in samples  # type: ignore[misc]
                     ],
-                    str(cycle_start_utc) if isinstance(cycle_start_utc, str) else None,
                 )
                 if cycle_start_utc is not None:
                     await db_mod.set_meta(
