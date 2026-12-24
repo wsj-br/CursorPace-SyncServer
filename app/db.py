@@ -153,6 +153,21 @@ async def insert_samples_ignore(
     return accepted, duplicates
 
 
+async def update_sample_values(
+    db: aiosqlite.Connection,
+    ts: str,
+    cursor: str,
+    other: str,
+) -> bool:
+    """Replace cursor/other for an existing timestamp. Keep source_machine."""
+    before = db.total_changes
+    await db.execute(
+        "UPDATE samples SET cursor = ?, other = ? WHERE ts = ?",
+        (cursor, other, ts),
+    )
+    return db.total_changes > before
+
+
 async def clear_samples(db: aiosqlite.Connection) -> None:
     await db.execute("DELETE FROM samples")
 

@@ -110,6 +110,8 @@ Given an authenticated `POST /api/v1/push` body (schema in 8.1):
 5. Update the calling device row: `name` (from body `machine_name`), `last_seen_utc = now`, `last_push_count`, `last_sample_count = canonical total`.
 6. Response: `{accepted: <new rows>, duplicates: <ignored>, total_samples: <canonical total>, server_time: <utc iso>}`.
 
+Admin correction on `/data` may `UPDATE` stored `cursor`/`other` for timestamps in a confirmed window. Push remains first-writer-wins, so a later client push of the previous values for those timestamps is a duplicate and does not undo the correction. Pull returns the corrected values.
+
 ### 6.4 Pull
 
 `GET /api/v1/pull` returns the full canonical state (no deltas; sample volume is small — tens of rows per cycle):
@@ -234,7 +236,7 @@ Request:
 - `GET /` dashboard: cards for device count, total samples, active cycle range, last push time; quick links.
 - `GET /tokens`: table of devices (name, prefix, created, last seen, status); `POST /tokens` with `name` generates a token, stores only its hash, and shows the raw token once on a confirmation page; `POST /tokens/{id}/delete` revokes (delete row; pushed samples stay).
 - `GET /machines`: same device data focused on sync status (last seen, status chip per 6.5, last sample count, last push size). May share the tokens table implementation with different columns.
-- `GET /data`: active cycle bounds, history count, sample count, earliest/latest sample ts, last 20 samples table.
+- `GET /data`: active cycle bounds, history count, sample count, earliest/latest sample ts, last 20 samples table. Lists detected temporary offsets. `POST /data/correct/preview` shows old vs new percents for a candidate or a manual series/start/end/offset. `POST /data/correct/apply` requires a confirm checkbox and updates the stored samples.
 - `GET /chart`: line chart of every stored sample from the last 60 days, with Cursor usage (%) and Other usage (%) series. Empty state when that window has no samples.
 - `GET /backup`: dataset export (`GET /backup/export` streams `cursorpace-backup-<utc-stamp>.zip`) and import form (`POST /backup/import` multipart file, optional `merge` checkbox, validates per 7.4). Sync-server export (`GET /backup/export-server` streams `cursorpace-sync-backup-<utc-stamp>.zip`) and import form (`POST /backup/import-server` multipart file plus confirmation checkbox, validates per 7.5). Shows summary or errors.
 - Token generation: `secrets.token_urlsafe(32)`; store `sha256` hex; display prefix is the first 8 raw chars.

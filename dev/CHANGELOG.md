@@ -8,6 +8,9 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+- **Added**: web - Usage data can preview and apply a confirmed offset correction to stored samples. Detected temporary jumps are listed, and a manual series, time range, and offset can be previewed before writing.
+- **Changed**: api - pull still returns the canonical sample values after an admin correction; a later push of the old percents for the same timestamp remains a duplicate.
+
 ## [0.3.1] - 2026-12-24
 
 - **Changed**: web - Serve Bricolage Grotesque, IBM Plex Mono, and Source Sans 3 from `/static/fonts` so the admin UI does not need Google Fonts or any other internet connection.

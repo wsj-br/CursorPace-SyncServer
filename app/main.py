@@ -59,6 +59,11 @@ from .config import (
     load_or_create_secret_key,
     write_secret_key,
 )
+from .correct import (
+    detect_offset_candidates,
+    find_candidate,
+    preview_correction,
+)
 from .merge import (
     CANONICAL_FORMAT,
     normalize_decimal,
@@ -773,16 +778,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             devices=_device_rows(devices),
         )
 
-    @app.get("/data", response_class=HTMLResponse)
-    async def data_page(request: Request):
-        gate = _admin_gate(request)
-        if gate:
-            return gate
+    async def _data_page(
+        request: Request,
+        *,
+        message: str | None = None,
+        error: str | None = None,
+        preview_rows: list[dict[str, str]] | None = None,
+        preview_series: str | None = None,
+        preview_start: str | None = None,
+        preview_end: str | None = None,
+        preview_offset: str | None = None,
+    ) -> HTMLResponse:
         async with _open_db(resolved) as conn:
             _, stored_active, stored_history = await _read_cycle_state(conn)
             sample_count = await db_mod.count_samples(conn)
             earliest, latest = await db_mod.sample_bounds(conn)
             recent = await db_mod.get_recent_samples(conn, 20)
+            samples = await db_mod.get_all_samples(conn)
         return _html(
             request,
             "data.html",
@@ -794,6 +806,139 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             earliest=earliest,
             latest=latest,
             recent=recent,
+            candidates=detect_offset_candidates(samples),
+            message=message,
+            error=error,
+            preview_rows=preview_rows or [],
+            preview_series=preview_series,
+            preview_start=preview_start,
+            preview_end=preview_end,
+            preview_offset=preview_offset,
+        )
+
+    def _correction_fields(
+        *,
+        candidate_id: str | None,
+        series: str | None,
+        start: str | None,
+        end: str | None,
+        offset: str | None,
+        samples: list[dict[str, str]],
+    ) -> tuple[str, str, str, str]:
+        if candidate_id:
+            candidate = find_candidate(samples, candidate_id)
+            if candidate is None:
+                raise ValueError(t("That correction candidate is no longer available."))
+            return (
+                str(candidate["series"]),
+                str(candidate["start_ts"]),
+                str(candidate["end_ts"]),
+                str(candidate["offset"]),
+            )
+        if not series or not start or not end or not offset:
+            raise ValueError(
+                t("Choose a detected candidate or enter series, start, end, and offset.")
+            )
+        return series, start, end, offset
+
+    @app.get("/data", response_class=HTMLResponse)
+    async def data_page(request: Request):
+        gate = _admin_gate(request)
+        if gate:
+            return gate
+        return await _data_page(request)
+
+    @app.post("/data/correct/preview", response_class=HTMLResponse)
+    async def data_correct_preview(
+        request: Request,
+        candidate_id: str | None = Form(default=None),
+        series: str | None = Form(default=None),
+        start: str | None = Form(default=None),
+        end: str | None = Form(default=None),
+        offset: str | None = Form(default=None),
+    ):
+        gate = _admin_gate(request)
+        if gate:
+            return gate
+        async with _open_db(resolved) as conn:
+            samples = await db_mod.get_all_samples(conn)
+        try:
+            series_value, start_value, end_value, offset_value = _correction_fields(
+                candidate_id=candidate_id,
+                series=series,
+                start=start,
+                end=end,
+                offset=offset,
+                samples=samples,
+            )
+            preview_rows = preview_correction(
+                samples,
+                series=series_value,
+                start_ts=start_value,
+                end_ts=end_value,
+                offset=offset_value,
+            )
+        except ValueError as exc:
+            return await _data_page(request, error=str(exc))
+        return await _data_page(
+            request,
+            preview_rows=preview_rows,
+            preview_series=series_value,
+            preview_start=start_value,
+            preview_end=end_value,
+            preview_offset=offset_value,
+        )
+
+    @app.post("/data/correct/apply", response_class=HTMLResponse)
+    async def data_correct_apply(
+        request: Request,
+        series: str | None = Form(default=None),
+        start: str | None = Form(default=None),
+        end: str | None = Form(default=None),
+        offset: str | None = Form(default=None),
+        confirm: str | None = Form(default=None),
+    ):
+        gate = _admin_gate(request)
+        if gate:
+            return gate
+        if not _truthy_form(confirm):
+            return await _data_page(
+                request,
+                error=t("Confirm that this correction updates the stored usage samples."),
+            )
+        async with _open_db(resolved) as conn:
+            samples = await db_mod.get_all_samples(conn)
+            try:
+                series_value, start_value, end_value, offset_value = _correction_fields(
+                    candidate_id=None,
+                    series=series,
+                    start=start,
+                    end=end,
+                    offset=offset,
+                    samples=samples,
+                )
+                preview_rows = preview_correction(
+                    samples,
+                    series=series_value,
+                    start_ts=start_value,
+                    end_ts=end_value,
+                    offset=offset_value,
+                )
+            except ValueError as exc:
+                return await _data_page(request, error=str(exc))
+            updated = 0
+            for row in preview_rows:
+                if await db_mod.update_sample_values(
+                    conn, row["ts"], row["cursor"], row["other"]
+                ):
+                    updated += 1
+            await conn.commit()
+        return await _data_page(
+            request,
+            message=t(
+                "Updated {count} usage samples.",
+                count=updated,
+            ),
         )
 
     @app.get("/chart", response_class=HTMLResponse)

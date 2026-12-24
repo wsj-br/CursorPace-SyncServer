@@ -21,13 +21,14 @@ Treat `app/` and the tests as truth. Spec details live in `dev/sync-server-imple
 | `app/config.py` | `DATA_DIR`, `PORT`; session secret in `$DATA_DIR/.secret_key`. |
 | `app/db.py` | SQLite connect, DDL, query helpers. No ORM. |
 | `app/merge.py` | Pure merge: timestamp/decimal normalize, cycle winner, history union. No I/O. |
+| `app/correct.py` | Pure offset detection and sample correction preview. No I/O. |
 | `app/auth.py` | Token hash/verify, scrypt admin password, signed session cookie. |
 | `app/backup.py` | App-compatible zip and sync-server zip export/import (`sync.db` + session secret). |
 | `app/ui.py` | View-only timestamp and number formatting. No I/O, no merge rules. |
 | `app/version.py` | `VERSION`, `BUILD_TIMESTAMP`, GitHub and license URLs shown in the footer. |
 | `app/templates/` | Server-rendered pages: login, change-password, dashboard, tokens, machines, data, chart, backup. |
 | `app/static/` | CSS, JS, icons, vendored UI fonts. No SPA build step. |
-| `tests/` | pytest. |
+| `tests/` | pytest, including `test_correct.py` for offset detection. |
 | `dev/` | `CHANGELOG.md`, `DEVEL.md`, implementation plan, release-notes prompt. |
 | `scripts/dev.sh` | Local uvicorn `--reload` using `DATA_DIR` / `PORT` (or `.env` / `.env.local`). |
 | `scripts/clean.sh` | Remove bytecode, pytest leftovers, and optional local `data/` / `.venv`. |
@@ -51,6 +52,7 @@ Construct the app with `create_app(settings)`. Tests pass a temp `Settings(data_
 - Auth (admin): stdlib `hashlib.scrypt`. Session cookie `cursorpace_session` via `itsdangerous`. First login with the default password must complete `/change-password` (min 8 chars, not the default, confirm match) before any other admin page. No account lockout.
 - Backup: two zip products. App zip `CursorPace` `formatVersion` 1; import replaces samples + cycle meta unless merge is checked (then union per `merge.py` / push). Accept app-produced zips; reject `product` other than `CursorPace` and `formatVersion` greater than 1. Missing `manifest.json` is allowed (old backups). Missing `usage-samples.json` means empty samples. Sync-server zip `CursorPaceSyncServer` contains `sync.db` and `secret_key`; import replaces the database and `$DATA_DIR/.secret_key` (mode `0600`) and re-issues the admin session. Cross-upload of the wrong zip kind is rejected.
 - Web UI: Jinja2 plus minimal vanilla JS. Routes: `/login`, `/change-password`, `/logout`, `/`, `/tokens`, `/machines`, `/data`, `/chart` (last 60 days of Cursor and Other usage), `/backup` (dataset and sync-server export/import). Footer shows version, UTC build stamp, copyright, and the GitHub link from `app/version.py`.
+- Sample correction: `/data` lists detected temporary offsets and a manual preview form. Apply requires confirmation and `UPDATE`s stored `cursor`/`other` for timestamps in the chosen window. Push remains first-writer-wins, so a later client push of the old values does not undo the correction. Desktop apps must accept pulled values for an existing timestamp or they keep the old local copy.
 - Presence: derived, not stored. Active: last seen within 15 minutes. Recent: within 24 hours. Stale: older. Never: null. Push and pull both update `last_seen_utc`.
 - Version: `./scripts/version` rewrites `VERSION` and `BUILD_TIMESTAMP` in `app/version.py`. Docker may also write `app/BUILD_TIMESTAMP` at image build. `APP_VERSION` / `BUILD_TIMESTAMP` env vars override display only.
 
@@ -65,7 +67,7 @@ Base path `/api/v1`. Max 50,000 samples per push (else 413). Unparseable timesta
 
 This server never talks to Cursor. Desktop clients fetch usage themselves and replicate samples plus cycle bounds/history only.
 
-If you change timestamp/decimal rules or cycle-winner / history-union, update and run `tests/test_merge.py`. If you change push/pull/auth HTTP behavior, update `tests/test_api.py`. If you change the zip format or import transaction, update `tests/test_backup.py`. If you change admin login, password gate, pages, or footer metadata, update `tests/test_web.py`. If you change display formatting or presence chips, update `tests/test_ui.py`. If you change `.secret_key` path or mode, update `tests/test_config.py`. If you change `VERSION` assignment shape or `scripts/version`, update `tests/test_version.py`. If you change pin-upgrade selection or `scripts/upgrade-deps`, update `tests/test_upgrade_deps.py`.
+If you change timestamp/decimal rules or cycle-winner / history-union, update and run `tests/test_merge.py`. If you change offset detection or correction preview, update `tests/test_correct.py`. If you change push/pull/auth HTTP behavior, update `tests/test_api.py`. If you change the zip format or import transaction, update `tests/test_backup.py`. If you change admin login, password gate, pages, or footer metadata, update `tests/test_web.py`. If you change display formatting or presence chips, update `tests/test_ui.py`. If you change `.secret_key` path or mode, update `tests/test_config.py`. If you change `VERSION` assignment shape or `scripts/version`, update `tests/test_version.py`. If you change pin-upgrade selection or `scripts/upgrade-deps`, update `tests/test_upgrade_deps.py`.
 
 ## Commands
 ```

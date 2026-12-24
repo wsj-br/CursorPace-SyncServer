@@ -474,3 +474,126 @@ def test_login_error_uses_selected_locale(tmp_path):
         else:
             locale_path.write_text(previous, encoding="utf-8")
         i18n._json_cache.pop("pt-BR", None)
+
+
+SPIKE_SAMPLES = [
+    {"ts": "2026-12-21T22:00:01.138830Z", "cursor": "61.5806", "other": "75.3273"},
+    {"ts": "2026-12-21T22:49:21.887745Z", "cursor": "76.2592", "other": "75.3273"},
+    {"ts": "2026-12-21T23:00:01.184074Z", "cursor": "77.4317", "other": "75.3273"},
+    {"ts": "2026-12-22T00:00:00.903448Z", "cursor": "78.4883", "other": "75.3273"},
+    {"ts": "2026-12-22T00:56:59.698957Z", "cursor": "81.5175", "other": "75.3273"},
+    {"ts": "2026-12-23T10:37:46.892841Z", "cursor": "68.0597", "other": "75.3273"},
+]
+
+
+def _seed_token(client: TestClient) -> str:
+    created = client.post("/tokens", data={"name": "desk"}, follow_redirects=True)
+    match = re.search(r'class="token">([^<]+)', created.text)
+    assert match, created.text
+    return match.group(1)
+
+
+def test_data_correction_requires_login(tmp_path):
+    app = make_app(tmp_path)
+    with TestClient(app) as client:
+        preview = client.post("/data/correct/preview", follow_redirects=False)
+        apply = client.post("/data/correct/apply", follow_redirects=False)
+        assert preview.status_code == 303
+        assert preview.headers["location"] == "/login"
+        assert apply.status_code == 303
+        assert apply.headers["location"] == "/login"
+
+
+def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
+    app = make_app(tmp_path)
+    with TestClient(app) as client:
+        login(client)
+        empty = client.get("/data").text
+        assert "Correct usage samples" in empty
+        assert "No temporary offsets detected" in empty
+
+        token = _seed_token(client)
+        pushed = client.post(
+            "/api/v1/push",
+            json={
+                "machine_name": "desk",
+                "cycle_start_utc": "2026-12-02T21:19:47.000000Z",
+                "samples": SPIKE_SAMPLES,
+            },
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert pushed.status_code == 200, pushed.text
+
+        page = client.get("/data").text
+        assert "14.6786" in page
+        assert "Preview correction" in page
+
+        preview = client.post(
+            "/data/correct/preview",
+            data={
+                "series": "cursor",
+                "start": "2026-12-21T22:49:21Z",
+                "end": "2026-12-22T00:56:59Z",
+                "offset": "14.6786",
+            },
+        )
+        assert preview.status_code == 200
+        assert "Correction preview" in preview.text
+        assert "61.5806" in preview.text
+        assert "66.8389" in preview.text
+
+        refused = client.post(
+            "/data/correct/apply",
+            data={
+                "series": "cursor",
+                "start": "2026-12-21T22:49:21.887745Z",
+                "end": "2026-12-22T00:56:59.698957Z",
+                "offset": "14.6786",
+            },
+        )
+        assert refused.status_code == 200
+        assert "Confirm that this correction updates the stored usage samples." in refused.text
+
+        applied = client.post(
+            "/data/correct/apply",
+            data={
+                "series": "cursor",
+                "start": "2026-12-21T22:49:21.887745Z",
+                "end": "2026-12-22T00:56:59.698957Z",
+                "offset": "14.6786",
+                "confirm": "1",
+            },
+        )
+        assert applied.status_code == 200
+        assert "Updated 4 usage samples." in applied.text
+        assert "No temporary offsets detected" in applied.text
+
+        pulled = client.get(
+            "/api/v1/pull", headers={"Authorization": f"Bearer {token}"}
+        ).json()
+        cursors = {row["ts"]: row["cursor"] for row in pulled["samples"]}
+        assert cursors["2026-12-21T22:49:21.887745Z"] == "61.5806"
+        assert cursors["2026-12-22T00:56:59.698957Z"] == "66.8389"
+        assert cursors["2026-12-23T10:37:46.892841Z"] == "68.0597"
+
+        again = client.post(
+            "/api/v1/push",
+            json={
+                "machine_name": "desk",
+                "samples": [
+                    {
+                        "ts": "2026-12-21T22:49:21.887745Z",
+                        "cursor": "76.2592",
+                        "other": "75.3273",
+                    }
+                ],
+            },
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert again.status_code == 200
+        assert again.json()["duplicates"] == 1
+        pulled_again = client.get(
+            "/api/v1/pull", headers={"Authorization": f"Bearer {token}"}
+        ).json()
+        kept = {row["ts"]: row["cursor"] for row in pulled_again["samples"]}
+        assert kept["2026-12-21T22:49:21.887745Z"] == "61.5806"
