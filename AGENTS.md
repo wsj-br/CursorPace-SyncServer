@@ -26,7 +26,7 @@ Treat `app/` and the tests as truth. Spec details live in `dev/sync-server-imple
 | `app/backup.py` | App-compatible zip and sync-server zip export/import (`sync.db` + session secret). |
 | `app/ui.py` | View-only timestamp and number formatting. No I/O, no merge rules. |
 | `app/version.py` | `VERSION`, `BUILD_TIMESTAMP`, GitHub and license URLs shown in the footer. |
-| `app/templates/` | Server-rendered pages: login, change-password, dashboard, tokens, machines, data, chart, backup. |
+| `app/templates/` | Server-rendered pages: login, change-password, dashboard, tokens, machines, data, correct, backup. |
 | `app/static/` | CSS, JS, icons, vendored UI fonts. No SPA build step. |
 | `tests/` | pytest, including `test_correct.py` for offset detection. |
 | `dev/` | `CHANGELOG.md`, `DEVEL.md`, implementation plan, release-notes prompt. |
@@ -35,6 +35,7 @@ Treat `app/` and the tests as truth. Spec details live in `dev/sync-server-imple
 | `scripts/version` | Print or set `VERSION` and refresh `BUILD_TIMESTAMP` in `app/version.py`. |
 | `scripts/upgrade-deps` | CLI for `scripts/upgrade_deps.py`: bump pins from PyPI, `--alerts`, or `--set`. |
 | `scripts/release.sh` | Tag `v<VERSION>` at HEAD and trigger `.github/workflows/release.yml`. |
+| `scripts/rebuild-docker.sh` | Stop `cp-sync`, rebuild the image from this repo, delete the previous image, and start the container again. |
 | `.github/workflows/release.yml` | Tests, multi-arch image to GHCR, GitHub Release from notes. |
 | `Dockerfile` | `python:3.12-slim`, volume `/data`, healthcheck `/healthz`. |
 | `docker-compose.yml` | Example service on port 7050 with a named volume. |
@@ -46,13 +47,13 @@ Construct the app with `create_app(settings)`. Tests pass a temp `Settings(data_
 
 - Config: `DATA_DIR` defaults to `/data` (Compose volume) and `./data` under `scripts/dev.sh`. `PORT` defaults to `7050`. Do not store the session secret in env; persist it next to `sync.db`.
 - Time: merge and API timestamps are UTC canonical `YYYY-MM-DDTHH:MM:SS.ffffffZ`. Cycle bounds in the API are local wall-clock ISO without offset. `app/ui.py` must not convert cycle bounds to the viewer's timezone.
-- Persistence: SQLite file `$DATA_DIR/sync.db`. Tables `samples`, `meta`, `devices` (spec §5). `meta` keys: `admin_hash`, `cycle_start_utc`, `active_cycle` (JSON), `cycle_history` (JSON).
+- Persistence: SQLite file `$DATA_DIR/sync.db`. Tables `samples`, `meta`, `devices` (spec §5). `meta` keys: `admin_hash`, `cycle_start_utc`, `active_cycle` (JSON), `cycle_history` (JSON), `correction_acks` (JSON list of acknowledged correction candidate ids).
 - Merge: keep `merge.py` pure. Samples union by canonical `ts`; first writer wins (`INSERT OR IGNORE`). `cycle_start_utc` keeps the later instant. `active_cycle` newest-wins (later `cycle_start`, then later `next_renewal`, else keep stored). `cycle_history` unions by `cycle_start` date part; duplicate dates keep the later `next_renewal`. Never convert percentages through `float` in merge or storage; use `Decimal` and store plain strings (max 4 fractional digits, non-negative).
 - Auth (API): `Authorization: Bearer <raw-token>`; `sha256` hex compared to `devices.token_hash`. Missing or revoked token is `401` `{"detail": "Invalid or missing API token"}`. Tokens are `secrets.token_urlsafe(32)`; store only the hash and an 8-character display prefix. Revoke deletes the device row; samples stay.
 - Auth (admin): stdlib `hashlib.scrypt`. Session cookie `cursorpace_session` via `itsdangerous`. First login with the default password must complete `/change-password` (min 8 chars, not the default, confirm match) before any other admin page. No account lockout.
 - Backup: two zip products. App zip `CursorPace` `formatVersion` 1; import replaces samples + cycle meta unless merge is checked (then union per `merge.py` / push). Accept app-produced zips; reject `product` other than `CursorPace` and `formatVersion` greater than 1. Missing `manifest.json` is allowed (old backups). Missing `usage-samples.json` means empty samples. Sync-server zip `CursorPaceSyncServer` contains `sync.db` and `secret_key`; import replaces the database and `$DATA_DIR/.secret_key` (mode `0600`) and re-issues the admin session. Cross-upload of the wrong zip kind is rejected.
-- Web UI: Jinja2 plus minimal vanilla JS. Routes: `/login`, `/change-password`, `/logout`, `/`, `/tokens`, `/machines`, `/data`, `/chart` (last 60 days of Cursor and Other usage), `/backup` (dataset and sync-server export/import). Footer shows version, UTC build stamp, copyright, and the GitHub link from `app/version.py`.
-- Sample correction: `/data` lists detected temporary offsets and a manual preview form. Apply requires confirmation and `UPDATE`s stored `cursor`/`other` for timestamps in the chosen window. Push remains first-writer-wins, so a later client push of the old values does not undo the correction. Desktop apps must accept pulled values for an existing timestamp or they keep the old local copy.
+- Web UI: Jinja2 plus minimal vanilla JS. Routes: `/login`, `/change-password`, `/logout`, `/`, `/tokens`, `/machines`, `/data` (includes the last 60 days of Cursor and Other usage; `/chart` redirects here), `/correct` (detected offsets, highlighted chart, preview/apply/acknowledge), `/backup` (dataset and sync-server export/import). Footer shows version, UTC build stamp, copyright, and the GitHub link from `app/version.py`.
+- Sample correction: `/correct` lists detected temporary offsets and a manual preview form. Apply requires confirmation and `UPDATE`s stored `cursor`/`other` for timestamps in the chosen window. Unacknowledged detections show a dashboard note and a pill on the Correct Samples tab. Acknowledge stores the candidate id in `meta.correction_acks` and silences later notifications for that interval. Push remains first-writer-wins, so a later client push of the old values does not undo the correction. Desktop apps must accept pulled values for an existing timestamp or they keep the old local copy.
 - Presence: derived, not stored. Active: last seen within 15 minutes. Recent: within 24 hours. Stale: older. Never: null. Push and pull both update `last_seen_utc`.
 - Version: `./scripts/version` rewrites `VERSION` and `BUILD_TIMESTAMP` in `app/version.py`. Docker may also write `app/BUILD_TIMESTAMP` at image build. `APP_VERSION` / `BUILD_TIMESTAMP` env vars override display only.
 
@@ -84,6 +85,8 @@ python3 -m py_compile app/*.py tests/*.py
 ./scripts/upgrade-deps
 ./scripts/release.sh
 ./scripts/release.sh --dry-run
+./scripts/rebuild-docker.sh
+./scripts/rebuild-docker.sh --dry-run
 docker compose up --build -d
 docker build -t cursorpace-sync .
 ```
@@ -104,7 +107,7 @@ Do not move `[Unreleased]` into a versioned section, and do not write `release-n
 - Prefer editing an existing module over new layers.
 - Keep templates thin; put merge and persistence in `merge.py` / `db.py` / `backup.py`.
 - After merge, API, backup, auth, or version changes: `pytest -q`.
-- After web UI changes: run `./scripts/dev.sh` and walk login, change-password, tokens, machines, data, and backup if those paths were touched. Automated tests do not replace that checklist in `dev/DEVEL.md`.
+- After web UI changes: run `./scripts/dev.sh` and walk login, change-password, tokens, machines, data, correct, and backup if those paths were touched. Automated tests do not replace that checklist in `dev/DEVEL.md`.
 - Log operator-visible work in `dev/CHANGELOG.md` (see Changelog above).
 - Do not commit `.venv/`, `__pycache__/`, `data/`, `.secret_key`, `.env*`, `*.db`, or `app/BUILD_TIMESTAMP` (gitignored).
 - Do not commit unless asked.

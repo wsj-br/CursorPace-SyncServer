@@ -8,8 +8,15 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-24
+
+- **Added**: docker - `scripts/rebuild-docker.sh` stops `cp-sync`, rebuilds the image from this repository, deletes the previous image, and starts the container again while keeping the existing `/data` volume.
 - **Added**: web - Usage data can preview and apply a confirmed offset correction to stored samples. Detected temporary jumps are listed, and a manual series, time range, and offset can be previewed before writing.
 - **Changed**: api - pull still returns the canonical sample values after an admin correction; a later push of the old percents for the same timestamp remains a duplicate.
+- **Changed**: web - The 60-day usage chart lives on **Usage data**. `/chart` redirects there.
+- **Added**: web - **Correct Samples** (`/correct`) holds the correction form and a chart that highlights detected intervals. A tab pill and a dashboard note appear while an interval still needs review. The correction chart zooms to the plotted samples so those intervals stay readable.
+- **Added**: web - **Keep stored values** acknowledges a detected interval and silences later notifications for that window. The choice is stored in `meta.correction_acks`.
+- **Changed**: web - The Correct Samples tab count is a red pill with white text.
 
 ## [0.3.1] - 2026-12-24
 

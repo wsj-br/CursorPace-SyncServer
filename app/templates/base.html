@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="/static/cursor_pace.png" />
   <link rel="apple-touch-icon" href="/static/cursor_pace.png" />
   <link rel="stylesheet" href="/static/fonts.css" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
 </head>
 <body>
   <script type="application/json" id="ui-strings">{{ js_ui_strings()|tojson }}</script>
@@ -23,7 +23,12 @@
       <a class="nav-link{% if active_page == 'tokens' %} is-active{% endif %}" href="/tokens" {% if active_page == 'tokens' %}aria-current="page"{% endif %}>{{ t("Tokens") }}</a>
       <a class="nav-link{% if active_page == 'machines' %} is-active{% endif %}" href="/machines" {% if active_page == 'machines' %}aria-current="page"{% endif %}>{{ t("Machines") }}</a>
       <a class="nav-link{% if active_page == 'data' %} is-active{% endif %}" href="/data" {% if active_page == 'data' %}aria-current="page"{% endif %}>{{ t("Usage data") }}</a>
-      <a class="nav-link{% if active_page == 'chart' %} is-active{% endif %}" href="/chart" {% if active_page == 'chart' %}aria-current="page"{% endif %}>{{ t("Chart") }}</a>
+      <a class="nav-link{% if active_page == 'correct' %} is-active{% endif %}" href="/correct" {% if active_page == 'correct' %}aria-current="page"{% endif %}>
+        {{ t("Correct Samples") }}
+        {% if correction_alert_count %}
+          <span class="nav-pill" aria-label="{{ t('{count} corrections need review', count=correction_alert_count) }}">{{ correction_alert_count }}</span>
+        {% endif %}
+      </a>
       <a class="nav-link{% if active_page == 'backup' %} is-active{% endif %}" href="/backup" {% if active_page == 'backup' %}aria-current="page"{% endif %}>{{ t("Backup") }}</a>
     </nav>
     <div class="nav-end">

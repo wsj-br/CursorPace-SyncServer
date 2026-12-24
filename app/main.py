@@ -60,9 +60,13 @@ from .config import (
     write_secret_key,
 )
 from .correct import (
+    CORRECTION_ACKS_KEY,
     detect_offset_candidates,
     find_candidate,
+    parse_correction_acks,
+    pending_candidates,
     preview_correction,
+    serialize_correction_acks,
 )
 from .merge import (
     CANONICAL_FORMAT,
@@ -328,7 +332,13 @@ def _html(
     return TEMPLATES.TemplateResponse(
         request,
         template_name,
-        {"active_page": active_page, **context},
+        {
+            "active_page": active_page,
+            "correction_alert_count": getattr(
+                request.state, "correction_alert_count", 0
+            ),
+            **context,
+        },
         status_code=status_code,
     )
 
@@ -414,6 +424,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 path="/",
             )
         return response
+
+    @app.middleware("http")
+    async def correction_alert_middleware(request: Request, call_next):
+        request.state.correction_alert_count = 0
+        path = request.url.path
+        if (
+            request.method in ("GET", "POST")
+            and not path.startswith("/static")
+            and not path.startswith("/api/")
+            and path not in {"/healthz", "/login", "/change-password"}
+        ):
+            session = None
+            try:
+                session = _session(request)
+            except Exception:
+                session = None
+            if session and not session.get("must_change"):
+                try:
+                    request.state.correction_alert_count = (
+                        await _pending_correction_count()
+                    )
+                except Exception:
+                    request.state.correction_alert_count = 0
+        return await call_next(request)
 
     # -- health ----------------------------------------------------------
     @app.get("/healthz")
@@ -778,23 +812,99 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             devices=_device_rows(devices),
         )
 
+    def _chart_window() -> tuple[datetime, datetime, str]:
+        now = datetime.now(timezone.utc)
+        since = now - timedelta(days=CHART_WINDOW_DAYS)
+        return now, since, since.strftime(CANONICAL_FORMAT)
+
+    async def _load_correction_state(
+        conn: aiosqlite.Connection,
+    ) -> tuple[list[dict[str, str]], list[dict[str, Any]], list[str]]:
+        samples = await db_mod.get_all_samples(conn)
+        acked = parse_correction_acks(
+            await db_mod.get_meta(conn, CORRECTION_ACKS_KEY)
+        )
+        candidates = detect_offset_candidates(samples)
+        return samples, candidates, acked
+
+    async def _pending_correction_count() -> int:
+        async with _open_db(resolved) as conn:
+            _samples, candidates, acked = await _load_correction_state(conn)
+        return len(pending_candidates(candidates, acked))
+
+    def _annotate_candidates(
+        candidates: list[dict[str, Any]], acked: list[str]
+    ) -> list[dict[str, Any]]:
+        acked_ids = set(acked)
+        rows = []
+        for candidate in candidates:
+            row = dict(candidate)
+            row["acknowledged"] = candidate["id"] in acked_ids
+            rows.append(row)
+        return rows
+
+    def _correction_chart_window(
+        samples: list[dict[str, str]],
+        candidates: list[dict[str, Any]],
+        preview_start: str | None,
+    ) -> tuple[list[dict[str, str]], datetime, datetime]:
+        now, since, _since_utc = _chart_window()
+        for candidate in candidates:
+            pre = ui_mod.parse_utc_instant(str(candidate.get("pre_ts") or ""))
+            if pre is not None and pre < since:
+                since = pre
+        if preview_start:
+            try:
+                start = ui_mod.parse_utc_instant(normalize_timestamp(preview_start))
+            except ValueError:
+                start = ui_mod.parse_utc_instant(preview_start)
+            if start is not None and start < since:
+                since = start
+        since_utc = since.strftime(CANONICAL_FORMAT)
+        window = [sample for sample in samples if sample["ts"] >= since_utc]
+        if not window and samples:
+            window = samples
+        until = now
+        if window:
+            first = ui_mod.parse_utc_instant(window[0]["ts"])
+            last = ui_mod.parse_utc_instant(window[-1]["ts"])
+            pad = timedelta(hours=12)
+            if first is not None:
+                since = first - pad
+            if last is not None:
+                until = last + pad
+        return window, since, until
+
+    def _chart_focus(
+        *,
+        series: str | None,
+        start: str | None,
+        end: str | None,
+        offset: str | None,
+    ) -> dict[str, str] | None:
+        if not series or not start or not end or not offset:
+            return None
+        return {
+            "series": series,
+            "start_ts": start,
+            "end_ts": end,
+            "offset": offset,
+            "acknowledged": False,
+        }
+
     async def _data_page(
         request: Request,
         *,
         message: str | None = None,
         error: str | None = None,
-        preview_rows: list[dict[str, str]] | None = None,
-        preview_series: str | None = None,
-        preview_start: str | None = None,
-        preview_end: str | None = None,
-        preview_offset: str | None = None,
     ) -> HTMLResponse:
+        now, since, since_utc = _chart_window()
         async with _open_db(resolved) as conn:
             _, stored_active, stored_history = await _read_cycle_state(conn)
             sample_count = await db_mod.count_samples(conn)
             earliest, latest = await db_mod.sample_bounds(conn)
             recent = await db_mod.get_recent_samples(conn, 20)
-            samples = await db_mod.get_all_samples(conn)
+            chart_samples = await db_mod.get_samples_since(conn, since_utc)
         return _html(
             request,
             "data.html",
@@ -806,7 +916,47 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             earliest=earliest,
             latest=latest,
             recent=recent,
-            candidates=detect_offset_candidates(samples),
+            chart_samples=chart_samples,
+            chart_days=CHART_WINDOW_DAYS,
+            chart_since_ms=int(since.timestamp() * 1000),
+            chart_until_ms=int(now.timestamp() * 1000),
+            message=message,
+            error=error,
+        )
+
+    async def _correct_page(
+        request: Request,
+        *,
+        message: str | None = None,
+        error: str | None = None,
+        preview_rows: list[dict[str, str]] | None = None,
+        preview_series: str | None = None,
+        preview_start: str | None = None,
+        preview_end: str | None = None,
+        preview_offset: str | None = None,
+    ) -> HTMLResponse:
+        async with _open_db(resolved) as conn:
+            samples, candidates, acked = await _load_correction_state(conn)
+        annotated = _annotate_candidates(candidates, acked)
+        chart_samples, since, until = _correction_chart_window(
+            samples, annotated, preview_start
+        )
+        return _html(
+            request,
+            "correct.html",
+            "correct",
+            correction_alert_count=len(pending_candidates(candidates, acked)),
+            candidates=annotated,
+            chart_samples=chart_samples,
+            chart_candidates=annotated,
+            chart_focus=_chart_focus(
+                series=preview_series,
+                start=preview_start,
+                end=preview_end,
+                offset=preview_offset,
+            ),
+            chart_since_ms=int(since.timestamp() * 1000),
+            chart_until_ms=int(until.timestamp() * 1000),
             message=message,
             error=error,
             preview_rows=preview_rows or [],
@@ -848,8 +998,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return gate
         return await _data_page(request)
 
-    @app.post("/data/correct/preview", response_class=HTMLResponse)
-    async def data_correct_preview(
+    @app.get("/correct", response_class=HTMLResponse)
+    async def correct_page(request: Request):
+        gate = _admin_gate(request)
+        if gate:
+            return gate
+        return await _correct_page(request)
+
+    @app.post("/correct/preview", response_class=HTMLResponse)
+    async def correct_preview(
         request: Request,
         candidate_id: str | None = Form(default=None),
         series: str | None = Form(default=None),
@@ -879,8 +1036,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 offset=offset_value,
             )
         except ValueError as exc:
-            return await _data_page(request, error=str(exc))
-        return await _data_page(
+            return await _correct_page(request, error=str(exc))
+        return await _correct_page(
             request,
             preview_rows=preview_rows,
             preview_series=series_value,
@@ -889,8 +1046,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             preview_offset=offset_value,
         )
 
-    @app.post("/data/correct/apply", response_class=HTMLResponse)
-    async def data_correct_apply(
+    @app.post("/correct/apply", response_class=HTMLResponse)
+    async def correct_apply(
         request: Request,
         series: str | None = Form(default=None),
         start: str | None = Form(default=None),
@@ -902,7 +1059,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if gate:
             return gate
         if not _truthy_form(confirm):
-            return await _data_page(
+            return await _correct_page(
                 request,
                 error=t("Confirm that this correction updates the stored usage samples."),
             )
@@ -925,15 +1082,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     offset=offset_value,
                 )
             except ValueError as exc:
-                return await _data_page(request, error=str(exc))
+                return await _correct_page(request, error=str(exc))
             updated = 0
             for row in preview_rows:
                 if await db_mod.update_sample_values(
                     conn, row["ts"], row["cursor"], row["other"]
                 ):
                     updated += 1
+            remaining = detect_offset_candidates(await db_mod.get_all_samples(conn))
+            remaining_ids = {str(item["id"]) for item in remaining}
+            acked = [
+                item
+                for item in parse_correction_acks(
+                    await db_mod.get_meta(conn, CORRECTION_ACKS_KEY)
+                )
+                if item in remaining_ids
+            ]
+            await db_mod.set_meta(
+                conn, CORRECTION_ACKS_KEY, serialize_correction_acks(acked)
+            )
             await conn.commit()
-        return await _data_page(
+        return await _correct_page(
             request,
             message=t(
                 "Updated {count} usage samples.",
@@ -941,25 +1110,45 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ),
         )
 
-    @app.get("/chart", response_class=HTMLResponse)
+    @app.post("/correct/acknowledge", response_class=HTMLResponse)
+    async def correct_acknowledge(
+        request: Request,
+        candidate_id: str | None = Form(default=None),
+    ):
+        gate = _admin_gate(request)
+        if gate:
+            return gate
+        async with _open_db(resolved) as conn:
+            samples, candidates, acked = await _load_correction_state(conn)
+            candidate = (
+                find_candidate(samples, candidate_id) if candidate_id else None
+            )
+            if candidate is None:
+                return await _correct_page(
+                    request,
+                    error=t("That correction candidate is no longer available."),
+                )
+            if candidate["id"] not in acked:
+                acked.append(str(candidate["id"]))
+            remaining_ids = {str(item["id"]) for item in candidates}
+            acked = [item for item in acked if item in remaining_ids]
+            await db_mod.set_meta(
+                conn, CORRECTION_ACKS_KEY, serialize_correction_acks(acked)
+            )
+            await conn.commit()
+        return await _correct_page(
+            request,
+            message=t(
+                "Notifications for that interval are silenced. The stored samples are unchanged."
+            ),
+        )
+
+    @app.get("/chart")
     async def chart_page(request: Request):
         gate = _admin_gate(request)
         if gate:
             return gate
-        now = datetime.now(timezone.utc)
-        since = now - timedelta(days=CHART_WINDOW_DAYS)
-        since_utc = since.strftime(CANONICAL_FORMAT)
-        async with _open_db(resolved) as conn:
-            samples = await db_mod.get_samples_since(conn, since_utc)
-        return _html(
-            request,
-            "chart.html",
-            "chart",
-            samples=samples,
-            chart_days=CHART_WINDOW_DAYS,
-            chart_since_ms=int(since.timestamp() * 1000),
-            chart_until_ms=int(now.timestamp() * 1000),
-        )
+        return RedirectResponse("/data", status_code=303)
 
     def _backup_page(
         request: Request,

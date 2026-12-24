@@ -169,11 +169,37 @@ a:hover {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   color: rgba(246, 239, 228, 0.78);
   text-decoration: none;
   padding: 0.38rem 0.7rem;
   border-radius: 999px;
   font-weight: 600;
+}
+
+.topbar .nav-link .nav-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background-color: #b42318;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.topbar .nav-link:hover .nav-pill,
+.topbar .nav-link.is-active .nav-pill {
+  background-color: #b42318;
+  color: #ffffff;
 }
 
 .nav-link:hover,
@@ -535,13 +561,24 @@ label {
 
 input[type="password"],
 input[type="text"],
-input[type="file"] {
+input[type="file"],
+select {
   font: inherit;
   color: var(--ink);
   background: var(--surface-solid);
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   padding: 0.55rem 0.7rem;
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.table-actions form {
+  margin: 0;
 }
 
 input[type="file"] {
@@ -766,6 +803,22 @@ a.btn-secondary:hover {
 
 .chart-swatch-other {
   background: var(--info);
+}
+
+.chart-swatch-band {
+  width: 0.85rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.chart-swatch-corrected {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--warn) 0 0.35rem,
+    transparent 0.35rem 0.55rem
+  );
 }
 
 .chart-wrap {

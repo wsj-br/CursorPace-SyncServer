@@ -13,6 +13,13 @@
   </div>
 </header>
 
+{% if correction_alert_count %}
+  <p class="alert alert-warn" role="status">
+    {{ t("Some usage samples may need a correction.") }}
+    <a href="/correct">{{ t("Review corrections") }}</a>
+  </p>
+{% endif %}
+
 <div class="cards">
   <article class="card">
     <h2>{{ t("Machines") }}</h2>
@@ -80,8 +87,8 @@
   <div class="quick-actions">
     <a href="/tokens"><strong>{{ t("Tokens") }}</strong><span class="muted">{{ t("Create or revoke API tokens") }}</span></a>
     <a href="/machines"><strong>{{ t("Machines") }}</strong><span class="muted">{{ t("View status and last sync") }}</span></a>
-    <a href="/data"><strong>{{ t("Usage data") }}</strong><span class="muted">{{ t("View billing cycles and recent usage samples") }}</span></a>
-    <a href="/chart"><strong>{{ t("Chart") }}</strong><span class="muted">{{ t("Plot Cursor and Other usage for the last 60 days") }}</span></a>
+    <a href="/data"><strong>{{ t("Usage data") }}</strong><span class="muted">{{ t("View billing cycles, the usage chart, and recent samples") }}</span></a>
+    <a href="/correct"><strong>{{ t("Correct Samples") }}</strong><span class="muted">{{ t("Review detected offsets and apply or silence a correction") }}</span></a>
     <a href="/backup"><strong>{{ t("Backup") }}</strong><span class="muted">{{ t("Export or restore usage data and the server backup") }}</span></a>
   </div>
 </section>

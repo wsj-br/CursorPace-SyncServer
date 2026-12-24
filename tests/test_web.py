@@ -62,10 +62,19 @@ def test_dashboard_empty_states_and_last_activity_label(tmp_path):
         assert 'aria-current="page"' in html
         assert client.get("/tokens").text.count("No tokens yet") == 1
         assert "No machines yet" in client.get("/machines").text
-        assert "No usage samples yet" in client.get("/data").text
-        chart = client.get("/chart").text
-        assert "No usage samples in the last 60 days" in chart
-        assert 'href="/chart"' in html
+        data = client.get("/data").text
+        assert "No usage samples yet" in data
+        assert "No usage samples in the last 60 days" in data
+        assert 'href="/chart"' not in html
+        assert 'href="/correct"' in html
+        assert "Correct Samples" in html
+        assert "nav-pill" not in html
+        assert "Some usage samples may need a correction." not in html
+        correct = client.get("/correct").text
+        assert "No temporary offsets detected" in correct
+        redirected = client.get("/chart", follow_redirects=False)
+        assert redirected.status_code == 303
+        assert redirected.headers["location"] == "/data"
         backup = client.get("/backup").text
         assert 'href="/backup/export"' in backup
         assert 'href="/backup/export-server"' in backup
@@ -88,6 +97,9 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         assert "--bg:" in css
         assert ".nav-end .lang-switch select" in css
         assert "color-scheme: dark" in css
+        assert ".topbar .nav-link .nav-pill" in css
+        assert "background-color: #b42318" in css
+        assert "color: #ffffff" in css
         js = client.get("/static/app.js").text
         assert "Intl.DateTimeFormat" in js
         assert client.get("/static/cursor_pace.png").status_code == 200
@@ -95,7 +107,9 @@ def test_theme_assets_follow_color_scheme(tmp_path):
         chart_lib = client.get("/static/chart.umd.min.js")
         assert chart_lib.status_code == 200
         assert "Chart.js v4.6.3" in chart_lib.text
-        assert client.get("/static/chart.js").status_code == 200
+        chart_js = client.get("/static/chart.js")
+        assert chart_js.status_code == 200
+        assert "correctionBands" in chart_js.text
         assert client.get("/static/chart.js.LICENSE").status_code == 200
         fonts_css = client.get("/static/fonts.css")
         assert fonts_css.status_code == 200
@@ -197,17 +211,21 @@ def test_dashboard_and_data_render_friendly_timestamps(tmp_path):
         assert "15 Aug 2026, 01:00" in data
         assert 'datetime="2026-09-01T10:00:00.000000Z"' in data
         assert "1 Sep 2026, 10:00 UTC" in data
+        assert "Correct usage samples" not in data
 
 
 def test_chart_requires_login_and_plots_recent_samples(tmp_path):
     app = make_app(tmp_path)
     with TestClient(app) as client:
-        blocked = client.get("/chart", follow_redirects=False)
+        blocked = client.get("/data", follow_redirects=False)
         assert blocked.status_code == 303
         assert blocked.headers["location"] == "/login"
+        blocked_chart = client.get("/chart", follow_redirects=False)
+        assert blocked_chart.status_code == 303
+        assert blocked_chart.headers["location"] == "/login"
 
         login(client)
-        empty = client.get("/chart")
+        empty = client.get("/data")
         assert empty.status_code == 200
         assert "No usage samples in the last 60 days" in empty.text
         assert 'id="usage-chart"' not in empty.text
@@ -235,7 +253,7 @@ def test_chart_requires_login_and_plots_recent_samples(tmp_path):
         )
         assert pushed.status_code == 200, pushed.text
 
-        page = client.get("/chart").text
+        page = client.get("/data").text
         assert 'id="usage-chart"' in page
         assert "Cursor usage (%)" in page
         assert "Other usage (%)" in page
@@ -246,10 +264,17 @@ def test_chart_requires_login_and_plots_recent_samples(tmp_path):
         recent_canonical = (now - timedelta(days=2)).strftime(
             "%Y-%m-%dT%H:%M:%S"
         )
-        assert recent_canonical in page
+        chart_json = re.search(
+            r'id="chart-samples">(.*?)</script>', page, re.S
+        )
+        assert chart_json, page
+        assert recent_canonical in chart_json.group(1)
         old_canonical = (now - timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%S")
-        assert old_canonical not in page
+        assert old_canonical not in chart_json.group(1)
         assert 'aria-current="page"' in page
+        redirected = client.get("/chart", follow_redirects=False)
+        assert redirected.status_code == 303
+        assert redirected.headers["location"] == "/data"
 
 
 def test_console_logs_include_clock_time():
@@ -357,6 +382,9 @@ def test_first_login_forces_password_change(tmp_path):
             "/change-password"
         )
         assert client.get("/chart", follow_redirects=False).headers["location"] == (
+            "/change-password"
+        )
+        assert client.get("/correct", follow_redirects=False).headers["location"] == (
             "/change-password"
         )
 
@@ -496,19 +524,25 @@ def _seed_token(client: TestClient) -> str:
 def test_data_correction_requires_login(tmp_path):
     app = make_app(tmp_path)
     with TestClient(app) as client:
-        preview = client.post("/data/correct/preview", follow_redirects=False)
-        apply = client.post("/data/correct/apply", follow_redirects=False)
+        blocked = client.get("/correct", follow_redirects=False)
+        preview = client.post("/correct/preview", follow_redirects=False)
+        apply = client.post("/correct/apply", follow_redirects=False)
+        acknowledge = client.post("/correct/acknowledge", follow_redirects=False)
+        assert blocked.status_code == 303
+        assert blocked.headers["location"] == "/login"
         assert preview.status_code == 303
         assert preview.headers["location"] == "/login"
         assert apply.status_code == 303
         assert apply.headers["location"] == "/login"
+        assert acknowledge.status_code == 303
+        assert acknowledge.headers["location"] == "/login"
 
 
-def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
+def test_correct_page_lists_detected_offset_and_preview_apply(tmp_path):
     app = make_app(tmp_path)
     with TestClient(app) as client:
         login(client)
-        empty = client.get("/data").text
+        empty = client.get("/correct").text
         assert "Correct usage samples" in empty
         assert "No temporary offsets detected" in empty
 
@@ -524,12 +558,28 @@ def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
         )
         assert pushed.status_code == 200, pushed.text
 
-        page = client.get("/data").text
+        dash = client.get("/").text
+        assert "Some usage samples may need a correction." in dash
+        assert 'href="/correct"' in dash
+        assert "nav-pill" in dash
+        assert ">1</span>" in dash
+
+        data = client.get("/data").text
+        assert "Correct usage samples" not in data
+        assert "14.6786" not in data
+
+        page = client.get("/correct").text
         assert "14.6786" in page
         assert "Preview correction" in page
+        assert 'id="usage-chart"' in page
+        assert 'data-highlight="1"' in page
+        assert 'id="chart-candidates"' in page
+        assert "76.2592" in page
+        assert "Keep stored values" in page
+        assert "nav-pill" in page
 
         preview = client.post(
-            "/data/correct/preview",
+            "/correct/preview",
             data={
                 "series": "cursor",
                 "start": "2026-12-21T22:49:21Z",
@@ -541,9 +591,10 @@ def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
         assert "Correction preview" in preview.text
         assert "61.5806" in preview.text
         assert "66.8389" in preview.text
+        assert 'id="chart-focus"' in preview.text
 
         refused = client.post(
-            "/data/correct/apply",
+            "/correct/apply",
             data={
                 "series": "cursor",
                 "start": "2026-12-21T22:49:21.887745Z",
@@ -555,7 +606,7 @@ def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
         assert "Confirm that this correction updates the stored usage samples." in refused.text
 
         applied = client.post(
-            "/data/correct/apply",
+            "/correct/apply",
             data={
                 "series": "cursor",
                 "start": "2026-12-21T22:49:21.887745Z",
@@ -567,6 +618,7 @@ def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
         assert applied.status_code == 200
         assert "Updated 4 usage samples." in applied.text
         assert "No temporary offsets detected" in applied.text
+        assert "nav-pill" not in applied.text
 
         pulled = client.get(
             "/api/v1/pull", headers={"Authorization": f"Bearer {token}"}
@@ -597,3 +649,41 @@ def test_data_page_lists_detected_offset_and_preview_apply(tmp_path):
         ).json()
         kept = {row["ts"]: row["cursor"] for row in pulled_again["samples"]}
         assert kept["2026-12-21T22:49:21.887745Z"] == "61.5806"
+
+
+def test_acknowledge_silences_correction_notifications(tmp_path):
+    app = make_app(tmp_path)
+    with TestClient(app) as client:
+        login(client)
+        token = _seed_token(client)
+        pushed = client.post(
+            "/api/v1/push",
+            json={"machine_name": "desk", "samples": SPIKE_SAMPLES},
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        assert pushed.status_code == 200, pushed.text
+        page = client.get("/correct").text
+        match = re.search(r'name="candidate_id" value="([^"]+)"', page)
+        assert match, page
+        candidate_id = match.group(1)
+
+        acked = client.post(
+            "/correct/acknowledge",
+            data={"candidate_id": candidate_id},
+        )
+        assert acked.status_code == 200
+        assert "Notifications for that interval are silenced." in acked.text
+        assert "Silenced" in acked.text
+        assert ">Keep stored values</button>" not in acked.text
+        assert "nav-pill" not in acked.text
+        assert "14.6786" in acked.text
+
+        dash = client.get("/").text
+        assert "Some usage samples may need a correction." not in dash
+        assert "nav-pill" not in dash
+
+        pulled = client.get(
+            "/api/v1/pull", headers={"Authorization": f"Bearer {token}"}
+        ).json()
+        cursors = {row["ts"]: row["cursor"] for row in pulled["samples"]}
+        assert cursors["2026-12-21T22:49:21.887745Z"] == "76.2592"

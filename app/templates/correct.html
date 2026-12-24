@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% from "_macros.html" import utc_when, alert %}
+{% block title %}{{ t("Correct Samples") }} — CursorPace Sync{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <h1>{{ t("Correct Samples") }}</h1>
+    <p class="lede">{{ t("Review detected offsets, preview a correction, then confirm before the stored samples change. Desktop apps pick up the new values on the next sync.") }}</p>
+  </div>
+</header>
+
+{{ alert("ok", message) }}
+{{ alert("error", error) }}
+
+<section class="panel">
+  <h2>{{ t("Correction chart") }}</h2>
+  <p class="muted">{{ t("Highlighted bands mark samples identified for correction. The dashed line is the corrected path.") }}</p>
+  {% if chart_samples %}
+    <p class="chart-legend muted">
+      <span class="chart-swatch chart-swatch-cursor" aria-hidden="true"></span>{{ t("Cursor usage (%)") }}
+      <span class="chart-swatch chart-swatch-other" aria-hidden="true"></span>{{ t("Other usage (%)") }}
+      <span class="chart-swatch chart-swatch-band" aria-hidden="true"></span>{{ t("Correction interval") }}
+      <span class="chart-swatch chart-swatch-corrected" aria-hidden="true"></span>{{ t("Corrected path") }}
+    </p>
+    <div class="chart-wrap">
+      <canvas
+        id="usage-chart"
+        data-highlight="1"
+        data-x-min="{{ chart_since_ms }}"
+        data-x-max="{{ chart_until_ms }}"
+        role="img"
+        aria-label="{{ t('Usage chart with correction intervals highlighted') }}"
+      ></canvas>
+    </div>
+    <script type="application/json" id="chart-samples">{{ chart_samples|tojson }}</script>
+    <script type="application/json" id="chart-candidates">{{ chart_candidates|tojson }}</script>
+    {% if chart_focus %}
+      <script type="application/json" id="chart-focus">{{ chart_focus|tojson }}</script>
+    {% endif %}
+  {% else %}
+    <div class="empty">
+      <p class="empty-title">{{ t("No usage samples yet") }}</p>
+      <p class="muted">{{ t("Usage samples appear here after a machine sends them.") }}</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>{{ t("Correct usage samples") }}</h2>
+  <p class="muted">{{ t("Preview a temporary offset, then confirm before the stored samples change. Desktop apps pick up the new values on the next sync.") }}</p>
+  {% if candidates %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ t("Series") }}</th>
+            <th>{{ t("Start") }}</th>
+            <th>{{ t("End") }}</th>
+            <th>{{ t("Offset") }}</th>
+            <th>{{ t("Samples") }}</th>
+            <th>{{ t("Notifications") }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for c in candidates %}
+          <tr>
+            <td>{{ t("Cursor") if c.series == "cursor" else t("Other") }}</td>
+            <td>{{ utc_when(c.start_ts) }}</td>
+            <td>{{ utc_when(c.end_ts) }}</td>
+            <td>{{ c.offset }}</td>
+            <td>{{ c.sample_count }}</td>
+            <td>
+              {% if c.acknowledged %}
+                <span class="chip chip-stale">{{ t("Silenced") }}</span>
+              {% else %}
+                <span class="chip chip-recent">{{ t("Needs review") }}</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="table-actions">
+                <form method="post" action="/correct/preview">
+                  <input type="hidden" name="candidate_id" value="{{ c.id }}" />
+                  <button class="btn btn-secondary" type="submit">{{ t("Preview") }}</button>
+                </form>
+                {% if not c.acknowledged %}
+                  <form method="post" action="/correct/acknowledge">
+                    <input type="hidden" name="candidate_id" value="{{ c.id }}" />
+                    <button class="btn btn-secondary" type="submit">{{ t("Keep stored values") }}</button>
+                  </form>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">{{ t("Keep stored values if this interval should stay as recorded. Notifications for that interval stay silent unless the detected window changes.") }}</p>
+  {% else %}
+    <div class="empty">
+      <p class="empty-title">{{ t("No temporary offsets detected") }}</p>
+      <p class="muted">{{ t("A candidate appears when one series jumps, stays high, and later returns toward the earlier path.") }}</p>
+    </div>
+  {% endif %}
+
+  <form class="stack" method="post" action="/correct/preview">
+    <label>{{ t("Series") }}
+      <select name="series">
+        <option value="cursor">{{ t("Cursor") }}</option>
+        <option value="other">{{ t("Other") }}</option>
+      </select>
+    </label>
+    <label>{{ t("Start") }}
+      <input type="text" name="start" placeholder="2026-12-21T22:49:21Z" />
+    </label>
+    <label>{{ t("End") }}
+      <input type="text" name="end" placeholder="2026-12-22T00:56:59Z" />
+    </label>
+    <label>{{ t("Offset") }}
+      <input type="text" name="offset" placeholder="14.6786" />
+    </label>
+    <button class="btn" type="submit">{{ t("Preview correction") }}</button>
+  </form>
+</section>
+
+{% if preview_rows %}
+<section class="panel">
+  <h2>{{ t("Correction preview") }}</h2>
+  <p class="muted">{{ t("Subtract {offset} from {series} between {start} and {end}.", offset=preview_offset, series=preview_series, start=preview_start, end=preview_end) }}</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{{ t("Time") }}</th>
+          <th>{{ t("Cursor usage (%)") }}</th>
+          <th>{{ t("Other usage (%)") }}</th>
+          <th>{{ t("Corrected Cursor (%)") }}</th>
+          <th>{{ t("Corrected Other (%)") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for s in preview_rows %}
+        <tr>
+          <td>{{ utc_when(s.ts) }}</td>
+          <td>{{ s.old_cursor }}</td>
+          <td>{{ s.old_other }}</td>
+          <td>{{ s.cursor }}</td>
+          <td>{{ s.other }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form class="stack" method="post" action="/correct/apply">
+    <input type="hidden" name="series" value="{{ preview_series }}" />
+    <input type="hidden" name="start" value="{{ preview_start }}" />
+    <input type="hidden" name="end" value="{{ preview_end }}" />
+    <input type="hidden" name="offset" value="{{ preview_offset }}" />
+    <label class="check">
+      <input type="checkbox" name="confirm" value="1" required />
+      {{ t("Update the stored usage samples with this correction") }}
+    </label>
+    <button class="btn btn-danger" type="submit">{{ t("Apply correction") }}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if chart_samples %}
+  <script src="/static/chart.umd.min.js" defer></script>
+  <script src="/static/chart.js" defer></script>
+{% endif %}
+{% endblock %}

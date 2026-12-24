@@ -92,11 +92,14 @@ Automated tests don't cover the UI; verify by hand:
    the UI stays blocked until a new password is saved.
 3. **Tokens** → generate → the API token is shown once → paste into a push call.
 4. **Machines** shows the device as Active after a push/pull.
-5. **Data** shows bounds, counts, and the last-20 table. If a stored series
-   jumped and later returned toward the earlier path, preview the candidate
-   or enter series, start, end, and offset, then confirm **Apply correction**.
-6. **Chart** shows Cursor and Other usage for the last 60 days, or an empty
-   state when that window has no samples.
+5. **Usage data** shows bounds, counts, the last-20 table, and Cursor and
+   Other usage for the last 60 days, or an empty chart state when that window
+   has no samples. `/chart` redirects here.
+6. **Correct Samples** highlights detected intervals on a usage chart. Preview
+   a candidate or enter series, start, end, and offset, then confirm **Apply
+   correction**. While an interval still needs review, the dashboard shows a
+   note and the Correct Samples tab shows a count pill. **Keep stored values**
+   silences later notifications for that interval without changing samples.
 7. **Backup** → export the app backup zip (expect `manifest.json`,
    `settings.json`, `usage-samples.json`), re-import replace and merge, then
    export/import a sync-server zip (`manifest.json`, `sync.db`, `secret_key`)
@@ -114,6 +117,17 @@ the working tree and start the container:
 docker compose up --build -d
 docker compose logs -f sync
 ```
+
+To rebuild from the working tree and put `cp-sync` back on the new image:
+
+```bash
+./scripts/rebuild-docker.sh
+```
+
+The script stops `cp-sync` if it is running, builds the image from this
+repository, deletes the previous image, and starts the container again.
+Existing `/data` mounts are kept. Use `--dry-run` to print the steps, or
+`--no-cache` to rebuild without the Docker layer cache.
 
 Check that the container is up and the healthcheck passes:
 

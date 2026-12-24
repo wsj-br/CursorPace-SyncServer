@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
-from app.correct import detect_offset_candidates, preview_correction
+from app.correct import (
+    detect_offset_candidates,
+    parse_correction_acks,
+    pending_candidates,
+    preview_correction,
+    serialize_correction_acks,
+)
 
 
 def _sample(ts: str, cursor: str, other: str) -> dict[str, str]:
@@ -82,3 +88,14 @@ def test_manual_window_preview_subtracts_offset():
     assert preview[0]["old_cursor"] == "76.2592"
     assert preview[0]["cursor"] == "61.5806"
     assert preview[-1]["cursor"] == "66.8389"
+
+
+def test_correction_acks_round_trip_and_pending_filter():
+    found = detect_offset_candidates(DEC21_SPIKE)
+    candidate_id = found[0]["id"]
+    stored = serialize_correction_acks([candidate_id, candidate_id, ""])
+    assert parse_correction_acks(stored) == [candidate_id]
+    assert parse_correction_acks("not-json") == []
+    assert parse_correction_acks('{"id": "x"}') == []
+    assert pending_candidates(found, [candidate_id]) == []
+    assert pending_candidates(found, []) == found

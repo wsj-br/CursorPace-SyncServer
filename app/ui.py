@@ -64,6 +64,9 @@ def js_ui_strings() -> dict[str, str]:
         "cursorUsage": t("Cursor usage (%)"),
         "otherUsage": t("Other usage (%)"),
         "usagePercent": t("Usage (%)"),
+        "correctedCursor": t("Corrected Cursor (%)"),
+        "correctedOther": t("Corrected Other (%)"),
+        "correctionInterval": t("Correction interval"),
     }
 
 

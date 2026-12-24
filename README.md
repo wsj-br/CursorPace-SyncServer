@@ -34,8 +34,8 @@ bounds, and pulls the merged state back.
 
 - One shared dataset per server; samples from all machines are merged.
 - Per-machine Bearer tokens, issued and revoked from the admin web UI.
-- Admin UI for devices, data, a 60-day usage chart, and backups, with a language selector.
-- Usage data can preview and apply a confirmed correction when a stored series jumped and later returned toward the earlier path.
+- Admin UI for devices, usage data with a 60-day chart, sample correction, and backups, with a language selector.
+- **Correct Samples** lists detected temporary offsets, highlights those intervals on a usage chart, and can preview and apply a confirmed correction. The dashboard and the Correct Samples tab notify you while an interval still needs review. If the stored values should stay, acknowledge that interval to silence later notifications.
 - Import and export of the CursorPace app backup zip and a full server snapshot.
 - Single Docker container, SQLite storage, no external services. UI fonts are shipped in the image.
 
@@ -141,7 +141,8 @@ The **Backup** page handles two zip kinds:
 ## Development
 
 Local setup, tests, image builds, and release workflows are documented in
-[`dev/DEVEL.md`](dev/DEVEL.md). Changes are tracked in
+[`dev/DEVEL.md`](dev/DEVEL.md). To rebuild the local image and recreate
+`cp-sync`, run `./scripts/rebuild-docker.sh`. Changes are tracked in
 [`dev/CHANGELOG.md`](dev/CHANGELOG.md).
 
 ## License

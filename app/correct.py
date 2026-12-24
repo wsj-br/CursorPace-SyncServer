@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import json
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from typing import Any
 
 from .merge import CANONICAL_FORMAT, normalize_decimal, normalize_timestamp
+
+CORRECTION_ACKS_KEY = "correction_acks"
 
 
 JUMP_MIN = Decimal("8")
@@ -195,3 +198,34 @@ def find_candidate(
         if candidate["id"] == candidate_key:
             return candidate
     return None
+
+
+def parse_correction_acks(raw: str | None) -> list[str]:
+    """Return stored acknowledgement ids. Invalid payloads become an empty list."""
+    if not raw:
+        return []
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return []
+    if not isinstance(data, list):
+        return []
+    ids: list[str] = []
+    seen: set[str] = set()
+    for item in data:
+        if not isinstance(item, str) or not item or item in seen:
+            continue
+        seen.add(item)
+        ids.append(item)
+    return ids
+
+
+def serialize_correction_acks(ids: list[str]) -> str:
+    return json.dumps(parse_correction_acks(json.dumps(ids)))
+
+
+def pending_candidates(
+    candidates: list[dict[str, Any]], acked_ids: list[str] | set[str]
+) -> list[dict[str, Any]]:
+    acked = set(acked_ids)
+    return [candidate for candidate in candidates if candidate.get("id") not in acked]
